@@ -1,39 +1,37 @@
-import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Route, Routes } from 'react-router-dom'
 import Cursor from './components/Cursor'
 import Footer from './components/Footer'
 import Nav from './components/Nav'
+import Preloader from './components/Preloader'
+import { TransitionProvider } from './components/Transition'
+import { startSmoothScroll } from './motion'
 import CaseStudy from './pages/CaseStudy'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 
-function ScrollManager() {
-  const { pathname, hash } = useLocation()
-  useEffect(() => {
-    if (hash) {
-      const el = document.getElementById(hash.slice(1))
-      if (el) {
-        requestAnimationFrame(() => el.scrollIntoView())
-        return
-      }
-    }
-    window.scrollTo(0, 0)
-  }, [pathname, hash])
-  return null
-}
-
 export default function App() {
+  const [ready, setReady] = useState(false)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+    startSmoothScroll()
+  }, [])
+
   return (
-    <div className="grain">
-      <ScrollManager />
-      <Cursor />
-      <Nav />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/work/:slug" element={<CaseStudy />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      <Footer />
-    </div>
+    <TransitionProvider>
+      <div className="grain">
+        {loading && <Preloader onReveal={() => setReady(true)} onDone={() => setLoading(false)} />}
+        <Cursor />
+        <Nav />
+        <Routes>
+          <Route path="/" element={<Home ready={ready} />} />
+          <Route path="/work/:slug" element={<CaseStudy />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+        <Footer />
+      </div>
+    </TransitionProvider>
   )
 }

@@ -1,4 +1,7 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { useReveals } from '../hooks'
+import Magnetic from './Magnetic'
+import { G, Lines } from './Split'
 import { profile, socials } from '../data'
 
 const needs = ['Brand identity', 'Rebrand', 'Product / UI/UX', 'Website', 'Web app', 'Something else']
@@ -26,7 +29,7 @@ function Chips({
             aria-pressed={on}
             onClick={() => onChange(multi ? (on ? value.filter((v) => v !== o) : [...value, o]) : on ? [] : [o])}
             className={`rounded-full px-4 py-2 text-sm transition-colors ${
-              on ? 'bg-flame text-ink' : 'border border-line text-paper/70 hover:border-paper/40 hover:text-paper'
+              on ? 'bg-gradient text-ink scale-105' : 'border border-line text-paper/70 hover:border-paper/40 hover:text-paper'
             }`}
           >
             {o}
@@ -38,6 +41,8 @@ function Chips({
 }
 
 export default function Contact() {
+  const root = useRef<HTMLElement>(null)
+  useReveals(root)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [need, setNeed] = useState<string[]>([])
@@ -59,25 +64,27 @@ export default function Contact() {
   const wa = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(brief)}`
 
   const input =
-    'w-full border-b border-line bg-transparent py-3 text-lg outline-none transition-colors placeholder:text-paper/30 focus:border-flame'
+    'w-full border-b border-line bg-transparent py-3 text-lg outline-none transition-colors placeholder:text-paper/30 focus:border-rose'
 
   return (
-    <section id="contact" className="border-t border-line px-6 py-28 md:px-10 md:py-36">
-      <div className="mx-auto grid max-w-6xl gap-16 md:grid-cols-[1fr_1.4fr]">
+    <section ref={root} id="contact" className="relative overflow-hidden border-t border-line px-6 py-28 md:px-10 md:py-40">
+      <div className="pointer-events-none absolute -left-40 top-20 h-[36rem] w-[36rem] rounded-full bg-rose/20 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-20 bottom-0 h-[28rem] w-[28rem] rounded-full bg-sun/15 blur-[120px]" />
+      <div className="relative mx-auto grid max-w-7xl gap-16 md:grid-cols-[1fr_1.4fr]">
         <div>
-          <p className="reveal mb-6 flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-mute">
-            <span className="text-flame">06</span>
-            <span className="h-px w-8 bg-line" />
+          <p data-reveal className="mb-8 flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-mute">
+            <span className="text-gradient">(07)</span>
+            <span className="h-px w-10 bg-line" />
             Contact
           </p>
-          <h2 className="reveal text-4xl font-semibold leading-[1.02] tracking-[-0.035em] md:text-6xl">
-            Have something <span className="font-serif font-normal italic text-flame">in mind?</span>
+          <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.045em] md:text-7xl">
+            <Lines lines={['Have something', <G>in mind?</G>]} />
           </h2>
-          <p className="reveal mt-6 max-w-sm leading-relaxed text-paper/60">
+          <p data-reveal className="mt-6 max-w-sm leading-relaxed text-paper/60">
             Tell me a little about it and I’ll get back to you. Prefer a quick chat? Message me on
             WhatsApp.
           </p>
-          <ul className="reveal mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
+          <ul data-reveal className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
             {[
               { label: 'Email', handle: profile.email, href: `mailto:${profile.email}` },
               { label: 'WhatsApp', handle: 'Chat with me', href: `https://wa.me/${profile.whatsapp}` },
@@ -92,7 +99,7 @@ export default function Contact() {
                 >
                   <span className="flex items-center justify-between font-medium">
                     {s.label}
-                    <span className="text-mute transition-all group-hover:rotate-45 group-hover:text-flame">↗</span>
+                    <span className="text-mute transition-all group-hover:rotate-45 group-hover:text-rose">↗</span>
                   </span>
                   <span className="truncate text-xs text-mute">{s.handle}</span>
                 </a>
@@ -102,7 +109,7 @@ export default function Contact() {
         </div>
 
         <form
-          className="reveal rounded-3xl border border-line bg-panel p-6 md:p-10"
+          data-reveal className="rounded-3xl border border-line bg-panel/70 p-6 backdrop-blur-xl md:p-10"
           onSubmit={(e) => {
             e.preventDefault()
             setReady(true)
@@ -142,10 +149,10 @@ export default function Contact() {
           </label>
 
           {ready ? (
-            <div className="mt-10 rounded-2xl border border-flame/40 bg-ink p-6">
+            <div className="mt-10 rounded-2xl border border-rose/40 bg-ink p-6">
               <p className="font-medium">Your brief is ready. How would you like to send it?</p>
               <div className="mt-4 flex flex-wrap gap-3">
-                <a href={mailto} className="rounded-full bg-flame px-5 py-3 font-medium text-ink">
+                <a href={mailto} className="bg-gradient-anim rounded-full px-5 py-3 font-medium text-ink">
                   Send by email
                 </a>
                 <a href={wa} target="_blank" rel="noreferrer" className="rounded-full border border-line px-5 py-3 font-medium hover:border-paper">
@@ -157,12 +164,15 @@ export default function Contact() {
               </div>
             </div>
           ) : (
-            <button
-              type="submit"
-              className="mt-10 w-full rounded-full bg-paper py-4 font-medium text-ink transition-colors hover:bg-flame"
-            >
-              Prepare my brief
-            </button>
+            <Magnetic strength={0.15} className="mt-10 w-full">
+              <button
+                type="submit"
+                className="group relative w-full overflow-hidden rounded-full bg-paper py-4 font-medium text-ink"
+              >
+                <span className="bg-gradient absolute inset-0 translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-y-0" />
+                <span className="relative">Prepare my brief</span>
+              </button>
+            </Magnetic>
           )}
         </form>
       </div>

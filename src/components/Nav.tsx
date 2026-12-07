@@ -1,5 +1,8 @@
-import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { gsap } from '../motion'
+import Magnetic from './Magnetic'
+import { TLink } from './Transition'
 
 const links = [
   { label: 'Work', href: '/#work' },
@@ -11,10 +14,18 @@ const links = [
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const menu = useRef<HTMLDivElement>(null)
   const { pathname } = useLocation()
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24)
+    let last = window.scrollY
+    const on = () => {
+      const y = window.scrollY
+      setScrolled(y > 24)
+      setHidden(y > 400 && y > last)
+      last = y
+    }
     on()
     window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
@@ -22,56 +33,83 @@ export default function Nav() {
 
   useEffect(() => setOpen(false), [pathname])
 
+  useEffect(() => {
+    if (!menu.current) return
+    if (open) {
+      gsap
+        .timeline()
+        .set(menu.current, { display: 'flex' })
+        .fromTo(menu.current, { clipPath: 'circle(0% at 100% 0%)' }, { clipPath: 'circle(150% at 100% 0%)', duration: 0.9, ease: 'expo.inOut' })
+        .fromTo(menu.current.querySelectorAll('.mi'), { yPercent: 120 }, { yPercent: 0, stagger: 0.06, duration: 0.8, ease: 'expo.out' }, '-=0.4')
+    } else {
+      gsap
+        .timeline()
+        .to(menu.current, { clipPath: 'circle(0% at 100% 0%)', duration: 0.6, ease: 'expo.inOut' })
+        .set(menu.current, { display: 'none' })
+    }
+  }, [open])
+
   return (
-    <header className="fixed inset-x-0 top-4 z-50 px-4">
-      <nav
-        className={`mx-auto flex max-w-6xl items-center justify-between rounded-full border px-5 py-3 transition-all duration-500 ${
-          scrolled ? 'border-line bg-ink/75 backdrop-blur-xl' : 'border-transparent bg-transparent'
-        }`}
+    <>
+      <header
+        className={`fixed inset-x-0 top-4 z-50 px-4 transition-transform duration-500 ${hidden && !open ? '-translate-y-28' : ''}`}
       >
-        <Link to="/" className="flex items-baseline gap-0.5 text-lg font-semibold tracking-tight">
-          olamide<span className="text-flame">.</span>
-        </Link>
-        <ul className="hidden items-center gap-8 text-sm text-paper/70 md:flex">
+        <nav
+          className={`mx-auto flex max-w-7xl items-center justify-between rounded-full border px-5 py-3 transition-all duration-500 ${
+            scrolled ? 'border-line bg-ink/60 backdrop-blur-xl' : 'border-transparent'
+          }`}
+        >
+          <TLink to="/" className="block" aria-label="Inertia Studio, home">
+            <img src="/inertia-wordmark.png" alt="Inertia" className="h-3.5 w-auto md:h-4" />
+          </TLink>
+          <ul className="hidden items-center gap-1 text-sm md:flex">
+            {links.map((l) => (
+              <li key={l.label}>
+                <TLink to={l.href} className="group block rounded-full px-4 py-2 text-paper/70 hover:text-paper">
+                  <span className="relative block overflow-hidden">
+                    <span className="block transition-transform duration-500 group-hover:-translate-y-full">{l.label}</span>
+                    <span className="text-gradient absolute inset-0 translate-y-full transition-transform duration-500 group-hover:translate-y-0">
+                      {l.label}
+                    </span>
+                  </span>
+                </TLink>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden md:block">
+          <Magnetic>
+            <TLink
+              to="/#contact"
+              className="group relative block overflow-hidden rounded-full bg-paper px-5 py-2.5 text-sm font-medium text-ink"
+            >
+              <span className="bg-gradient absolute inset-0 translate-y-full rounded-full transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-y-0" />
+              <span className="relative">Start a project</span>
+            </TLink>
+          </Magnetic>
+          </div>
+          <button
+            className="relative z-10 flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+          >
+            <span className={`h-px w-6 bg-paper transition-transform duration-500 ${open ? 'translate-y-[3.5px] rotate-45 bg-ink' : ''}`} />
+            <span className={`h-px w-6 bg-paper transition-transform duration-500 ${open ? '-translate-y-[3.5px] -rotate-45 bg-ink' : ''}`} />
+          </button>
+        </nav>
+      </header>
+      <div ref={menu} className="bg-gradient-anim fixed inset-0 z-40 hidden flex-col justify-end p-8 pb-16 text-ink md:hidden">
+        <ul className="text-6xl font-semibold tracking-[-0.05em]">
           {links.map((l) => (
-            <li key={l.label}>
-              <a href={l.href} className="transition-colors hover:text-paper">
+            <li key={l.label} className="overflow-hidden">
+              <TLink to={l.href} onClick={() => setOpen(false)} className="mi block py-1">
                 {l.label}
-              </a>
+              </TLink>
             </li>
           ))}
         </ul>
-        <a
-          href="/#contact"
-          className="hidden rounded-full bg-paper px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-flame md:inline-block"
-        >
-          Start a project
-        </a>
-        <button
-          className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 md:hidden"
-          onClick={() => setOpen((o) => !o)}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-        >
-          <span className={`h-px w-5 bg-paper transition-transform ${open ? 'translate-y-[3.5px] rotate-45' : ''}`} />
-          <span className={`h-px w-5 bg-paper transition-transform ${open ? '-translate-y-[3.5px] -rotate-45' : ''}`} />
-        </button>
-      </nav>
-      <div
-        className={`mx-auto mt-2 max-w-6xl overflow-hidden rounded-3xl border border-line bg-ink/95 backdrop-blur-xl transition-all duration-500 md:hidden ${
-          open ? 'max-h-96 opacity-100' : 'max-h-0 border-transparent opacity-0'
-        }`}
-      >
-        <ul className="flex flex-col p-6 text-3xl font-medium tracking-tight">
-          {links.map((l) => (
-            <li key={l.label}>
-              <a href={l.href} onClick={() => setOpen(false)} className="block py-2">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <p className="mi mt-10 text-sm">inertia.stdio@gmail.com</p>
       </div>
-    </header>
+    </>
   )
 }
