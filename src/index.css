@@ -10,8 +10,8 @@
   --color-flame: #ff5a2a;
   --color-rose: #ff2e55;
   --color-wine: #8a0f35;
-  --font-sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Archivo', ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -118,4 +118,16 @@ body {
   .text-gradient, .bg-gradient-anim, .grain::after, .spin-slow {
     animation: none;
   }
+}
+
+/* Archivo width axis: wide display headings, italic accents */
+.font-wide {
+  font-stretch: 125%;
+  font-variation-settings: 'wdth' 125;
+}
+.font-serif {
+  font-style: italic;
+  font-weight: 300;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
 }

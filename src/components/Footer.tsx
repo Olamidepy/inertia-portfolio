@@ -20,7 +20,7 @@ export default function Footer() {
     <footer ref={root} className="relative overflow-hidden border-t border-line px-6 pt-24 md:px-10">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
-          <h2 className="text-[clamp(2.5rem,7vw,6rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+          <h2 className="font-wide text-[clamp(2.3rem,6vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
             Got an idea?
             <br />
             Let’s give it <span className="font-serif font-normal italic text-gradient">momentum.</span>

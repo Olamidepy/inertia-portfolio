@@ -73,11 +73,11 @@ export default function Contact() {
       <div className="relative mx-auto grid max-w-7xl gap-16 md:grid-cols-[1fr_1.4fr]">
         <div>
           <p data-reveal className="mb-8 flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-mute">
-            <span className="text-gradient">(07)</span>
+            <span className="text-gradient">(06)</span>
             <span className="h-px w-10 bg-line" />
             Contact
           </p>
-          <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.045em] md:text-7xl">
+          <h2 className="font-wide text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
             <Lines lines={['Have something', <G>in mind?</G>]} />
           </h2>
           <p data-reveal className="mt-6 max-w-sm leading-relaxed text-paper/60">

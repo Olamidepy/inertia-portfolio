@@ -1,0 +1,107 @@
+import { useRef, useState } from 'react'
+import Cover from '../components/Cover'
+import ProcessSteps from '../components/ProcessSteps'
+import { G } from '../components/Split'
+import TiltCard from '../components/TiltCard'
+import { TLink } from '../components/Transition'
+import { type Category, projects } from '../data'
+import { useGsap } from '../hooks'
+import { gsap } from '../motion'
+
+export default function Work() {
+  const root = useRef<HTMLElement>(null)
+  const filters: ('All' | Category)[] = ['All', 'Brand', 'Product', 'Web']
+  const [filter, setFilter] = useState<(typeof filters)[number]>('All')
+  const list = projects.filter((p) => filter === 'All' || p.categories.includes(filter))
+
+  useGsap(root, () => {
+    gsap.from('.wk-title > span > span', { yPercent: 115, duration: 1.4, stagger: 0.08, ease: 'expo.out', delay: 0.4 })
+    gsap.from('.wk-sub', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.8 })
+  })
+
+  useGsap(
+    root,
+    () => {
+      gsap.utils.toArray<HTMLElement>('.wk-card').forEach((c, i) => {
+        gsap.fromTo(
+          c,
+          { y: 100, opacity: 0 },
+          { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', delay: (i % 2) * 0.1, scrollTrigger: { trigger: c, start: 'top 92%' } },
+        )
+      })
+    },
+    [filter],
+  )
+
+  return (
+    <main ref={root}>
+      <section className="px-6 pb-16 pt-40 md:px-10">
+        <div className="mx-auto max-w-7xl">
+          <h1 className="wk-title font-wide text-[clamp(3.5rem,12vw,11rem)] font-extrabold leading-[0.88] tracking-[-0.05em]">
+            <span className="block overflow-hidden pb-[0.06em]">
+              <span className="inline-block">Selected</span>
+            </span>
+            <span className="block overflow-hidden pb-[0.06em]">
+              <span className="inline-block">
+                <G>projects.</G>
+              </span>
+            </span>
+          </h1>
+          <div className="wk-sub mt-12 flex flex-col justify-between gap-6 border-t border-line pt-8 md:flex-row md:items-center">
+            <p className="max-w-md text-paper/65">
+              Brand identities, products and websites for startups, businesses and founders. Pick a discipline to filter.
+            </p>
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+              {filters.map((f) => (
+                <button
+                  key={f}
+                  role="tab"
+                  aria-selected={filter === f}
+                  onClick={() => setFilter(f)}
+                  className={`rounded-full px-5 py-2.5 text-sm transition-all duration-300 ${
+                    filter === f ? 'bg-gradient text-ink' : 'border border-line text-paper/70 hover:border-paper/40 hover:text-paper'
+                  }`}
+                >
+                  {f}
+                  <span className="ml-1.5 opacity-60">
+                    {f === 'All' ? projects.length : projects.filter((p) => p.categories.includes(f)).length}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 pb-20 md:px-10">
+        <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-16 md:grid-cols-2">
+          {list.map((p, i) => (
+            <TLink key={p.slug} to={`/work/${p.slug}`} className={`wk-card group block ${i % 2 === 1 ? 'md:mt-28' : ''}`} data-cursor="View">
+              <TiltCard className="overflow-hidden rounded-3xl">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <div className="h-full w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-105">
+                    <Cover project={p} />
+                  </div>
+                </div>
+              </TiltCard>
+              <div className="mt-5 flex items-start justify-between gap-6">
+                <div>
+                  <p className="text-sm text-mute">
+                    {p.year} · {p.categories.join(', ')}
+                  </p>
+                  <h2 className="font-wide mt-1 text-2xl font-bold tracking-tight md:text-3xl">{p.title}</h2>
+                  <p className="mt-1 text-paper/60">{p.tagline}</p>
+                </div>
+                <span className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line text-lg transition-all duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-rose group-hover:text-ink">
+                  ↗
+                </span>
+              </div>
+            </TLink>
+          ))}
+        </div>
+      </section>
+
+      <ProcessSteps n="02" />
+    </main>
+  )
+}

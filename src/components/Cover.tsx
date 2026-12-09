@@ -1,9 +1,11 @@
+import { img } from '../cloudinary'
 import type { Project } from '../data'
 
 export default function Cover({ project, size = 'md' }: { project: Project; size?: 'sm' | 'md' | 'lg' }) {
   const { bg, fg, mark } = project.cover
-  if (project.image) {
-    return <img src={project.image} alt={`${project.title} cover`} className="h-full w-full object-cover" loading="lazy" />
+  const src = img(project.image, size === 'lg' ? 2400 : 1400)
+  if (src) {
+    return <img src={src} alt={`${project.title} cover`} className="h-full w-full object-cover" loading="lazy" />
   }
   const text = size === 'lg' ? 'text-[clamp(3rem,10vw,9rem)]' : size === 'sm' ? 'text-3xl' : 'text-[clamp(2.25rem,5vw,4.5rem)]'
   return (
@@ -16,7 +18,7 @@ export default function Cover({ project, size = 'md' }: { project: Project; size
         </defs>
         <rect width="100%" height="100%" fill={`url(#g-${project.slug}-${size})`} />
       </svg>
-      <span className={`relative font-semibold tracking-[-0.04em] ${text}`}>{mark}</span>
+      <span className={`font-wide relative font-bold tracking-[-0.03em] ${text}`}>{mark}</span>
       <span className="absolute bottom-4 left-4 text-xs uppercase tracking-[0.2em] opacity-70">{project.categories.join(' / ')}</span>
       <span className="absolute bottom-4 right-4 text-xs opacity-70">{project.year}</span>
     </div>

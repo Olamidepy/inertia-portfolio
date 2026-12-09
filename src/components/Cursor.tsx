@@ -26,9 +26,25 @@ export default function Cursor() {
       setLabel(t ? (t.dataset.cursor ?? null) : null)
       setHot(!!el?.closest('a, button, [role="tab"], input, textarea'))
     }
+    let lx = -1, ly = -1
+    const track = (e: PointerEvent) => {
+      lx = e.clientX
+      ly = e.clientY
+    }
+    const recheck = () => {
+      if (lx < 0) return
+      const el = document.elementFromPoint(lx, ly) as HTMLElement | null
+      const t = el?.closest<HTMLElement>('[data-cursor]')
+      setLabel(t ? (t.dataset.cursor ?? null) : null)
+      setHot(!!el?.closest('a, button, [role="tab"], input, textarea'))
+    }
     window.addEventListener('pointermove', move)
+    window.addEventListener('pointermove', track)
+    window.addEventListener('scroll', recheck, { passive: true })
     return () => {
       window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointermove', track)
+      window.removeEventListener('scroll', recheck)
       document.body.classList.remove('has-cursor')
     }
   }, [])

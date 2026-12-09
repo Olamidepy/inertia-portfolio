@@ -14,7 +14,10 @@ export type Project = {
   deliverables: string[]
   outcome: string
   cover: { bg: string; fg: string; mark: string }
+  /** Cloudinary public ID or full image link for the cover */
   image?: string
+  /** Extra images shown in the case study gallery */
+  gallery?: string[]
   link?: { label: string; href: string }
   featured?: boolean
 }
@@ -28,6 +31,13 @@ export const profile = {
   email: 'inertia.stdio@gmail.com',
   whatsapp: '2348106139399',
   cv: '',
+  /** Cloudinary public ID or link for your portrait */
+  portrait: '',
+  /** Cloudinary public IDs or links for the About page reel */
+  reels: [] as string[],
+  role: 'Brand & Product Designer',
+  years: '4+ Yrs',
+  base: 'Lagos · Remote',
 }
 
 export const socials = [
@@ -262,43 +272,38 @@ export const projects: Project[] = [
 
 export const services = [
   {
-    title: 'Brand identity',
-    body: 'Strategy, logo, colour, type and the guidelines that keep it all consistent.',
-    items: ['Brand strategy', 'Visual identity', 'Logo design', 'Brand guidelines', 'Packaging', 'Marketing materials'],
+    title: 'Brand strategy',
+    body: 'Positioning, audience and voice, worked out before anything is drawn.',
   },
   {
-    title: 'Product design',
-    body: 'Research led UI/UX for apps and platforms, from the first flow to a design system your team can grow.',
-    items: ['User research', 'Personas', 'User flows', 'Wireframes', 'Prototypes', 'Design systems'],
+    title: 'Visual identity',
+    body: 'Logos, colour, type and the full system that makes a brand recognisable.',
   },
   {
-    title: 'Websites & web apps',
-    body: 'I design the site and build it too, so what you approve is what goes live.',
-    items: ['Website design', 'Landing pages', 'Web apps', 'React & Next.js', 'TypeScript', 'Tailwind CSS'],
+    title: 'Brand guidelines & collateral',
+    body: 'Style guides, stationery, packaging, decks and marketing materials.',
+  },
+  {
+    title: 'Product & UI/UX design',
+    body: 'Research, flows, wireframes and high fidelity interfaces for apps and platforms.',
+  },
+  {
+    title: 'Websites & landing pages',
+    body: 'Sites designed around the brand, built to load fast and convert.',
+  },
+  {
+    title: 'Frontend development',
+    body: 'React, Next.js and TypeScript builds, so the design you approve is what ships.',
   },
 ]
 
 export const process = [
-  {
-    step: 'Discover',
-    time: 'Week 1',
-    body: 'We talk through the business, the audience and the competition. I research until the problem is clear.',
-  },
-  {
-    step: 'Define',
-    time: 'Week 1 to 2',
-    body: 'Positioning, direction and scope, agreed in writing so there are no surprises later.',
-  },
-  {
-    step: 'Design',
-    time: 'Week 2 to 4',
-    body: 'Concepts, refinement and a complete system. You see work early and often.',
-  },
-  {
-    step: 'Deliver',
-    time: 'Week 4 onward',
-    body: 'Final files, guidelines and, for web work, a live and responsive build.',
-  },
+  { step: 'Discover', body: 'Conversations, research and a look at the competition.', tags: ['Client interviews', 'Market review', 'Problem statement'] },
+  { step: 'Define', body: 'Positioning, priorities and scope, agreed in writing.', tags: ['Brand strategy', 'User flows', 'Scope'] },
+  { step: 'Explore', body: 'Many directions, quickly, before committing to one.', tags: ['Sketches', 'Moodboards', 'Concepts'] },
+  { step: 'Design', body: 'The chosen direction becomes a complete system.', tags: ['Identity system', 'UI screens', 'Prototypes'] },
+  { step: 'Refine', body: 'Feedback rounds until every detail holds up.', tags: ['Reviews', 'Testing', 'Iterations'] },
+  { step: 'Deliver & build', body: 'Final files, guidelines and, for web work, the live build.', tags: ['Brand guidelines', 'Frontend code', 'Handover'] },
 ]
 
 export const experience = [
@@ -322,7 +327,14 @@ export const education = [
   { org: 'Coursera', detail: 'Brand Identity Design' },
 ]
 
-export const tools = ['Figma', 'Illustrator', 'Photoshop', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel', 'GitHub']
+export const tools = [
+  { name: 'Figma', use: 'Product & UI design' },
+  { name: 'Illustrator', use: 'Logos & identity' },
+  { name: 'Photoshop', use: 'Imagery & mockups' },
+  { name: 'React', use: 'Frontend builds' },
+  { name: 'Next.js', use: 'Websites & apps' },
+  { name: 'Vercel', use: 'Shipping' },
+]
 
 export const faqs = [
   {

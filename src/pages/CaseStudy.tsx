@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import Cover from '../components/Cover'
 import { G, Lines } from '../components/Split'
 import { TLink } from '../components/Transition'
+import { img } from '../cloudinary'
 import { projects } from '../data'
 import { useGsap, useReveals } from '../hooks'
 import { gsap } from '../motion'
@@ -50,13 +51,13 @@ export default function CaseStudy() {
   return (
     <main ref={root} className="pt-36">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <TLink to="/#work" className="text-sm text-mute hover:text-paper">
+        <TLink to="/work" className="text-sm text-mute hover:text-paper">
           ← All work
         </TLink>
         <p className="mt-10 text-xs uppercase tracking-[0.25em]">
           <span className="text-gradient">{p.categories.join(' / ')}</span>
         </p>
-        <h1 className="cs-title mt-4 overflow-hidden pb-[0.08em] text-[clamp(3.5rem,11vw,10rem)] font-semibold leading-[0.9] tracking-[-0.055em]">
+        <h1 className="cs-title font-wide mt-4 overflow-hidden pb-[0.08em] text-[clamp(3.5rem,11vw,10rem)] font-extrabold leading-[0.9] tracking-[-0.05em]">
           <span className="inline-block">{p.title}</span>
         </h1>
         <p className="mt-6 max-w-2xl text-xl text-paper/70 md:text-2xl">{p.tagline}</p>
@@ -133,11 +134,26 @@ export default function CaseStudy() {
         </div>
       </div>
 
+      {p.gallery && p.gallery.length > 0 && (
+        <div className="mx-auto mt-28 grid max-w-7xl gap-4 px-6 md:grid-cols-2 md:px-10">
+          {p.gallery.map((g, n) => (
+            <img
+              key={g}
+              data-reveal
+              src={img(g, 1800)}
+              alt={`${p.title} image ${n + 1}`}
+              loading="lazy"
+              className={`w-full rounded-3xl object-cover ${n % 3 === 0 ? 'md:col-span-2' : ''}`}
+            />
+          ))}
+        </div>
+      )}
+
       <TLink to={`/work/${next.slug}`} className="group relative mt-40 block overflow-hidden border-t border-line" data-cursor="Next">
         <div className="bg-gradient-anim absolute inset-0 origin-bottom scale-y-0 transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-y-100" />
         <div className="cs-next relative mx-auto max-w-7xl px-6 py-24 md:px-10">
           <p className="text-xs uppercase tracking-[0.25em] text-mute transition-colors group-hover:text-ink/70">Next project</p>
-          <p className="mt-4 text-[clamp(3rem,10vw,9rem)] font-semibold leading-none tracking-[-0.05em] transition-colors group-hover:text-ink">
+          <p className="font-wide mt-4 text-[clamp(2.6rem,8vw,7.5rem)] font-extrabold leading-none tracking-[-0.05em] transition-colors group-hover:text-ink">
             <Lines lines={[<>{next.title} <span className="inline-block transition-transform duration-500 group-hover:translate-x-6">→</span></>]} />
           </p>
           <p className="mt-4 text-paper/60 transition-colors group-hover:text-ink/70">

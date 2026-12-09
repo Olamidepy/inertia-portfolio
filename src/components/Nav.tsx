@@ -5,9 +5,9 @@ import Magnetic from './Magnetic'
 import { TLink } from './Transition'
 
 const links = [
-  { label: 'Work', href: '/#work' },
-  { label: 'Services', href: '/#services' },
-  { label: 'About', href: '/#about' },
+  { label: 'Home', href: '/' },
+  { label: 'Work', href: '/work' },
+  { label: 'About', href: '/about' },
   { label: 'Contact', href: '/#contact' },
 ]
 
@@ -65,7 +65,7 @@ export default function Nav() {
           <ul className="hidden items-center gap-1 text-sm md:flex">
             {links.map((l) => (
               <li key={l.label}>
-                <TLink to={l.href} className="group block rounded-full px-4 py-2 text-paper/70 hover:text-paper">
+                <TLink to={l.href} className={`group block rounded-full px-4 py-2 hover:text-paper ${pathname === l.href ? 'text-paper' : 'text-paper/60'}`}>
                   <span className="relative block overflow-hidden">
                     <span className="block transition-transform duration-500 group-hover:-translate-y-full">{l.label}</span>
                     <span className="text-gradient absolute inset-0 translate-y-full transition-transform duration-500 group-hover:translate-y-0">
@@ -83,7 +83,7 @@ export default function Nav() {
               className="group relative block overflow-hidden rounded-full bg-paper px-5 py-2.5 text-sm font-medium text-ink"
             >
               <span className="bg-gradient absolute inset-0 translate-y-full rounded-full transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-y-0" />
-              <span className="relative">Start a project</span>
+              <span className="relative">Let’s talk</span>
             </TLink>
           </Magnetic>
           </div>
