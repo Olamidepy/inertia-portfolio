@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { gsap } from '../motion'
 import { img, video } from '../cloudinary'
 import { type Showcase } from '../data'
 import { TLink } from './Transition'
@@ -6,22 +7,46 @@ import { TLink } from './Transition'
 const VISIBLE = 4
 const INTERVAL = 3400
 
-/** Card face: plays the motion clip when set, otherwise shows the image. */
+/** Card face: plays the motion clip, scrolls a tall UI screen, or shows the image. */
 function Face({ item, active }: { item: Showcase; active: boolean }) {
-  const ref = useRef<HTMLVideoElement>(null)
+  const vid = useRef<HTMLVideoElement>(null)
+  const box = useRef<HTMLDivElement>(null)
+  const tall = useRef<HTMLImageElement>(null)
   const src = video(item.motion)
+
   useEffect(() => {
-    const v = ref.current
-    if (!v) return
-    if (active) {
-      v.currentTime = 0
-      v.play().catch(() => {})
-    } else v.pause()
-  }, [active])
+    const v = vid.current
+    if (v) {
+      if (active) {
+        v.currentTime = 0
+        v.play().catch(() => {})
+      } else v.pause()
+    }
+    const im = tall.current
+    if (im && box.current) {
+      gsap.killTweensOf(im)
+      if (active) {
+        const run = () => {
+          const travel = Math.max(0, im.offsetHeight - box.current!.offsetHeight)
+          gsap.fromTo(im, { y: 0 }, { y: -travel, duration: (item.hold ?? 9) - 1.6, ease: 'power1.inOut', delay: 0.8 })
+        }
+        if (im.complete) run()
+        else im.onload = run
+      } else gsap.to(im, { y: 0, duration: 0.6, delay: 0.5, ease: 'power2.out' })
+    }
+  }, [active, item.hold])
+
   if (src) {
-    return <video ref={ref} src={src} poster={img(item.image, 1400)} muted loop playsInline preload="auto" className="h-full w-full object-cover" />
+    return <video ref={vid} src={src} poster={img(item.image, 1400)} muted loop playsInline preload="auto" className="h-full w-full object-cover" />
   }
-  return <img src={img(item.image, 1400)} alt={`${item.title} brand grid`} className="h-full w-full object-cover" loading="lazy" />
+  if (item.scroll) {
+    return (
+      <div ref={box} className="h-full w-full overflow-hidden bg-white">
+        <img ref={tall} src={img(item.image, 1200)} alt={`${item.title} ${item.tag}`} className="block w-full will-change-transform" />
+      </div>
+    )
+  }
+  return <img src={img(item.image, 1400)} alt={`${item.title} ${item.tag}`} className="h-full w-full object-cover" loading="lazy" />
 }
 
 /**
@@ -35,7 +60,8 @@ export default function HeroStack({ items }: { items: Showcase[] }) {
 
   useEffect(() => {
     if (paused || n < 2) return
-    const wait = items[active]?.motion ? 6000 : INTERVAL
+    const it = items[active]
+    const wait = it?.hold ? it.hold * 1000 : it?.motion ? 6000 : INTERVAL
     const id = setTimeout(() => setActive((a) => (a + 1) % n), wait)
     return () => clearTimeout(id)
   }, [paused, n, active, items])
@@ -72,11 +98,11 @@ export default function HeroStack({ items }: { items: Showcase[] }) {
             </>
           )
           return p.slug ? (
-            <TLink key={p.title} to={`/work/${p.slug}`} data-cursor={depth === 0 ? 'View' : undefined} aria-hidden={depth !== 0} tabIndex={depth === 0 ? 0 : -1} className={cls} style={style}>
+            <TLink key={p.image} to={`/work/${p.slug}`} data-cursor={depth === 0 ? 'View' : undefined} aria-hidden={depth !== 0} tabIndex={depth === 0 ? 0 : -1} className={cls} style={style}>
               {body}
             </TLink>
           ) : (
-            <div key={p.title} aria-hidden={depth !== 0} className={cls} style={style}>
+            <div key={p.image} aria-hidden={depth !== 0} className={cls} style={style}>
               {body}
             </div>
           )
@@ -88,7 +114,7 @@ export default function HeroStack({ items }: { items: Showcase[] }) {
         <div className="flex flex-1 gap-1.5">
           {items.map((p, i) => (
             <button
-              key={p.title}
+              key={p.image}
               onClick={() => setActive(i)}
               aria-label={`Show ${p.title}`}
               className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ${i === active ? 'bg-paper' : 'bg-paper/15 hover:bg-paper/40'}`}
