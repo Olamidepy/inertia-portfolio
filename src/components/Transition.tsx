@@ -59,7 +59,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         <div className="tp h-full flex-1 scale-y-0 bg-flame" />
         <div className="tp h-full flex-1 scale-y-0 bg-rose" />
         <div className="tp h-full flex-1 scale-y-0 bg-ink" />
-        <img src="/inertia-mark.png" alt="" className="tl absolute left-1/2 top-1/2 w-24 -translate-x-1/2 -translate-y-1/2 opacity-0" />
+        <img src="/inertia-mark-mono.png" alt="" className="tl absolute left-1/2 top-1/2 w-24 -translate-x-1/2 -translate-y-1/2 opacity-0" />
       </div>
     </TransitionCtx.Provider>
   )

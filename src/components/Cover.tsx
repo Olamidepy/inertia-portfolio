@@ -1,8 +1,15 @@
 import { img } from '../cloudinary'
-import type { Project } from '../data'
+import { type Project, projects } from '../data'
 
 export default function Cover({ project, size = 'md' }: { project: Project; size?: 'sm' | 'md' | 'lg' }) {
-  const { bg, fg, mark } = project.cover
+  const { mark } = project.cover
+  const tones = [
+    ['#f5f1ea', '#050505'],
+    ['#1c1c1c', '#f5f1ea'],
+    ['#2a2a2a', '#f5f1ea'],
+    ['#d9d5ce', '#050505'],
+  ]
+  const [bg, fg] = tones[Math.max(0, projects.findIndex((p) => p.slug === project.slug)) % tones.length]
   const src = img(project.image, size === 'lg' ? 2400 : 1400)
   if (src) {
     return <img src={src} alt={`${project.title} cover`} className="h-full w-full object-cover" loading="lazy" />

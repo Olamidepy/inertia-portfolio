@@ -36,7 +36,7 @@ export default function Preloader({ onReveal, onDone }: { onReveal: () => void; 
       </div>
       <div className="pl-panel absolute inset-0 flex items-center justify-center bg-ink">
         <div className="pl-inner flex w-[min(70vw,560px)] flex-col items-center">
-          <img src="/inertia-wordmark.png" alt="" className="pl-logo w-full" />
+          <img src="/inertia-wordmark-mono.png" alt="" className="pl-logo w-full" />
           <div className="mt-10 h-px w-full bg-line">
             <div className="pl-bar bg-gradient h-px w-full origin-left scale-x-0" />
           </div>

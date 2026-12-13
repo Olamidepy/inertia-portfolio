@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import BlobField from '../components/BlobField'
 import ProcessSteps from '../components/ProcessSteps'
 import Socials from '../components/Socials'
 import { G, Lines } from '../components/Split'
@@ -45,9 +44,9 @@ export default function About() {
           </h1>
           <div className="ab-img relative aspect-[4/5] overflow-hidden rounded-[28px]">
             <div className="ab-img-inner -mt-[6%] h-[112%]">
-              {portrait ? <img src={portrait} alt={profile.fullName} className="h-full w-full object-cover" /> : <BlobField />}
+              {portrait ? <img src={portrait} alt={profile.fullName} className="h-full w-full object-cover" /> : <div className="h-full w-full bg-panel" />}
             </div>
-            {!portrait && <img src="/inertia-mark.png" alt="" className="absolute left-1/2 top-1/2 w-28 -translate-x-1/2 -translate-y-1/2" />}
+            {!portrait && <img src="/inertia-mark-mono.png" alt="" className="absolute left-1/2 top-1/2 w-28 -translate-x-1/2 -translate-y-1/2" />}
           </div>
         </div>
       </section>

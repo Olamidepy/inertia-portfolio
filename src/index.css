@@ -6,16 +6,16 @@
   --color-paper: #f5f1ea;
   --color-mute: #8d8a84;
   --color-line: rgb(245 241 234 / 0.1);
-  --color-sun: #ffb04a;
-  --color-flame: #ff5a2a;
-  --color-rose: #ff2e55;
-  --color-wine: #8a0f35;
+  --color-sun: #f5f1ea;
+  --color-flame: #f5f1ea;
+  --color-rose: #f5f1ea;
+  --color-wine: #2a2a2a;
   --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Archivo', ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --grad: linear-gradient(115deg, #ffb04a 0%, #ff5a2a 38%, #ff2e55 72%, #8a0f35 100%);
+  --grad: #f5f1ea;
 }
 
 html {
@@ -47,25 +47,17 @@ body {
 }
 
 ::selection {
-  background: var(--color-rose);
+  background: var(--color-paper);
   color: var(--color-ink);
 }
 
+/* Black and white: former gradient helpers now map to solid paper */
 .text-gradient {
-  background: var(--grad);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: grad-shift 6s ease-in-out infinite alternate;
+  color: var(--color-paper);
 }
-.bg-gradient {
-  background: var(--grad);
-}
+.bg-gradient,
 .bg-gradient-anim {
-  background: linear-gradient(115deg, #ffb04a, #ff5a2a, #ff2e55, #ff5a2a, #ffb04a);
-  background-size: 300% 300%;
-  animation: grad-shift 10s ease-in-out infinite alternate;
+  background: var(--color-paper);
 }
 @keyframes grad-shift {
   from {
@@ -74,24 +66,6 @@ body {
   to {
     background-position: 100% 50%;
   }
-}
-
-.grain::after {
-  content: '';
-  position: fixed;
-  inset: -50%;
-  pointer-events: none;
-  z-index: 90;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 0.8s steps(4) infinite;
-}
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-3%, 2%); }
-  50% { transform: translate(2%, -3%); }
-  75% { transform: translate(-2%, -2%); }
-  100% { transform: translate(3%, 3%); }
 }
 
 @keyframes pulse-dot {

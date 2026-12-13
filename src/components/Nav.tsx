@@ -60,7 +60,7 @@ export default function Nav() {
           }`}
         >
           <TLink to="/" className="block" aria-label="Inertia Studio, home">
-            <img src="/inertia-wordmark.png" alt="Inertia" className="h-3.5 w-auto md:h-4" />
+            <img src="/inertia-wordmark-mono.png" alt="Inertia" className="h-3.5 w-auto md:h-4" />
           </TLink>
           <ul className="hidden items-center gap-1 text-sm md:flex">
             {links.map((l) => (
@@ -80,10 +80,10 @@ export default function Nav() {
           <Magnetic>
             <TLink
               to="/#contact"
-              className="group relative block overflow-hidden rounded-full bg-paper px-5 py-2.5 text-sm font-medium text-ink"
+              className="group relative block overflow-hidden rounded-full border border-paper bg-paper px-5 py-2.5 text-sm font-medium text-ink"
             >
-              <span className="bg-gradient absolute inset-0 translate-y-full rounded-full transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-y-0" />
-              <span className="relative">Let’s talk</span>
+              <span className="absolute inset-0 translate-y-full rounded-full bg-ink transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-y-0" />
+              <span className="relative transition-colors duration-500 group-hover:text-paper">Let’s talk</span>
             </TLink>
           </Magnetic>
           </div>
@@ -98,7 +98,7 @@ export default function Nav() {
           </button>
         </nav>
       </header>
-      <div ref={menu} className="bg-gradient-anim fixed inset-0 z-40 hidden flex-col justify-end p-8 pb-16 text-ink md:hidden">
+      <div ref={menu} className="fixed inset-0 z-40 bg-paper hidden flex-col justify-end p-8 pb-16 text-ink md:hidden">
         <ul className="text-6xl font-semibold tracking-[-0.05em]">
           {links.map((l) => (
             <li key={l.label} className="overflow-hidden">

@@ -68,8 +68,6 @@ export default function Contact() {
 
   return (
     <section ref={root} id="contact" className="relative overflow-hidden border-t border-line px-6 py-28 md:px-10 md:py-40">
-      <div className="pointer-events-none absolute -left-40 top-20 h-[36rem] w-[36rem] rounded-full bg-rose/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-20 bottom-0 h-[28rem] w-[28rem] rounded-full bg-sun/15 blur-[120px]" />
       <div className="relative mx-auto grid max-w-7xl gap-16 md:grid-cols-[1fr_1.4fr]">
         <div>
           <p data-reveal className="mb-8 flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-mute">
@@ -167,10 +165,10 @@ export default function Contact() {
             <Magnetic strength={0.15} className="mt-10 w-full">
               <button
                 type="submit"
-                className="group relative w-full overflow-hidden rounded-full bg-paper py-4 font-medium text-ink"
+                className="group relative w-full overflow-hidden rounded-full border border-paper bg-paper py-4 font-medium text-ink"
               >
-                <span className="bg-gradient absolute inset-0 translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-y-0" />
-                <span className="relative">Prepare my brief</span>
+                <span className="absolute inset-0 translate-y-full bg-ink transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-y-0" />
+                <span className="relative transition-colors duration-500 group-hover:text-paper">Prepare my brief</span>
               </button>
             </Magnetic>
           )}
