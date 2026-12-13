@@ -32,7 +32,7 @@ export const profile = {
   studio: 'Inertia Studio',
   email: 'inertia.stdio@gmail.com',
   whatsapp: '2348106139399',
-  cv: '',
+  cv: '/Olamide-CV.pdf',
   /** Cloudinary public ID or link for your portrait */
   portrait: '',
   /** Cloudinary public IDs or links for the About page reel */

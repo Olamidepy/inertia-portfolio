@@ -6,22 +6,15 @@ import { G, Lines } from '../components/Split'
 import { TLink } from '../components/Transition'
 import { Label } from '../components/ui'
 import { experience, faqs, profile, projects, services, stats } from '../data'
-import { useGsap, useLagosTime, useReveals } from '../hooks'
+import { useGsap, useReveals } from '../hooks'
 import { gsap, ScrollTrigger } from '../motion'
 
 const waLink = (text: string) => `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(text)}`
 
-function nextMonth() {
-  const d = new Date()
-  d.setDate(1)
-  d.setMonth(d.getMonth() + 1)
-  return d.toLocaleString('en-GB', { month: 'long', year: 'numeric' })
-}
 
 /* ---------------- Hero ---------------- */
 function Hero({ ready }: { ready: boolean }) {
   const root = useRef<HTMLElement>(null)
-  const time = useLagosTime()
 
   useGsap(
     root,
@@ -41,24 +34,17 @@ function Hero({ ready }: { ready: boolean }) {
     <section ref={root} id="top" className="relative px-6 pb-16 pt-32 md:px-10 md:pb-20 md:pt-36">
       <div className="mx-auto grid max-w-7xl gap-14 lg:min-h-[calc(100svh-14rem)] lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-20">
         <div className="flex flex-col">
-          <div className="h-fade flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-paper/55">
-            <span className="inline-flex items-center gap-2">
-              <span className="live-dot h-2 w-2 rounded-full bg-green-400" />
-              Booking projects for {nextMonth()}
-            </span>
-            <span>
-              {profile.location} · {time}
-            </span>
-          </div>
+          <p className="h-fade text-sm text-mute">
+            {profile.role} · {profile.studio}
+          </p>
 
-          <h1 className="h-fade title mt-8 max-w-[40rem] text-[clamp(2.1rem,3.7vw,3.4rem)]">
-            Brands people remember, <span className="tone">products people use.</span>
+          <h1 className="h-fade title mt-6 max-w-[36rem] text-[clamp(2rem,3.4vw,3.1rem)]">
+            I design brands and products <span className="tone">people remember.</span>
           </h1>
 
-          <p className="h-fade mt-7 max-w-[32rem] leading-relaxed text-paper/55 md:text-lg">
-            <span className="font-medium text-paper">Most brands outgrow the identity they launched with, and nobody says it out loud.</span>{' '}
-            I’m {profile.name}, founder of {profile.studio}. I design the brand, the product and the website as one system, then build the
-            frontend that takes it live.
+          <p className="h-fade mt-6 max-w-[30rem] leading-relaxed text-paper/55 md:text-lg">
+            I’m {profile.name}, founder of {profile.studio} in Lagos. Identity, UI/UX and the frontend build, handled by one designer from
+            start to launch.
           </p>
 
           <div className="h-fade mt-9 flex flex-wrap items-center gap-3">
@@ -70,24 +56,14 @@ function Hero({ ready }: { ready: boolean }) {
             >
               Book an intro call ↗
             </a>
-            <TLink to="/#contact" className="rounded-full bg-[#1c1c1c] px-6 py-3.5 font-medium text-paper transition-colors hover:bg-[#262626]">
-              Send a message ↗
-            </TLink>
-            {profile.cv && (
-              <a href={profile.cv} download className="px-3 py-3.5 text-paper/60 underline-offset-4 hover:text-paper hover:underline">
-                Download CV ↓
-              </a>
-            )}
+            <a
+              href={profile.cv}
+              download
+              className="rounded-full bg-[#1c1c1c] px-6 py-3.5 font-medium text-paper transition-colors hover:bg-[#262626]"
+            >
+              Download my CV ↓
+            </a>
           </div>
-
-          <dl className="h-fade mt-14 grid max-w-[32rem] grid-cols-3 gap-6 border-t border-line pt-6">
-            {stats.slice(0, 3).map((st) => (
-              <div key={st.label}>
-                <dt className="title text-2xl md:text-3xl">{st.value}</dt>
-                <dd className="mt-1 text-xs leading-snug text-mute">{st.label}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         <div className="h-stack lg:pl-4">

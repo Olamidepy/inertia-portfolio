@@ -100,19 +100,18 @@ body {
   font-variation-settings: 'wdth' 125;
 }
 .font-serif {
+  font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
   font-style: italic;
   font-weight: 300;
-  font-stretch: 100%;
   letter-spacing: -0.02em;
 }
 
-/* Headings: modest size, semi-condensed Archivo, tight and calm */
+/* Headings: Poppins, modest size, calm */
 .title {
+  font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
   font-weight: 600;
-  font-stretch: 92%;
-  font-variation-settings: 'wdth' 92;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
 }
 /* Two-tone accent: the second half of a heading sits a step back */
 .tone {
