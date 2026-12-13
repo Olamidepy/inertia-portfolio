@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { profile } from '../data'
 import { getLenis } from '../motion'
+import CalEmbed from './CalEmbed'
 
 /* ------------------------------------------------------------------ */
 /* Settings                                                            */
@@ -73,11 +74,19 @@ export function BookingProvider({ children }: { children: ReactNode }) {
           </button>
         </header>
         <div className="flex-1 overflow-y-auto" data-lenis-prevent>
-          {isOpen && <Scheduler onDone={() => setOpen(false)} />}
+          {isOpen && <BookingBody onDone={() => setOpen(false)} />}
         </div>
       </aside>
     </BookCtx.Provider>
   )
+}
+
+/* ------------------------------------------------------------------ */
+
+/** Cal.com calendar when a link is set, otherwise the built-in request form. */
+export function BookingBody({ onDone, theme = 'light' }: { onDone?: () => void; theme?: 'light' | 'dark' }) {
+  if (profile.calLink) return <CalEmbed link={profile.calLink} theme={theme} className="min-h-[640px]" />
+  return <Scheduler onDone={onDone ?? (() => {})} />
 }
 
 /* ------------------------------------------------------------------ */

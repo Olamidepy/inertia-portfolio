@@ -33,6 +33,8 @@ export const profile = {
   email: 'inertia.stdio@gmail.com',
   whatsapp: '2348106139399',
   cv: '/Olamide-CV.pdf',
+  /** Your Cal.com event path, e.g. 'olamide/30min'. Leave empty to use the built-in request form. */
+  calLink: '',
   /** Cloudinary public ID or link for your portrait */
   portrait: '/olamide.jpg',
   /** Cloudinary public IDs or links for the About page reel */
