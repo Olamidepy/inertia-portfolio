@@ -60,6 +60,22 @@ export const stats = [
   { value: '240+', label: 'Appreciations on Behance' },
 ]
 
+/** Brand grids shown in the hero card stack. `motion` plays instead of the image when set. */
+export type Showcase = { title: string; tag: string; image: string; motion?: string; slug?: string }
+
+export const showcase: Showcase[] = [
+  { title: 'Selected work', tag: 'Brand reel', image: '/work/reel.jpg', motion: '/work/reel.mp4' },
+  { title: 'Spotlight', tag: 'Brand · Product', image: '/work/spotlight.jpg', slug: 'spotlight' },
+  { title: 'Neon Noir', tag: 'Brand identity', image: '/work/neon-noir.jpg' },
+  { title: 'Titó', tag: 'Brand identity', image: '/work/tito.jpg' },
+  { title: 'Àṣàkẹ́', tag: 'Brand identity', image: '/work/asake.jpg' },
+  { title: 'Silo', tag: 'Brand identity', image: '/work/silo.jpg' },
+  { title: 'Lumin', tag: 'Brand identity', image: '/work/lumin.jpg' },
+  { title: 'Fold', tag: 'Brand identity', image: '/work/fold.jpg' },
+  { title: 'Aayu', tag: 'Brand identity', image: '/work/aayu.jpg' },
+  { title: 'SevisPNG', tag: 'Brand identity', image: '/work/sevispng.jpg' },
+]
+
 export const projects: Project[] = [
   {
     slug: 'spotlight',
@@ -82,6 +98,7 @@ export const projects: Project[] = [
     outcome:
       'A clear, energetic brand and a product that turns a noisy campus calendar into a short list of things worth showing up for.',
     cover: { bg: '#ff5a1f', fg: '#0b0b0b', mark: 'Spotlight' },
+    image: '/work/spotlight.jpg',
     featured: true,
   },
   {

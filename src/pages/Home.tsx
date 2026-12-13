@@ -6,7 +6,7 @@ import HeroStack from '../components/HeroStack'
 import { G, Lines } from '../components/Split'
 import { TLink } from '../components/Transition'
 import { Label } from '../components/ui'
-import { experience, faqs, profile, projects, services, stats } from '../data'
+import { experience, faqs, profile, projects, services, showcase, stats } from '../data'
 import { useGsap, useReveals } from '../hooks'
 import { gsap, ScrollTrigger } from '../motion'
 
@@ -28,8 +28,6 @@ function Hero({ ready }: { ready: boolean }) {
     },
     [ready],
   )
-
-  const stack = [...projects.filter((p) => p.featured), ...projects.filter((p) => !p.featured)].slice(0, 6)
 
   return (
     <section ref={root} id="top" className="relative px-6 pb-16 pt-32 md:px-10 md:pb-20 md:pt-36">
@@ -66,7 +64,7 @@ function Hero({ ready }: { ready: boolean }) {
         </div>
 
         <div className="h-stack lg:pl-4">
-          <HeroStack items={stack} />
+          <HeroStack items={showcase} />
         </div>
       </div>
     </section>
