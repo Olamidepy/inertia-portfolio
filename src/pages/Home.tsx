@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Contact from '../components/Contact'
 import Cover from '../components/Cover'
+import FieldLines from '../components/FieldLines'
 import Magnetic from '../components/Magnetic'
 import { G, Lines } from '../components/Split'
 import { TLink } from '../components/Transition'
@@ -19,6 +20,32 @@ function nextMonth() {
 }
 
 /* ---------------- Hero ---------------- */
+const roles = ['brand identities', 'digital products', 'websites', 'design systems']
+
+function RollingWord() {
+  const [i, setI] = useState(0)
+  const ref = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    const id = setInterval(() => {
+      const el = ref.current
+      if (!el) return
+      gsap
+        .timeline()
+        .to(el, { yPercent: -110, opacity: 0, duration: 0.45, ease: 'power3.in' })
+        .add(() => setI((n) => (n + 1) % roles.length))
+        .fromTo(el, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: 'expo.out' })
+    }, 2600)
+    return () => clearInterval(id)
+  }, [])
+  return (
+    <span className="relative inline-block overflow-hidden align-bottom">
+      <span ref={ref} className="inline-block font-serif text-paper">
+        {roles[i]}
+      </span>
+    </span>
+  )
+}
+
 function Hero({ ready }: { ready: boolean }) {
   const root = useRef<HTMLElement>(null)
   const time = useLagosTime()
@@ -29,16 +56,33 @@ function Hero({ ready }: { ready: boolean }) {
       if (!ready) return
       gsap
         .timeline()
-        .from('.h-line > span', { yPercent: 115, duration: 1.4, stagger: 0.09, ease: 'expo.out' })
-        .from('.h-fade', { y: 24, opacity: 0, duration: 1, stagger: 0.07, ease: 'expo.out' }, '-=1')
+        .from('.h-field', { opacity: 0, duration: 2.4, ease: 'power2.out' }, 0)
+        .from('.h-line > span', { yPercent: 115, skewY: 6, duration: 1.5, stagger: 0.1, ease: 'expo.out' }, 0.1)
+        .from('.h-rule', { scaleX: 0, transformOrigin: '0% 50%', duration: 1.4, ease: 'expo.inOut' }, 0.5)
+        .from('.h-fade', { y: 24, opacity: 0, duration: 1, stagger: 0.07, ease: 'expo.out' }, 0.7)
+      gsap.to('.h-inner', {
+        yPercent: -12,
+        opacity: 0,
+        ease: 'none',
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+      })
+      gsap.to('.h-clients', { xPercent: -50, ease: 'none', duration: 40, repeat: -1 })
     },
     [ready],
   )
 
+  const clients = projects.map((p) => p.title)
+
   return (
-    <section ref={root} id="top" className="px-6 pb-24 pt-40 md:px-10 md:pb-32 md:pt-48">
-      <div className="mx-auto max-w-7xl">
-        <div className="h-fade flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-paper/60">
+    <section ref={root} id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden">
+      <div className="h-field absolute inset-0">
+        <FieldLines />
+      </div>
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_75%,#050505_30%,transparent_72%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink to-transparent" />
+
+      <div className="h-inner relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-6 pb-14 pt-36 md:px-10">
+        <div className="h-fade mb-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-paper/60">
           <span className="inline-flex items-center gap-2">
             <span className="live-dot h-2 w-2 rounded-full bg-green-400" />
             Booking projects for {nextMonth()}
@@ -48,48 +92,95 @@ function Hero({ ready }: { ready: boolean }) {
           </span>
         </div>
 
-        <h1 className="font-wide mt-10 text-[clamp(2.8rem,8.2vw,8.5rem)] font-extrabold leading-[0.92] tracking-[-0.045em]">
-          <span className="h-line block overflow-hidden pb-[0.06em]">
-            <span className="inline-block">Brands people</span>
-          </span>
-          <span className="h-line block overflow-hidden pb-[0.06em]">
-            <span className="inline-block">
-              <G>remember.</G>
+        <h1 className="font-wide text-[clamp(2.6rem,min(5.3vw,13vh),7rem)] font-extrabold leading-[0.9] tracking-[-0.045em]">
+          <span className="h-line block overflow-hidden pb-[0.06em] md:whitespace-nowrap">
+            <span className="inline-block origin-bottom-left">
+              Brands people <G>remember.</G>
             </span>
           </span>
-          <span className="h-line block overflow-hidden pb-[0.06em]">
-            <span className="inline-block">Products people</span>
-          </span>
-          <span className="h-line block overflow-hidden pb-[0.06em]">
-            <span className="inline-block">
-              <G>use.</G>
+          <span className="h-line block overflow-hidden pb-[0.06em] md:whitespace-nowrap">
+            <span className="inline-block origin-bottom-left">
+              Products people <G>use.</G>
             </span>
           </span>
         </h1>
 
-        <div className="mt-14 grid gap-10 border-t border-line pt-10 md:grid-cols-[1.3fr_1fr] md:items-end">
+        <div className="h-rule mt-12 h-px w-full bg-line" />
+
+        <div className="mt-8 grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
           <p className="h-fade max-w-xl text-lg leading-relaxed text-paper/70 md:text-xl">
-            I’m {profile.name}, a brand identity and product designer and the founder of {profile.studio}. Tell me what
-            you’re building and where your brand falls short of it.
+            I’m {profile.name}, founder of {profile.studio}. I design <RollingWord />
+            <br className="hidden md:block" /> and build the frontend that takes them live.
           </p>
-          <div className="h-fade flex flex-col items-start gap-4 md:items-end">
+          <div className="h-fade flex flex-wrap items-center gap-3 md:justify-end">
             <Magnetic>
               <a
                 href={waLink("Hi Olamide, I'd like to book a call about a project.")}
                 target="_blank"
                 rel="noreferrer"
-                className="block rounded-full bg-paper px-7 py-4 font-semibold text-ink transition-transform hover:scale-105"
+                className="group relative block overflow-hidden rounded-full border border-paper bg-paper px-7 py-4 font-semibold text-ink"
               >
-                Book a 30 minute call →
+                <span className="absolute inset-0 translate-y-full rounded-full bg-ink transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-y-0" />
+                <span className="relative transition-colors duration-500 group-hover:text-paper">Book a call →</span>
               </a>
             </Magnetic>
-            <TLink to="/#contact" className="text-sm text-paper/60 underline-offset-4 hover:text-paper hover:underline">
-              Prefer to write? Send a message
-            </TLink>
+            {profile.cv && (
+              <Magnetic>
+                <a
+                  href={profile.cv}
+                  download
+                  className="block rounded-full border border-paper/30 px-7 py-4 font-medium transition-colors hover:border-paper"
+                >
+                  Download CV ↓
+                </a>
+              </Magnetic>
+            )}
           </div>
         </div>
       </div>
+
+      <div className="h-fade relative border-t border-line py-5" aria-hidden>
+        <div className="h-clients flex w-max">
+          {[0, 1].map((k) => (
+            <div key={k} className="flex shrink-0 items-center">
+              {clients.map((c) => (
+                <span key={c + k} className="font-wide flex items-center gap-10 px-5 text-sm font-semibold uppercase tracking-[0.25em] text-paper/45">
+                  {c}
+                  <img src="/inertia-mark-mono.png" alt="" className="h-3 opacity-40" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
+  )
+}
+
+/* ---------------- Scroll band ---------------- */
+function Band() {
+  const root = useRef<HTMLDivElement>(null)
+  useGsap(root, () => {
+    gsap.fromTo('.bd-a', { xPercent: 0 }, { xPercent: -30, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } })
+    gsap.fromTo('.bd-b', { xPercent: -30 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } })
+  })
+  const words = ['Brand', 'Product', 'Web', 'Identity', 'Interface', 'Motion']
+  const row = (cls: string, outline: boolean) => (
+    <div className={`${cls} flex w-max gap-8 whitespace-nowrap`}>
+      {[...words, ...words, ...words].map((w, i) => (
+        <span key={i} className={`font-wide text-[clamp(3rem,9vw,8rem)] font-extrabold leading-none tracking-[-0.04em] ${outline ? 'outline-text' : 'text-paper'}`}>
+          {w}
+          <span className="px-6 text-paper/30">/</span>
+        </span>
+      ))}
+    </div>
+  )
+  return (
+    <div ref={root} className="overflow-hidden py-16 md:py-24" aria-hidden>
+      {row('bd-a', false)}
+      <div className="mt-2" />
+      {row('bd-b', true)}
+    </div>
   )
 }
 
@@ -99,7 +190,12 @@ function Work() {
   const featured = projects.filter((p) => p.featured)
   useGsap(root, () => {
     gsap.utils.toArray<HTMLElement>('.fw-card').forEach((c, i) => {
-      gsap.from(c, { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', delay: (i % 2) * 0.1, scrollTrigger: { trigger: c, start: 'top 90%' } })
+      const media = c.querySelector('.fw-media')
+      const inner = c.querySelector('.fw-inner')
+      gsap.fromTo(media, { clipPath: 'inset(100% 0% 0% 0% round 16px)' }, { clipPath: 'inset(0% 0% 0% 0% round 16px)', duration: 1.4, ease: 'expo.inOut', delay: (i % 2) * 0.12, scrollTrigger: { trigger: c, start: 'top 85%' } })
+      gsap.fromTo(inner, { scale: 1.25 }, { scale: 1, duration: 1.8, ease: 'expo.out', delay: (i % 2) * 0.12, scrollTrigger: { trigger: c, start: 'top 85%' } })
+      gsap.fromTo(inner, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } })
+      gsap.from(c.querySelectorAll('.fw-meta'), { y: 20, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.4 + (i % 2) * 0.12, scrollTrigger: { trigger: c, start: 'top 85%' } })
     })
   })
   useReveals(root)
@@ -121,16 +217,18 @@ function Work() {
         <div className="grid gap-x-6 gap-y-14 md:grid-cols-2">
           {featured.map((p) => (
             <TLink key={p.slug} to={`/work/${p.slug}`} className="fw-card group block" data-cursor="View">
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl">
-                <div className="h-full w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.03]">
-                  <Cover project={p} />
+              <div className="fw-media aspect-[4/3] overflow-hidden rounded-2xl">
+                <div className="fw-inner h-[112%] w-full -mt-[6%]">
+                  <div className="h-full w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.04]">
+                    <Cover project={p} />
+                  </div>
                 </div>
               </div>
-              <div className="mt-5 flex items-baseline justify-between gap-6">
+              <div className="fw-meta mt-5 flex items-baseline justify-between gap-6">
                 <h3 className="font-wide text-xl font-bold tracking-tight md:text-2xl">{p.title}</h3>
                 <span className="text-sm text-mute">{p.categories.join(', ')}</span>
               </div>
-              <p className="mt-1 text-paper/60">{p.tagline}</p>
+              <p className="fw-meta mt-1 text-paper/60">{p.tagline}</p>
             </TLink>
           ))}
         </div>
@@ -163,12 +261,13 @@ function Services() {
         </h2>
         <ol className="sv-list mt-16 border-t border-ink/15">
           {services.map((s, i) => (
-            <li key={s.title} className="sv-row group grid grid-cols-[3rem_1fr] items-baseline gap-4 border-b border-ink/15 py-7 md:grid-cols-[5rem_1.1fr_1fr]">
-              <span className="text-sm font-semibold text-ink/50">0{i + 1}</span>
-              <h3 className="font-wide text-2xl font-bold tracking-[-0.03em] transition-transform duration-500 group-hover:translate-x-2 md:text-4xl">
+            <li key={s.title} className="sv-row group relative grid grid-cols-[3rem_1fr] items-baseline gap-4 overflow-hidden border-b border-ink/15 py-7 md:grid-cols-[5rem_1.1fr_1fr]">
+              <span className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-y-100" />
+              <span className="relative pl-2 text-sm font-semibold text-ink/50 transition-colors group-hover:text-paper/50">0{i + 1}</span>
+              <h3 className="font-wide relative text-2xl font-bold tracking-[-0.03em] transition-all duration-500 group-hover:translate-x-3 group-hover:text-paper md:text-4xl">
                 {s.title}
               </h3>
-              <p className="col-start-2 max-w-md text-ink/65 md:col-start-auto">{s.body}</p>
+              <p className="relative col-start-2 max-w-md pr-2 text-ink/65 transition-colors group-hover:text-paper/70 md:col-start-auto">{s.body}</p>
             </li>
           ))}
         </ol>
@@ -329,6 +428,7 @@ export default function Home({ ready }: { ready: boolean }) {
     <main>
       <Hero ready={ready} />
       <Work />
+      <Band />
       <Services />
       <HowItStarts />
       <Statement />
