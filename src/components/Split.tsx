@@ -14,5 +14,5 @@ export function Lines({ lines, className = '' }: { lines: ReactNode[]; className
 }
 
 export function G({ children }: { children: ReactNode }) {
-  return <span className="font-serif font-normal italic text-gradient pr-[0.06em]">{children}</span>
+  return <span className="font-serif font-normal italic tone pr-[0.06em]">{children}</span>
 }

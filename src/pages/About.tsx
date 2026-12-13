@@ -29,7 +29,7 @@ export default function About() {
     <main ref={root}>
       <section className="px-6 pb-20 pt-40 md:px-10">
         <div className="mx-auto grid max-w-7xl items-end gap-12 lg:grid-cols-[1.4fr_1fr]">
-          <h1 className="ab-h font-wide text-[clamp(2.2rem,4.4vw,4.4rem)] font-extrabold leading-[0.98] tracking-[-0.04em]">
+          <h1 className="ab-h title text-[clamp(2rem,3.6vw,3.4rem)]">
             {[
               <>I’m {profile.name},</>,
               <>a brand & product</>,
@@ -75,7 +75,7 @@ export default function About() {
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <Label n="02">Essential stack</Label>
-              <h2 className="font-wide text-4xl font-extrabold tracking-[-0.04em] md:text-6xl">
+              <h2 className="title text-3xl md:text-[2.9rem]">
                 <Lines lines={[<>Tools I <G>live in.</G></>]} />
               </h2>
             </div>
@@ -87,7 +87,7 @@ export default function About() {
                 className="tool group relative flex aspect-square flex-col justify-between overflow-hidden rounded-3xl border border-line bg-panel p-5 transition-colors duration-500 hover:border-transparent"
               >
                 <span className="bg-gradient absolute inset-0 scale-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-150" />
-                <span className="font-wide relative text-4xl font-extrabold tracking-tight transition-colors group-hover:text-ink">
+                <span className="title relative text-3xl transition-colors group-hover:text-ink">
                   {t.name.slice(0, 2)}
                 </span>
                 <span className="relative transition-colors group-hover:text-ink">
@@ -108,7 +108,7 @@ export default function About() {
               {experience.map((e) => (
                 <li key={e.org} data-reveal className="border-b border-line py-7">
                   <p className="text-sm text-mute">{e.period}</p>
-                  <p className="font-wide mt-1 text-xl font-bold">{e.org}</p>
+                  <p className="title mt-1 text-xl font-bold">{e.org}</p>
                   <p className="text-paper/60">{e.role}</p>
                 </li>
               ))}
@@ -119,7 +119,7 @@ export default function About() {
             <ul className="border-t border-line">
               {education.map((e) => (
                 <li key={e.org} data-reveal className="border-b border-line py-7">
-                  <p className="font-wide text-xl font-bold">{e.org}</p>
+                  <p className="title text-xl font-bold">{e.org}</p>
                   <p className="text-paper/60">{e.detail}</p>
                 </li>
               ))}

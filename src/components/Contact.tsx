@@ -75,7 +75,7 @@ export default function Contact() {
             <span className="h-px w-10 bg-line" />
             Contact
           </p>
-          <h2 className="font-wide text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-7xl">
+          <h2 className="title text-3xl md:text-[2.9rem]">
             <Lines lines={['Have something', <G>in mind?</G>]} />
           </h2>
           <p data-reveal className="mt-6 max-w-sm leading-relaxed text-paper/60">

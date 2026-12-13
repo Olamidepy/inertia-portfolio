@@ -26,7 +26,7 @@ export default function ProcessSteps({ n = '02' }: { n?: string }) {
         <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <Label n={n}>Process</Label>
-            <h2 className="font-wide text-4xl font-extrabold leading-[0.95] tracking-[-0.04em] md:text-6xl">
+            <h2 className="title text-3xl md:text-[2.9rem]">
               <Lines lines={['My design', <G>process.</G>]} />
             </h2>
           </div>
@@ -43,14 +43,14 @@ export default function ProcessSteps({ n = '02' }: { n?: string }) {
               <span className="bg-gradient absolute inset-0 translate-y-full transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-y-0" />
               <div className="relative transition-colors duration-500 group-hover:text-ink">
                 <span className="relative block h-12">
-                  <span className="font-wide text-gradient absolute left-0 top-0 text-5xl font-extrabold transition-opacity duration-500 group-hover:opacity-0">
+                  <span className="title text-gradient absolute left-0 top-0 text-4xl transition-opacity duration-500 group-hover:opacity-0">
                     0{i + 1}
                   </span>
-                  <span className="font-wide absolute left-0 top-0 text-5xl font-extrabold text-ink opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                  <span className="title absolute left-0 top-0 text-4xl text-ink opacity-0 transition-opacity duration-500 group-hover:opacity-100">
                     0{i + 1}
                   </span>
                 </span>
-                <h3 className="font-wide mt-10 text-2xl font-bold tracking-tight">{p.step}</h3>
+                <h3 className="title mt-10 text-2xl font-bold tracking-tight">{p.step}</h3>
                 <p className="mt-3 leading-relaxed text-paper/60 transition-colors group-hover:text-ink/75">{p.body}</p>
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {p.tags.map((t) => (

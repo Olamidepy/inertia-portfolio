@@ -1,40 +1,46 @@
 import { useRef } from 'react'
 import { profile, socials } from '../data'
-import { useGsap, useLagosTime } from '../hooks'
-import { gsap, scrollToTarget } from '../motion'
+import { useLagosTime } from '../hooks'
+import { scrollToTarget } from '../motion'
 import { TLink } from './Transition'
+
+function nextMonth() {
+  const d = new Date()
+  d.setDate(1)
+  d.setMonth(d.getMonth() + 1)
+  return d.toLocaleString('en-GB', { month: 'long', year: 'numeric' })
+}
 
 export default function Footer() {
   const time = useLagosTime()
   const root = useRef<HTMLElement>(null)
-  useGsap(root, () => {
-    gsap.from('.ft-mark', {
-      yPercent: 50,
-      opacity: 0,
-      ease: 'none',
-      scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom bottom', scrub: true },
-    })
-  })
-
   const col = 'mb-4 text-xs uppercase tracking-[0.2em] text-mute'
   const link = 'block py-1 text-paper/70 transition-colors hover:text-paper'
 
   return (
     <footer ref={root} className="relative overflow-hidden border-t border-line px-6 pt-20 md:px-10">
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col justify-between gap-8 border-b border-line pb-16 md:flex-row md:items-end">
-          <h2 className="font-wide text-[clamp(2.2rem,5.5vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
-            Got something
-            <br />
-            <span className="font-serif font-normal">worth building?</span>
-          </h2>
-          <a
-            href={`mailto:${profile.email}`}
-            className="group inline-flex items-center gap-3 rounded-full bg-paper px-7 py-4 font-semibold text-ink transition-transform hover:scale-105"
-          >
-            {profile.email}
-            <span className="transition-transform group-hover:translate-x-1">→</span>
-          </a>
+        <div className="grid gap-10 border-b border-line pb-16 md:grid-cols-[1.2fr_1fr] md:items-end">
+          <div>
+            <p className="mb-5 text-sm text-mute">30 minutes, free</p>
+            <h2 className="title max-w-xl text-[clamp(2rem,3.6vw,3.2rem)]">
+              So let’s make yours <span className="tone">the one they remember.</span>
+            </h2>
+          </div>
+          <div className="max-w-md md:justify-self-end">
+            <p className="leading-relaxed text-paper/55">
+              <span className="font-medium text-paper">Booking projects for {nextMonth()}.</span> We look at your brand, product or website
+              together and I tell you what I’d fix first. The advice is yours to keep, whatever you decide.
+            </p>
+            <a
+              href={`https://wa.me/${profile.whatsapp}?text=${encodeURIComponent("Hi Olamide, I'd like to book an intro call.")}`}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-7 inline-block rounded-full bg-paper px-6 py-3.5 font-semibold text-ink transition-opacity hover:opacity-85"
+            >
+              Book an intro call ↗
+            </a>
+          </div>
         </div>
 
         <div className="grid gap-10 py-14 text-sm sm:grid-cols-2 md:grid-cols-4">
@@ -75,17 +81,26 @@ export default function Footer() {
             <a className={link} href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">
               WhatsApp
             </a>
-            <p className="mt-6 max-w-[14rem] font-serif text-lg leading-snug text-paper/80">Simple ideas, carried all the way.</p>
+            <a className={link} href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-2 border-t border-line py-6 text-xs text-mute md:flex-row">
-          <p>
-            © {new Date().getFullYear()} {profile.fullName}
-          </p>
+        <div className="grid gap-12 border-t border-line pb-10 pt-14 md:grid-cols-[1fr_1.35fr] md:items-end">
+          <div className="max-w-xs">
+            <p className="text-sm font-medium">Philosophy</p>
+            <p className="mt-3 text-sm leading-relaxed text-paper/55">
+              Inertia is the idea that things keep moving once they start. I build brands the same way: one clear idea, carried through
+              every touchpoint until it runs on its own.
+            </p>
+            <p className="mt-8 text-xs text-mute">
+              © {new Date().getFullYear()} {profile.fullName}
+            </p>
+          </div>
+          <img src="/inertia-wordmark-mono.png" alt={profile.studio} className="w-full md:justify-self-end" />
         </div>
       </div>
-      <img src="/inertia-wordmark-mono.png" alt="" aria-hidden className="ft-mark mx-auto mt-6 w-full max-w-[1600px] translate-y-[18%] px-4" />
     </footer>
   )
 }

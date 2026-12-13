@@ -37,7 +37,7 @@ export default function Work() {
     <main ref={root}>
       <section className="px-6 pb-16 pt-40 md:px-10">
         <div className="mx-auto max-w-7xl">
-          <h1 className="wk-title font-wide text-[clamp(3.5rem,12vw,11rem)] font-extrabold leading-[0.88] tracking-[-0.05em]">
+          <h1 className="wk-title title text-[clamp(2.6rem,6vw,5.2rem)]">
             <span className="block overflow-hidden pb-[0.06em]">
               <span className="inline-block">Selected</span>
             </span>
@@ -89,7 +89,7 @@ export default function Work() {
                   <p className="text-sm text-mute">
                     {p.year} · {p.categories.join(', ')}
                   </p>
-                  <h2 className="font-wide mt-1 text-2xl font-bold tracking-tight md:text-3xl">{p.title}</h2>
+                  <h2 className="title mt-1 text-2xl font-bold tracking-tight md:text-3xl">{p.title}</h2>
                   <p className="mt-1 text-paper/60">{p.tagline}</p>
                 </div>
                 <span className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line text-lg transition-all duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-rose group-hover:text-ink">

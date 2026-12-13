@@ -1,7 +1,7 @@
 import { img } from '../cloudinary'
 import { type Project, projects } from '../data'
 
-export default function Cover({ project, size = 'md' }: { project: Project; size?: 'sm' | 'md' | 'lg' }) {
+export default function Cover({ project, size = 'md', bare = false }: { project: Project; size?: 'sm' | 'md' | 'lg'; bare?: boolean }) {
   const { mark } = project.cover
   const tones = [
     ['#f5f1ea', '#050505'],
@@ -25,9 +25,9 @@ export default function Cover({ project, size = 'md' }: { project: Project; size
         </defs>
         <rect width="100%" height="100%" fill={`url(#g-${project.slug}-${size})`} />
       </svg>
-      <span className={`font-wide relative font-bold tracking-[-0.03em] ${text}`}>{mark}</span>
-      <span className="absolute bottom-4 left-4 text-xs uppercase tracking-[0.2em] opacity-70">{project.categories.join(' / ')}</span>
-      <span className="absolute bottom-4 right-4 text-xs opacity-70">{project.year}</span>
+      <span className={`title relative font-bold tracking-[-0.03em] ${text}`}>{mark}</span>
+      {!bare && <span className="absolute bottom-4 left-4 text-xs uppercase tracking-[0.2em] opacity-70">{project.categories.join(' / ')}</span>}
+      {!bare && <span className="absolute bottom-4 right-4 text-xs opacity-70">{project.year}</span>}
     </div>
   )
 }

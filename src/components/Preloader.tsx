@@ -15,12 +15,12 @@ export default function Preloader({ onReveal, onDone }: { onReveal: () => void; 
     const ctx = gsap.context(() => {
       gsap
         .timeline({ onComplete: onDone })
-        .to(counter, { v: 100, duration: 1.8, ease: 'power3.inOut', onUpdate: () => setN(Math.round(counter.v)) })
-        .fromTo('.pl-logo', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.6, ease: 'power3.inOut' }, 0)
-        .to('.pl-bar', { scaleX: 1, duration: 1.8, ease: 'power3.inOut' }, 0)
+        .to(counter, { v: 100, duration: 1.1, ease: 'power3.inOut', onUpdate: () => setN(Math.round(counter.v)) })
+        .fromTo('.pl-logo', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1, ease: 'power3.inOut' }, 0)
+        .to('.pl-bar', { scaleX: 1, duration: 1.1, ease: 'power3.inOut' }, 0)
         .to('.pl-inner', { y: -40, opacity: 0, duration: 0.5, ease: 'power2.in' }, '+=0.15')
         .add(onReveal, '-=0.1')
-        .to('.pl-panel', { yPercent: -100, duration: 1, stagger: 0.06, ease: 'expo.inOut' }, '<')
+        .to('.pl-panel', { yPercent: -100, duration: 0.7, stagger: 0.04, ease: 'power3.inOut' }, '<')
         .set(root.current, { display: 'none' })
     }, root)
     return () => ctx.revert()

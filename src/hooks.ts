@@ -31,9 +31,9 @@ export function useReveals(scope: RefObject<HTMLElement | null>, deps: unknown[]
     () => {
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
         gsap.from(el, {
-          y: 60,
+          y: 24,
           opacity: 0,
-          duration: 1.2,
+          duration: 0.9,
           ease: 'expo.out',
           delay: Number(el.dataset.delay ?? 0),
           scrollTrigger: { trigger: el, start: 'top 90%' },
@@ -41,10 +41,9 @@ export function useReveals(scope: RefObject<HTMLElement | null>, deps: unknown[]
       })
       gsap.utils.toArray<HTMLElement>('[data-lines]').forEach((el) => {
         gsap.from(el.querySelectorAll('.ln > span'), {
-          yPercent: 110,
-          rotate: 4,
-          duration: 1.3,
-          stagger: 0.08,
+          yPercent: 100,
+          duration: 0.9,
+          stagger: 0.06,
           ease: 'expo.out',
           scrollTrigger: { trigger: el, start: 'top 88%' },
         })

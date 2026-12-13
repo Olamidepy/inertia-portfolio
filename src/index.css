@@ -105,3 +105,16 @@ body {
   font-stretch: 100%;
   letter-spacing: -0.02em;
 }
+
+/* Headings: modest size, semi-condensed Archivo, tight and calm */
+.title {
+  font-weight: 600;
+  font-stretch: 92%;
+  font-variation-settings: 'wdth' 92;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+/* Two-tone accent: the second half of a heading sits a step back */
+.tone {
+  color: rgb(245 241 234 / 0.42);
+}

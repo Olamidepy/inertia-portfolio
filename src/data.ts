@@ -18,6 +18,8 @@ export type Project = {
   image?: string
   /** Extra images shown in the case study gallery */
   gallery?: string[]
+  /** Short looping motion clip for the hero card stack (Cloudinary video ID or .mp4 link) */
+  motion?: string
   link?: { label: string; href: string }
   featured?: boolean
 }

@@ -27,13 +27,11 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         return
       }
       busy.current = true
-      const panels = overlay.current.querySelectorAll('.tp')
-      const label = overlay.current.querySelector('.tl')
+      const veil = overlay.current
       gsap
         .timeline()
-        .set(overlay.current, { pointerEvents: 'auto' })
-        .fromTo(panels, { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: 0.6, stagger: 0.07, ease: 'expo.inOut' })
-        .fromTo(label, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3 }, '-=0.25')
+        .set(veil, { pointerEvents: 'auto' })
+        .to(veil, { opacity: 1, duration: 0.35, ease: 'power2.inOut' })
         .add(() => {
           navigate(targetPath)
           requestAnimationFrame(() => {
@@ -41,9 +39,8 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
             ScrollTrigger.refresh()
           })
         })
-        .to(label, { opacity: 0, duration: 0.2 }, '+=0.15')
-        .to(panels, { scaleY: 0, transformOrigin: '50% 0%', duration: 0.7, stagger: 0.07, ease: 'expo.inOut' })
-        .set(overlay.current, { pointerEvents: 'none' })
+        .to(veil, { opacity: 0, duration: 0.45, ease: 'power2.out' }, '+=0.1')
+        .set(veil, { pointerEvents: 'none' })
         .add(() => {
           busy.current = false
         })
@@ -54,13 +51,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   return (
     <TransitionCtx.Provider value={{ go }}>
       {children}
-      <div ref={overlay} className="pointer-events-none fixed inset-0 z-[80] flex" aria-hidden>
-        <div className="tp h-full flex-1 scale-y-0 bg-sun" />
-        <div className="tp h-full flex-1 scale-y-0 bg-flame" />
-        <div className="tp h-full flex-1 scale-y-0 bg-rose" />
-        <div className="tp h-full flex-1 scale-y-0 bg-ink" />
-        <img src="/inertia-mark-mono.png" alt="" className="tl absolute left-1/2 top-1/2 w-24 -translate-x-1/2 -translate-y-1/2 opacity-0" />
-      </div>
+      <div ref={overlay} className="pointer-events-none fixed inset-0 z-[80] bg-ink opacity-0" aria-hidden />
     </TransitionCtx.Provider>
   )
 }
