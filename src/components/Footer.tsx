@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { profile, socials } from '../data'
 import { useLagosTime } from '../hooks'
 import { scrollToTarget } from '../motion'
+import { useBooking } from './BookCall'
 import { TLink } from './Transition'
 
 function nextMonth() {
@@ -13,6 +14,7 @@ function nextMonth() {
 
 export default function Footer() {
   const time = useLagosTime()
+  const booking = useBooking()
   const root = useRef<HTMLElement>(null)
   const col = 'mb-4 text-xs uppercase tracking-[0.2em] text-mute'
   const link = 'block py-1 text-paper/70 transition-colors hover:text-paper'
@@ -32,14 +34,12 @@ export default function Footer() {
               <span className="font-medium text-paper">Booking projects for {nextMonth()}.</span> We look at your brand, product or website
               together and I tell you what I’d fix first. The advice is yours to keep, whatever you decide.
             </p>
-            <a
-              href={`https://wa.me/${profile.whatsapp}?text=${encodeURIComponent("Hi Olamide, I'd like to book an intro call.")}`}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              onClick={booking.open}
               className="mt-7 inline-block rounded-full bg-paper px-6 py-3.5 font-semibold text-ink transition-opacity hover:opacity-85"
             >
               Book an intro call ↗
-            </a>
+            </button>
           </div>
         </div>
 

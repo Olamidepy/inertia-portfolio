@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
+import { BookingProvider } from './components/BookCall'
 import Cursor from './components/Cursor'
 import Footer from './components/Footer'
 import Nav from './components/Nav'
@@ -23,6 +24,7 @@ export default function App() {
 
   return (
     <TransitionProvider>
+      <BookingProvider>
       <div className="grain">
         {loading && <Preloader onReveal={() => setReady(true)} onDone={() => setLoading(false)} />}
         <Cursor />
@@ -36,6 +38,7 @@ export default function App() {
         </Routes>
         <Footer />
       </div>
+      </BookingProvider>
     </TransitionProvider>
   )
 }

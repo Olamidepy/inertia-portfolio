@@ -34,7 +34,7 @@ export const profile = {
   whatsapp: '2348106139399',
   cv: '/Olamide-CV.pdf',
   /** Cloudinary public ID or link for your portrait */
-  portrait: '',
+  portrait: '/olamide.jpg',
   /** Cloudinary public IDs or links for the About page reel */
   reels: [] as string[],
   role: 'Brand & Product Designer',

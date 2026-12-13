@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { gsap } from '../motion'
+import { useBooking } from './BookCall'
 import Magnetic from './Magnetic'
 import { TLink } from './Transition'
 
@@ -12,6 +13,7 @@ const links = [
 ]
 
 export default function Nav() {
+  const booking = useBooking()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -78,13 +80,13 @@ export default function Nav() {
           </ul>
           <div className="hidden md:block">
           <Magnetic>
-            <TLink
-              to="/#contact"
+            <button
+              onClick={booking.open}
               className="group relative block overflow-hidden rounded-full border border-paper bg-paper px-5 py-2.5 text-sm font-medium text-ink"
             >
               <span className="absolute inset-0 translate-y-full rounded-full bg-ink transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-y-0" />
-              <span className="relative transition-colors duration-500 group-hover:text-paper">Let’s talk</span>
-            </TLink>
+              <span className="relative transition-colors duration-500 group-hover:text-paper">Book a call</span>
+            </button>
           </Magnetic>
           </div>
           <button

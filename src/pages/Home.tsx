@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useBooking } from '../components/BookCall'
 import Contact from '../components/Contact'
 import Cover from '../components/Cover'
 import HeroStack from '../components/HeroStack'
@@ -9,11 +10,11 @@ import { experience, faqs, profile, projects, services, stats } from '../data'
 import { useGsap, useReveals } from '../hooks'
 import { gsap, ScrollTrigger } from '../motion'
 
-const waLink = (text: string) => `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(text)}`
 
 
 /* ---------------- Hero ---------------- */
 function Hero({ ready }: { ready: boolean }) {
+  const booking = useBooking()
   const root = useRef<HTMLElement>(null)
 
   useGsap(
@@ -48,14 +49,12 @@ function Hero({ ready }: { ready: boolean }) {
           </p>
 
           <div className="h-fade mt-9 flex flex-wrap items-center gap-3">
-            <a
-              href={waLink("Hi Olamide, I'd like to book an intro call about a project.")}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              onClick={booking.open}
               className="rounded-full bg-paper px-6 py-3.5 font-semibold text-ink transition-opacity hover:opacity-85"
             >
               Book an intro call ↗
-            </a>
+            </button>
             <a
               href={profile.cv}
               download
