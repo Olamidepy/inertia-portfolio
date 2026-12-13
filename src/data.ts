@@ -292,7 +292,7 @@ export const services = [
     body: 'Sites designed around the brand, built to load fast and convert.',
   },
   {
-    title: 'Frontend development',
+    title: 'Development',
     body: 'React, Next.js and TypeScript builds, so the design you approve is what ships.',
   },
 ]
