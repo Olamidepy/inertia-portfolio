@@ -69,17 +69,17 @@ export type Showcase = {
   motion?: string
   /** Tall UI screen that scrolls up inside the card */
   scroll?: boolean
-  /** Seconds the card stays on top (default 3.4, clips 6) */
+  /** Seconds the card stays on top (default 2.4, clips 5) */
   hold?: number
   slug?: string
 }
 
 export const showcase: Showcase[] = [
   { title: 'Selected work', tag: 'Brand reel', image: '/work/reel.jpg', motion: '/work/reel.mp4' },
-  { title: 'Spotlight', tag: 'UI design', image: '/work/spotlight-ui.jpg', scroll: true, hold: 9, slug: 'spotlight' },
+  { title: 'Spotlight', tag: 'UI design', image: '/work/spotlight-ui.jpg', scroll: true, hold: 7, slug: 'spotlight' },
   { title: 'Spotlight', tag: 'Brand · Product', image: '/work/spotlight.jpg', slug: 'spotlight' },
   { title: 'Stackwise', tag: 'Brand · Product', image: '/work/stackwise-cover.jpg' },
-  { title: 'Stackwise', tag: 'App screens', image: '/work/stackwise-screens.jpg', motion: '/work/stackwise-screens.mp4', hold: 8 },
+  { title: 'Stackwise', tag: 'App screens', image: '/work/stackwise-screens.jpg', motion: '/work/stackwise-screens.mp4', hold: 6 },
   { title: 'Stackwise', tag: 'The problem', image: '/work/stackwise-problem.jpg' },
   { title: 'Stackwise', tag: 'The approach', image: '/work/stackwise-approach.jpg' },
   { title: 'Stackwise', tag: 'Social', image: '/work/stackwise-stories.jpg' },

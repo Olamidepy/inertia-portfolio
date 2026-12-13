@@ -5,7 +5,7 @@ import { type Showcase } from '../data'
 import { TLink } from './Transition'
 
 const VISIBLE = 4
-const INTERVAL = 3400
+const INTERVAL = 2400
 
 /** Card face: plays the motion clip, scrolls a tall UI screen, or shows the image. */
 function Face({ item, active }: { item: Showcase; active: boolean }) {
@@ -28,11 +28,11 @@ function Face({ item, active }: { item: Showcase; active: boolean }) {
       if (active) {
         const run = () => {
           const travel = Math.max(0, im.offsetHeight - box.current!.offsetHeight)
-          gsap.fromTo(im, { y: 0 }, { y: -travel, duration: (item.hold ?? 9) - 1.6, ease: 'power1.inOut', delay: 0.8 })
+          gsap.fromTo(im, { y: 0 }, { y: -travel, duration: (item.hold ?? 7) - 1.1, ease: 'power1.inOut', delay: 0.5 })
         }
         if (im.complete) run()
         else im.onload = run
-      } else gsap.to(im, { y: 0, duration: 0.6, delay: 0.5, ease: 'power2.out' })
+      } else gsap.to(im, { y: 0, duration: 0.4, delay: 0.4, ease: 'power2.out' })
     }
   }, [active, item.hold])
 
@@ -61,7 +61,7 @@ export default function HeroStack({ items }: { items: Showcase[] }) {
   useEffect(() => {
     if (paused || n < 2) return
     const it = items[active]
-    const wait = it?.hold ? it.hold * 1000 : it?.motion ? 6000 : INTERVAL
+    const wait = it?.hold ? it.hold * 1000 : it?.motion ? 5000 : INTERVAL
     const id = setTimeout(() => setActive((a) => (a + 1) % n), wait)
     return () => clearTimeout(id)
   }, [paused, n, active, items])
@@ -80,7 +80,7 @@ export default function HeroStack({ items }: { items: Showcase[] }) {
                 opacity: shown ? 1 - depth * 0.22 : 0,
                 zIndex: 40 - depth,
               }
-          const cls = `absolute inset-x-0 bottom-0 top-[11%] origin-top overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] transition-[transform,opacity] duration-[900ms] ease-[cubic-bezier(0.22,0.8,0.2,1)] ${
+          const cls = `absolute inset-x-0 bottom-0 top-[11%] origin-top overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] transition-[transform,opacity] duration-[550ms] ease-[cubic-bezier(0.25,0.9,0.25,1)] ${
             depth === 0 ? '' : 'pointer-events-none'
           }`
           const body = (
@@ -109,20 +109,6 @@ export default function HeroStack({ items }: { items: Showcase[] }) {
         })}
       </div>
 
-      <div className="mt-5 flex items-center gap-4 text-xs text-mute">
-        <span className="tabular-nums text-paper">{String(active + 1).padStart(2, '0')}</span>
-        <div className="flex flex-1 gap-1.5">
-          {items.map((p, i) => (
-            <button
-              key={p.image}
-              onClick={() => setActive(i)}
-              aria-label={`Show ${p.title}`}
-              className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ${i === active ? 'bg-paper' : 'bg-paper/15 hover:bg-paper/40'}`}
-            />
-          ))}
-        </div>
-        <span className="tabular-nums">{String(n).padStart(2, '0')}</span>
-      </div>
     </div>
   )
 }
