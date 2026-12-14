@@ -40,7 +40,7 @@ export type Layer = {
   /** a tag pill drawn in code */
   pill?: { text: string; color: string }
   rot?: number
-  anim?: 'breathe' | 'spin' | 'bob' | 'bob2' | 'drift' | 'split-l' | 'split-r' | 'split-tl' | 'split-tr' | 'split-bl' | 'split-br' | 'wipe'
+  anim?: 'breathe' | 'spin' | 'bob' | 'bob2' | 'drift' | 'split-l' | 'split-r' | 'split-tl' | 'split-tr' | 'split-bl' | 'split-br' | 'wipe' | 'rise' | 'grow'
   delay?: number
 }
 

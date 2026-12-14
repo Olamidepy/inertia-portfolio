@@ -99,6 +99,20 @@ export default function Work() {
             </TLink>
           ))}
         </div>
+        <div className="mx-auto mt-24 flex max-w-7xl flex-col items-start justify-between gap-6 border-t border-line pt-10 md:flex-row md:items-center">
+          <p className="title text-2xl md:text-3xl">
+            More work lives on <span className="tone">Instagram.</span>
+          </p>
+          <a
+            href="https://www.instagram.com/inertiastudio_ng"
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full bg-paper px-6 py-3 font-medium text-ink transition-opacity hover:opacity-80"
+            data-cursor="Open"
+          >
+            See more on Instagram ↗
+          </a>
+        </div>
       </section>
 
       <ProcessSteps n="02" />
