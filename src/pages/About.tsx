@@ -15,6 +15,9 @@ export default function About() {
   const reels = profile.reels.map((r) => img(r, 900)).filter(Boolean) as string[]
 
   useGsap(root, () => {
+    gsap.from('.ab-ribbon', { opacity: 0, duration: 1.8, ease: 'power2.out', delay: 0.1 })
+    gsap.from('.ab-ribbon-inner', { xPercent: -6, duration: 2.2, ease: 'expo.out', delay: 0.1 })
+    gsap.to('.ab-ribbon-inner', { yPercent: -10, rotate: 3, scale: 1.2, ease: 'none', scrollTrigger: { trigger: '.ab-head', start: 'top top', end: 'bottom top', scrub: true } })
     gsap.from('.ab-h > span > span', { yPercent: 115, duration: 1.4, stagger: 0.08, ease: 'expo.out', delay: 0.4 })
     gsap.fromTo('.ab-img', { clipPath: 'inset(100% 0 0 0 round 28px)' }, { clipPath: 'inset(0% 0 0 0 round 28px)', duration: 1.8, ease: 'expo.inOut', delay: 0.5 })
     gsap.to('.ab-img-inner', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.ab-img', start: 'top top', end: 'bottom top', scrub: true } })
@@ -28,8 +31,18 @@ export default function About() {
 
   return (
     <main ref={root}>
-      <section className="px-6 pb-20 pt-40 md:px-10">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <section className="ab-head relative overflow-hidden px-6 pb-20 pt-40 md:px-10">
+        <div aria-hidden className="ab-ribbon pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="ab-ribbon-inner absolute inset-0 scale-110">
+            <img src="/about-ribbon.jpg" alt="" className="hr-ribbon h-full w-full object-cover object-[40%_50%] opacity-75" />
+          </div>
+          {/* Shade behind the headline, and soft fades into black on every side */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_45%_55%_at_22%_55%,rgba(0,0,0,0.72)_0%,transparent_100%)]" />
+          <div className="absolute inset-0 bg-black/20" />
+          <div className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-ink to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
+        </div>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.4fr_1fr]">
           <h1 className="ab-h title text-[clamp(2rem,3.6vw,3.4rem)]">
             {[
               <>I’m {profile.name},</>,
