@@ -1,3 +1,5 @@
+import type { MotionGridSpec } from './components/MotionGrid'
+
 export type Category = 'Brand' | 'Product' | 'Web'
 
 export type Project = {
@@ -18,6 +20,8 @@ export type Project = {
   image?: string
   /** Extra images shown in the case study gallery */
   gallery?: string[]
+  /** Cover built as a moving grid of the project's visuals */
+  grid?: MotionGridSpec
   /** Short looping motion clip for the hero card stack (Cloudinary video ID or .mp4 link) */
   motion?: string
   link?: { label: string; href: string }
@@ -94,6 +98,39 @@ export const showcase: Showcase[] = [
 ]
 
 export const projects: Project[] = [
+  {
+    slug: 'stackwise',
+    title: 'Stackwise',
+    tagline: 'Savings goals, stacked on autopilot',
+    client: 'Stackwise',
+    year: '2026',
+    role: 'Brand & Product Designer',
+    categories: ['Brand', 'Product'],
+    summary: 'Brand identity and mobile app for a savings product that stacks money toward personal and shared goals.',
+    challenge:
+      'Saving feels like a chore, and most money apps look the same. Stackwise needed a brand with real energy and an app that makes putting money aside feel automatic, social and worth checking.',
+    approach: [
+      'Built the identity around the stack: a simple layered mark, a sharp lime accent and a deep green base.',
+      'Designed the app around goals, with automatic weekly saving, shared goals for friends and clear progress at a glance.',
+      'Extended the system to social, with story templates that show real goals being reached.',
+    ],
+    deliverables: ['Visual identity', 'Mobile app UI', 'Design system', 'Social templates'],
+    outcome: 'A confident, youthful brand and an app that turns saving into something people talk about.',
+    cover: { bg: '#0f2b27', fg: '#d9f99d', mark: 'Stackwise' },
+    image: '/work/stackwise-cover.jpg',
+    grid: {
+      bg: '#0f2b27',
+      tiles: [
+        { area: [1, 1, 7, 4], kind: 'image', src: '/work/stackwise/cover.jpg', move: 'pan-left' },
+        { area: [8, 1, 12, 7], kind: 'carousel', bg: '#d6f20f', items: ['/work/stackwise/story-1.jpg', '/work/stackwise/story-2.jpg', '/work/stackwise/story-3.jpg'] },
+        { area: [1, 5, 4, 12], kind: 'image', src: '/work/stackwise/girls.jpg', move: 'pan-up' },
+        { area: [5, 5, 7, 9], kind: 'image', src: '/work/stackwise/phone-hand.jpg', move: 'float' },
+        { area: [5, 10, 7, 12], kind: 'image', src: '/work/stackwise/brand-panel.jpg', move: 'zoom' },
+        { area: [8, 8, 12, 12], kind: 'video', src: '/work/stackwise-screens.mp4' },
+      ],
+    },
+    featured: true,
+  },
   {
     slug: 'spotlight',
     title: 'Spotlight',

@@ -1,4 +1,5 @@
 import { img } from '../cloudinary'
+import MotionGrid from './MotionGrid'
 import { type Project, projects } from '../data'
 
 export default function Cover({ project, size = 'md', bare = false }: { project: Project; size?: 'sm' | 'md' | 'lg'; bare?: boolean }) {
@@ -10,6 +11,7 @@ export default function Cover({ project, size = 'md', bare = false }: { project:
     ['#d9d5ce', '#050505'],
   ]
   const [bg, fg] = tones[Math.max(0, projects.findIndex((p) => p.slug === project.slug)) % tones.length]
+  if (project.grid) return <MotionGrid spec={project.grid} />
   const src = img(project.image, size === 'lg' ? 2400 : 1400)
   if (src) {
     return <img src={src} alt={`${project.title} cover`} className="h-full w-full object-cover" loading="lazy" />

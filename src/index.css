@@ -117,3 +117,14 @@ body {
 .tone {
   color: rgb(245 241 234 / 0.42);
 }
+
+/* Motion grid tiles: slow, continuous movement */
+@keyframes mg-zoom { from { transform: scale(1.02) } to { transform: scale(1.14) } }
+@keyframes mg-pan-up { from { transform: scale(1.18) translateY(6%) } to { transform: scale(1.18) translateY(-6%) } }
+@keyframes mg-pan-left { from { transform: scale(1.18) translateX(6%) } to { transform: scale(1.18) translateX(-6%) } }
+@keyframes mg-float { 0%,100% { transform: scale(1.1) translateY(2.5%) } 50% { transform: scale(1.1) translateY(-2.5%) } }
+.mg-zoom { animation: mg-zoom 7s ease-in-out infinite alternate }
+.mg-pan-up { animation: mg-pan-up 9s ease-in-out infinite alternate }
+.mg-pan-left { animation: mg-pan-left 9s ease-in-out infinite alternate }
+.mg-float { animation: mg-float 5s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .mg-zoom, .mg-pan-up, .mg-pan-left, .mg-float { animation: none } }
