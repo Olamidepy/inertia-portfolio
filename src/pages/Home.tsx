@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useBooking } from '../components/BookCall'
 import Contact from '../components/Contact'
 import Cover from '../components/Cover'
-import { IntroCuts, useReelList } from '../components/HeroReel'
+import { IntroCuts, type Cut } from '../components/HeroReel'
 import { G, Lines } from '../components/Split'
 import { TLink } from '../components/Transition'
 import { Label } from '../components/ui'
@@ -15,10 +15,18 @@ import { gsap, reduced, ScrollTrigger } from '../motion'
 /* ---------------- Hero ---------------- */
 let introPlayed = false
 
+// Opening sequence: brand boards cut fast, then the mobile UI holds a beat longer.
+const introFrames: Cut[] = [
+  ...showcase.filter((p) => !p.motion && !p.scroll).slice(0, 8).map((p) => ({ src: p.image, hold: 160 })),
+  { src: '/work/stackwise-screens.jpg', hold: 480 },
+  { src: '/work/intro/spotlight-ui-1.jpg', hold: 480 },
+  { src: '/work/intro/spotlight-ui-2.jpg', hold: 480 },
+  { src: '/work/intro/spotlight-ui-3.jpg', hold: 560 },
+]
+
 function Hero() {
   const booking = useBooking()
   const root = useRef<HTMLElement>(null)
-  const reel = useReelList(showcase)
   // First visit: a fast cut-through of projects, then the headline. Later visits skip it.
   const [intro, setIntro] = useState(() => !introPlayed && !reduced)
   const [cuts] = useState(intro)
@@ -60,7 +68,7 @@ function Hero() {
       {cuts && (
         <div className={`absolute inset-0 z-20 transition-opacity duration-[800ms] ease-out ${intro ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
           <IntroCuts
-            items={reel}
+            frames={introFrames}
             onDone={() => {
               introPlayed = true
               setIntro(false)
@@ -70,7 +78,7 @@ function Hero() {
       )}
 
       <div style={{ visibility: intro ? 'hidden' : 'visible' }} className="relative z-30 flex flex-1 flex-col items-center justify-center px-6 pt-20 text-center md:px-10">
-        <h1 className="title text-[clamp(2rem,4vw,3.8rem)] leading-[1.05] tracking-[-0.035em]">
+        <h1 className="title text-[clamp(2.3rem,4.6vw,4.4rem)] leading-[1.04] tracking-[-0.035em]">
           <span className="block overflow-hidden pb-[0.04em]"><span className="h-line block">I design brands</span></span>
           <span className="block overflow-hidden pb-[0.04em]"><span className="h-line block">and products people</span></span>
           <span className="block overflow-hidden pb-[0.08em]">
@@ -78,12 +86,7 @@ function Hero() {
           </span>
         </h1>
 
-        <p className="h-fade mt-7 max-w-[34rem] leading-relaxed text-paper/65 md:text-lg">
-          I’m {profile.name}, founder of {profile.studio} in Lagos. Identity, UI/UX and the frontend build, handled by one designer from start
-          to launch.
-        </p>
-
-        <div className="h-fade mt-9 flex flex-wrap items-center justify-center gap-3">
+        <div className="h-fade mt-10 flex flex-wrap items-center justify-center gap-3">
           <button
             onClick={booking.open}
             className="rounded-full bg-paper px-6 py-3.5 font-semibold text-ink transition-opacity hover:opacity-85"

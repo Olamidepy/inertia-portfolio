@@ -28,23 +28,23 @@ function Frame({ item, active }: { item: Showcase; active: boolean }) {
  * Full-screen background reel of past projects. Frames cross-fade with a slow
  * push-in, and a black veil keeps the headline readable.
  */
-const CUT = 150
-
 /** Fast, full-brightness cut-through of project stills, played once on load. */
-export function IntroCuts({ items, onDone }: { items: Showcase[]; onDone: () => void }) {
-  const stills = items.filter((p) => !p.motion).slice(0, 10)
+export type Cut = { src: string; hold: number }
+
+/** Fast, full-brightness cut-through of project frames, played once on load. */
+export function IntroCuts({ frames, onDone }: { frames: Cut[]; onDone: () => void }) {
   const [k, setK] = useState(-1)
 
   useEffect(() => {
     let alive = true
-    const load = (p: Showcase) =>
+    const load = (f: Cut) =>
       new Promise<void>((res) => {
         const im = new Image()
-        im.src = img(p.image, 2000) ?? ''
+        im.src = img(f.src, 2000) ?? ''
         im.decode().then(() => res(), () => res())
       })
     const timeout = new Promise<void>((res) => setTimeout(res, 2500))
-    Promise.race([Promise.all(stills.map(load)), timeout]).then(() => alive && setK(0))
+    Promise.race([Promise.all(frames.map(load)), timeout]).then(() => alive && setK(0))
     return () => {
       alive = false
     }
@@ -52,18 +52,18 @@ export function IntroCuts({ items, onDone }: { items: Showcase[]; onDone: () => 
 
   useEffect(() => {
     if (k < 0) return
-    if (k >= stills.length) {
+    if (k >= frames.length) {
       onDone()
       return
     }
-    const id = setTimeout(() => setK(k + 1), k === stills.length - 1 ? CUT * 2.2 : CUT)
+    const id = setTimeout(() => setK(k + 1), frames[k].hold)
     return () => clearTimeout(id)
   }, [k]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const p = stills[Math.min(Math.max(k, 0), stills.length - 1)]
+  const f = frames[Math.min(Math.max(k, 0), frames.length - 1)]
   return (
     <div className="absolute inset-0 z-[5] bg-ink">
-      {k >= 0 && p && <img key={p.image} src={img(p.image, 2000)} alt="" className="hr-cut h-full w-full object-cover" />}
+      {k >= 0 && f && <img key={f.src} src={img(f.src, 2000)} alt="" className="hr-cut h-full w-full object-cover" />}
     </div>
   )
 }
@@ -111,7 +111,7 @@ export default function HeroReel({
           </div>
         )
       })}
-      {intro && <IntroCuts items={list} onDone={() => onIntroDone?.()} />}
+      {intro && <IntroCuts frames={list.map((p) => ({ src: p.image, hold: 150 }))} onDone={() => onIntroDone?.()} />}
       {/* Veil: an even black wash, deeper behind the text and at the edges */}
       <div className={`absolute inset-0 z-10 transition-opacity duration-[900ms] ease-out ${intro ? 'opacity-0' : 'opacity-100'}`}>
         <div className="absolute inset-0 bg-black/78" />
