@@ -18,11 +18,12 @@ export default function Work() {
     gsap.from('.wk-title > span > span', { yPercent: 115, duration: 1.4, stagger: 0.08, ease: 'expo.out', delay: 0.4 })
     gsap.from('.wk-sub', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.8 })
     // Ribbon eases in from the right, then twists and lifts away as you scroll.
-    gsap.from('.wk-ribbon', { xPercent: 12, opacity: 0, duration: 2, ease: 'expo.out', delay: 0.2 })
+    gsap.from('.wk-ribbon', { opacity: 0, duration: 1.8, ease: 'power2.out', delay: 0.1 })
+    gsap.from('.wk-ribbon-inner', { xPercent: 6, duration: 2.2, ease: 'expo.out', delay: 0.1 })
     gsap.to('.wk-ribbon-inner', {
-      yPercent: -18,
-      rotate: -6,
-      scale: 1.08,
+      yPercent: -10,
+      rotate: -3,
+      scale: 1.2,
       ease: 'none',
       scrollTrigger: { trigger: '.wk-head', start: 'top top', end: 'bottom top', scrub: true },
     })
@@ -45,14 +46,15 @@ export default function Work() {
   return (
     <main ref={root}>
       <section className="wk-head relative overflow-hidden px-6 pb-16 pt-40 md:px-10">
-        <div aria-hidden className="wk-ribbon pointer-events-none absolute -right-[8%] top-[4%] w-[115%] md:-right-[6%] md:top-0 md:w-[72%]">
-          <div className="wk-ribbon-inner">
-            <img
-              src="/work-ribbon.jpg"
-              alt=""
-              className="hr-ribbon block w-full opacity-80 [mask-image:radial-gradient(ellipse_62%_58%_at_55%_50%,#000_35%,transparent_100%)]"
-            />
+        <div aria-hidden className="wk-ribbon pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="wk-ribbon-inner absolute inset-0 scale-110">
+            <img src="/work-ribbon.jpg" alt="" className="hr-ribbon h-full w-full object-cover object-[60%_45%] opacity-75" />
           </div>
+          {/* Keep the headline side readable, and melt every edge into black */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_45%_60%_at_20%_45%,rgba(0,0,0,0.6)_0%,transparent_100%)]" />
+          <div className="absolute inset-0 bg-black/20" />
+          <div className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-ink to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink to-transparent" />
         </div>
         <div className="relative mx-auto max-w-7xl">
           <h1 className="wk-title title text-[clamp(2.6rem,6vw,5.2rem)]">
