@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useBooking } from '../components/BookCall'
 import Contact from '../components/Contact'
 import Cover from '../components/Cover'
@@ -8,38 +8,59 @@ import { TLink } from '../components/Transition'
 import { Label } from '../components/ui'
 import { experience, faqs, profile, projects, services, showcase, stats } from '../data'
 import { useGsap, useReveals } from '../hooks'
-import { gsap, ScrollTrigger } from '../motion'
+import { gsap, reduced, ScrollTrigger } from '../motion'
 
 
 
 /* ---------------- Hero ---------------- */
-function Hero({ ready }: { ready: boolean }) {
+let introPlayed = false
+
+function Hero() {
   const booking = useBooking()
   const root = useRef<HTMLElement>(null)
   const reel = useReelList(showcase)
   const [now, setNow] = useState(0)
+  // First visit: a fast cut-through of projects, then the headline. Later visits skip it.
+  const [intro, setIntro] = useState(() => !introPlayed && !reduced)
+
+  useLayoutEffect(() => {
+    const nav = document.querySelector('header')
+    if (intro && nav) gsap.set(nav, { autoAlpha: 0 })
+    return () => {
+      if (nav) gsap.set(nav, { autoAlpha: 1 })
+    }
+  }, [intro])
 
   useGsap(
     root,
     () => {
-      if (!ready) return
+      if (intro) return
+      const nav = document.querySelector('header')
       gsap
         .timeline()
-        .from('.h-bg', { opacity: 0, scale: 1.06, duration: 1.6, ease: 'power2.out' }, 0)
-        .from('.h-line', { yPercent: 110, duration: 1.1, stagger: 0.09, ease: 'power4.out' }, 0.15)
-        .from('.h-fade', { y: 18, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, 0.55)
+        .from('.h-line', { yPercent: 110, duration: 1.05, stagger: 0.08, ease: 'power4.out' }, 0.1)
+        .from('.h-fade', { y: 18, opacity: 0, duration: 0.85, stagger: 0.07, ease: 'power3.out' }, 0.45)
+        .fromTo(nav, { autoAlpha: 0, y: -12 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.5)
     },
-    [ready],
+    [intro],
   )
 
   const cur = reel[now]
   return (
     <section ref={root} id="top" className="relative flex h-[100svh] min-h-[620px] flex-col overflow-hidden">
-      <div className="h-bg absolute inset-0">
-        <HeroReel items={showcase} onChange={setNow} />
+      <div className="absolute inset-0">
+        <HeroReel
+          items={showcase}
+          onChange={setNow}
+          intro={intro}
+          onIntroDone={() => {
+            introPlayed = true
+            setIntro(false)
+          }}
+        />
       </div>
 
-      <div className="relative z-30 flex flex-1 flex-col items-center justify-center px-6 pt-20 text-center md:px-10">
+      <div style={{ visibility: intro ? 'hidden' : 'visible' }} className="relative z-30 flex flex-1 flex-col items-center justify-center px-6 pt-20 text-center md:px-10">
         <p className="h-fade text-xs uppercase tracking-[0.18em] text-paper/60 md:text-sm md:tracking-[0.28em]">
           {profile.role} · {profile.studio}
         </p>
@@ -74,7 +95,7 @@ function Hero({ ready }: { ready: boolean }) {
         </div>
       </div>
 
-      <div className="h-fade relative z-30 flex items-end justify-between gap-6 px-6 pb-6 text-xs text-paper/60 md:px-10 md:pb-8 md:text-sm">
+      <div style={{ visibility: intro ? 'hidden' : 'visible' }} className="h-fade relative z-30 flex items-end justify-between gap-6 px-6 pb-6 text-xs text-paper/60 md:px-10 md:pb-8 md:text-sm">
         <p className="min-w-0 truncate">
           <span className="text-paper/40">Now showing</span>{' '}
           <span className="text-paper">{cur?.title}</span> <span className="hidden sm:inline">· {cur?.tag}</span>
@@ -317,14 +338,14 @@ function Faq() {
   )
 }
 
-export default function Home({ ready }: { ready: boolean }) {
+export default function Home() {
   useEffect(() => {
     const id = setTimeout(() => ScrollTrigger.refresh(), 300)
     return () => clearTimeout(id)
   }, [])
   return (
     <main>
-      <Hero ready={ready} />
+      <Hero />
       <Work />
       <Services />
       <HowItStarts />

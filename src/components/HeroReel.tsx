@@ -28,19 +28,69 @@ function Frame({ item, active }: { item: Showcase; active: boolean }) {
  * Full-screen background reel of past projects. Frames cross-fade with a slow
  * push-in, and a black veil keeps the headline readable.
  */
-export default function HeroReel({ items, onChange }: { items: Showcase[]; onChange?: (i: number) => void }) {
+const CUT = 150
+
+/** Fast, full-brightness cut-through of project stills, played once on load. */
+function IntroCuts({ items, onDone }: { items: Showcase[]; onDone: () => void }) {
+  const stills = items.filter((p) => !p.motion).slice(0, 10)
+  const [k, setK] = useState(-1)
+
+  useEffect(() => {
+    let alive = true
+    const load = (p: Showcase) =>
+      new Promise<void>((res) => {
+        const im = new Image()
+        im.src = img(p.image, 2000) ?? ''
+        im.decode().then(() => res(), () => res())
+      })
+    const timeout = new Promise<void>((res) => setTimeout(res, 2500))
+    Promise.race([Promise.all(stills.map(load)), timeout]).then(() => alive && setK(0))
+    return () => {
+      alive = false
+    }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (k < 0) return
+    if (k >= stills.length) {
+      onDone()
+      return
+    }
+    const id = setTimeout(() => setK(k + 1), k === stills.length - 1 ? CUT * 2.2 : CUT)
+    return () => clearTimeout(id)
+  }, [k]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const p = stills[Math.min(Math.max(k, 0), stills.length - 1)]
+  return (
+    <div className="absolute inset-0 z-[5] bg-ink">
+      {k >= 0 && p && <img key={p.image} src={img(p.image, 2000)} alt="" className="hr-cut h-full w-full object-cover" />}
+    </div>
+  )
+}
+
+export default function HeroReel({
+  items,
+  onChange,
+  intro = false,
+  onIntroDone,
+}: {
+  items: Showcase[]
+  onChange?: (i: number) => void
+  intro?: boolean
+  onIntroDone?: () => void
+}) {
   const list = items.filter((p) => !p.scroll)
   const [active, setActive] = useState(0)
   const n = list.length
 
   useEffect(() => {
     onChange?.(active)
-    if (n < 2) return
+    if (n < 2 || intro) return
     const it = list[active]
     const wait = it?.motion ? (it.hold ?? 4) * 1000 : HOLD
     const id = setTimeout(() => setActive((a) => (a + 1) % n), wait)
     return () => clearTimeout(id)
-  }, [active, n]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [active, n, intro]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div aria-hidden className="absolute inset-0 overflow-hidden bg-ink">
@@ -61,13 +111,16 @@ export default function HeroReel({ items, onChange }: { items: Showcase[]; onCha
           </div>
         )
       })}
-      {/* Veil: an even black wash, deeper at the edges and bottom */}
-      <div className="absolute inset-0 z-10 bg-black/78" />
-      <div className="absolute inset-0 z-10 bg-[radial-gradient(ellipse_60%_55%_at_center,rgba(0,0,0,0.55)_0%,transparent_100%)]" />
-      <div className="absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.55)_100%)]" />
-      <div className="absolute inset-x-0 bottom-0 z-10 h-1/3 bg-gradient-to-t from-ink to-transparent" />
+      {intro && <IntroCuts items={list} onDone={() => onIntroDone?.()} />}
+      {/* Veil: an even black wash, deeper behind the text and at the edges */}
+      <div className={`absolute inset-0 z-10 transition-opacity duration-[900ms] ease-out ${intro ? 'opacity-0' : 'opacity-100'}`}>
+        <div className="absolute inset-0 bg-black/78" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_center,rgba(0,0,0,0.55)_0%,transparent_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.55)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
+      </div>
       {/* Progress line */}
-      <div className="absolute inset-x-0 bottom-0 z-20 h-px bg-paper/10">
+      <div className={`absolute inset-x-0 bottom-0 z-20 h-px bg-paper/10 ${intro ? 'opacity-0' : ''}`}>
         <div key={active} className="hr-bar h-full bg-paper/70" style={{ animationDuration: `${list[active]?.motion ? (list[active].hold ?? 4) : HOLD / 1000}s` }} />
       </div>
     </div>

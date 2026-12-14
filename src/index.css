@@ -126,6 +126,8 @@ body {
 }
 @keyframes hr-push { from { transform: scale(1.02) } to { transform: scale(1.1) } }
 .hr-push { animation: hr-push 7s ease-out both }
+@keyframes hr-cut { from { transform: scale(1.08) } to { transform: scale(1) } }
+.hr-cut { animation: hr-cut 0.35s cubic-bezier(0.2,0.7,0.2,1) both }
 @keyframes hr-bar { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 .hr-bar { animation: hr-bar linear both; transform-origin: left center }
 
