@@ -38,6 +38,7 @@ function Hero() {
       const nav = document.querySelector('header')
       gsap
         .timeline()
+        .from('.h-ribbon', { opacity: 0, duration: 1.4, ease: 'power2.out' }, 0)
         .from('.h-line', { yPercent: 110, duration: 1.05, stagger: 0.08, ease: 'power4.out' }, 0.1)
         .from('.h-fade', { y: 18, opacity: 0, duration: 0.85, stagger: 0.07, ease: 'power3.out' }, 0.45)
         .fromTo(nav, { autoAlpha: 0, y: -12 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.5)
@@ -47,6 +48,15 @@ function Hero() {
 
   return (
     <section ref={root} id="top" className="relative flex h-[100svh] min-h-[600px] flex-col overflow-hidden bg-ink">
+      {/* Ribbon backdrop, kept low so the text stays clean */}
+      <div aria-hidden className="h-ribbon absolute inset-0 overflow-hidden">
+        <img src="/hero-ribbon.jpg" alt="" className="hr-ribbon h-full w-full object-cover opacity-70" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_center,rgba(0,0,0,0.75)_0%,rgba(0,0,0,0.35)_60%,transparent_100%)]" />
+        <div className="absolute inset-0 bg-black/25" />
+        <div className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-ink to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink to-transparent" />
+      </div>
+
       {cuts && (
         <div className={`absolute inset-0 z-20 transition-opacity duration-[800ms] ease-out ${intro ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
           <IntroCuts
@@ -60,11 +70,7 @@ function Hero() {
       )}
 
       <div style={{ visibility: intro ? 'hidden' : 'visible' }} className="relative z-30 flex flex-1 flex-col items-center justify-center px-6 pt-20 text-center md:px-10">
-        <p className="h-fade text-xs uppercase tracking-[0.18em] text-paper/60 md:text-sm md:tracking-[0.28em]">
-          {profile.role} · {profile.studio}
-        </p>
-
-        <h1 className="title mt-6 text-[clamp(2.3rem,4.8vw,4.6rem)] leading-[1.02] tracking-[-0.04em]">
+        <h1 className="title text-[clamp(2rem,4vw,3.8rem)] leading-[1.05] tracking-[-0.035em]">
           <span className="block overflow-hidden pb-[0.04em]"><span className="h-line block">I design brands</span></span>
           <span className="block overflow-hidden pb-[0.04em]"><span className="h-line block">and products people</span></span>
           <span className="block overflow-hidden pb-[0.08em]">
