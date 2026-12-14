@@ -22,6 +22,13 @@ export type Construct = {
   viewBox: string
   pieces: { pts: [number, number][]; color?: string }[]
   labels?: { x: number; y: number; text: string; rot?: number }[]
+  /** guide lines [x1, y1, x2, y2], construction circles [x, y, r] and node points; when lines are given they replace the default grid */
+  lines?: [number, number, number, number][]
+  circles?: [number, number, number][]
+  nodes?: [number, number][]
+  bg?: string
+  /** node colour */
+  accent?: string
 }
 
 export type Layer = {
@@ -33,7 +40,7 @@ export type Layer = {
   /** a tag pill drawn in code */
   pill?: { text: string; color: string }
   rot?: number
-  anim?: 'breathe' | 'spin' | 'bob' | 'bob2' | 'drift' | 'split-l' | 'split-r' | 'split-tl' | 'split-tr' | 'split-bl' | 'split-br'
+  anim?: 'breathe' | 'spin' | 'bob' | 'bob2' | 'drift' | 'split-l' | 'split-r' | 'split-tl' | 'split-tr' | 'split-bl' | 'split-br' | 'wipe'
   delay?: number
 }
 
@@ -95,17 +102,31 @@ function Sunburst({ playing }: { playing: boolean }) {
 
 function ConstructTile({ c, playing }: { c: Construct; playing: boolean }) {
   const state = { animationPlayState: playing ? 'running' : 'paused' } as const
-  const nodes = Array.from(new Map(c.pieces.flatMap((p) => p.pts).map((q) => [q.join(','), q])).values())
+  const nodes = c.nodes ?? Array.from(new Map(c.pieces.flatMap((p) => p.pts).map((q) => [q.join(','), q])).values())
   return (
-    <svg viewBox={c.viewBox} preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full" style={{ background: '#f3f4f7' }}>
-      <g stroke="#d9dce3" strokeWidth="1.2">
+    <svg viewBox={c.viewBox} preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full" style={{ background: c.bg ?? '#f3f4f7' }}>
+      {c.lines && (
+        <g stroke="#b9b6b0" strokeWidth="1.2">
+          {c.lines.map(([x1, y1, x2, y2], i) => (
+            <line key={'l' + i} x1={x1} y1={y1} x2={x2} y2={y2} pathLength={1} className="mg-c-guide" style={{ ...state, animationDelay: `${i * 0.05}s` }} />
+          ))}
+        </g>
+      )}
+      {c.circles && (
+        <g stroke="#8d8a85" strokeWidth="1.4" fill="none">
+          {c.circles.map(([x, y, r], i) => (
+            <circle key={'c' + i} cx={x} cy={y} r={r} pathLength={1} className="mg-c-guide" style={{ ...state, animationDelay: `${0.4 + i * 0.06}s` }} />
+          ))}
+        </g>
+      )}
+      {!c.lines && <g stroke="#d9dce3" strokeWidth="1.2">
         {[-400, -200, 0, 200, 400, 600].map((o) => (
           <line key={o} x1={o} y1={-200} x2={o + 1200} y2={1000} className="mg-c-grid" style={{ ...state }} />
         ))}
         {[-200, 0, 200, 400, 600, 800].map((o) => (
           <line key={'b' + o} x1={o + 1200} y1={-200} x2={o} y2={1000} className="mg-c-grid" style={{ ...state }} />
         ))}
-      </g>
+      </g>}
       {c.pieces.filter((p) => p.color).map((p, i) => (
         <polygon key={'f' + i} points={p.pts.map((q) => q.join(',')).join(' ')} fill={p.color} className="mg-c-fill" style={{ ...state, animationDelay: `${i * 0.12}s` }} />
       ))}
@@ -123,7 +144,11 @@ function ConstructTile({ c, playing }: { c: Construct; playing: boolean }) {
         />
       ))}
       {nodes.map(([x, y], i) => (
-        <rect key={'n' + i} x={x - 9} y={y - 9} width="18" height="18" fill="#151a33" className="mg-c-node" style={{ ...state, animationDelay: `${(i % 12) * 0.07}s`, transformOrigin: `${x}px ${y}px` }} />
+        c.nodes ? (
+          <circle key={'n' + i} cx={x} cy={y} r="8" fill={c.accent ?? '#151a33'} className="mg-c-node" style={{ ...state, animationDelay: `${(i % 12) * 0.07}s`, transformOrigin: `${x}px ${y}px` }} />
+        ) : (
+          <rect key={'n' + i} x={x - 9} y={y - 9} width="18" height="18" fill={c.accent ?? '#151a33'} className="mg-c-node" style={{ ...state, animationDelay: `${(i % 12) * 0.07}s`, transformOrigin: `${x}px ${y}px` }} />
+        )
       ))}
       {c.labels?.map((l, i) => (
         <text

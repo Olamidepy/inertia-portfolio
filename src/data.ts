@@ -1,5 +1,6 @@
 import type { MotionGridSpec } from './components/MotionGrid'
 import type { LaptopSpec } from './components/LaptopScroll'
+import noxusConstruct from './constructs/noxus'
 
 export type Category = 'Brand' | 'Product' | 'Web'
 
@@ -316,6 +317,52 @@ export const projects: Project[] = [
       duration: 40,
     },
     link: { label: 'Visit the live site', href: 'https://www.owlxyz.site/' },
+    featured: true,
+  },
+  {
+    slug: 'noxus',
+    title: 'Noxus',
+    tagline: 'A gym brand built on strength, resilience and transformation',
+    client: 'Gym and fitness brand',
+    year: '2025',
+    role: 'Brand Designer',
+    categories: ['Brand'],
+    summary:
+      'Brand and visual identity for Noxus, a dynamic gym brand built to inspire strength, resilience and transformation.',
+    challenge:
+      'Fitness brands tend to shout. Noxus needed an identity with real power and intensity that still felt disciplined and premium, and that could carry from the gym floor to an app.',
+    approach: [
+      'Took the name from the Latin root "nox", a nod to power and intensity.',
+      'Built the mark from two interlocking forms set on a 30 degree grid, so it reads as motion and as an N.',
+      'Set a sharp palette of Solaris yellow, Umbra black and Nimbus white.',
+      'Carried the system across signage, billboards, apparel, merchandise, stationery and the app.',
+    ],
+    deliverables: ['Logo', 'Visual identity', 'Colour system', 'Signage', 'Apparel', 'Merchandise', 'App icon'],
+    outcome: 'A bold, consistent identity that reflects the drive to reach peak fitness and personal excellence.',
+    cover: { bg: '#070707', fg: '#ffb600', mark: 'Noxus' },
+    image: '/work/noxus/billboard.jpg',
+    grid: {
+      bg: '#070707',
+      tiles: [
+        { area: [1, 1, 7, 5], kind: 'layers', src: '/work/noxus/layers/bb-bg.jpg', size: [2000, 1354], layers: [
+          { x: 155, y: 347, w: 821, h: 360, src: '/work/noxus/layers/bb-line-top.png', anim: 'wipe' },
+          { x: 155, y: 645, w: 782, h: 279, src: '/work/noxus/layers/bb-line-bottom.png', anim: 'wipe', delay: 0.35 },
+          { x: 1586, y: 468, w: 73, h: 46, src: '/work/noxus/layers/bb-mark-a.png', anim: 'split-tl' },
+          { x: 1592, y: 494, w: 73, h: 46, src: '/work/noxus/layers/bb-mark-b.png', anim: 'split-br' },
+        ] },
+        { area: [8, 1, 12, 5], kind: 'construct', construct: noxusConstruct },
+        { area: [1, 6, 3, 12], kind: 'image', src: '/work/noxus/bottle.jpg', move: 'float' },
+        { area: [4, 6, 9, 8], kind: 'layers', src: '/work/noxus/layers/gym-bg.jpg', size: [2000, 816], layers: [
+          { x: 189, y: 316, w: 503, h: 92, src: '/work/noxus/layers/gym-word.png', anim: 'breathe' },
+          { x: 702, y: 310, w: 109, h: 67, src: '/work/noxus/layers/gym-mark-a.png', anim: 'split-tr' },
+          { x: 711, y: 349, w: 109, h: 66, src: '/work/noxus/layers/gym-mark-b.png', anim: 'split-bl' },
+        ] },
+        { area: [10, 6, 12, 12], kind: 'image', src: '/work/noxus/watch.jpg', move: 'pan-up' },
+        { area: [4, 9, 6, 12], kind: 'image', src: '/work/noxus/caps.jpg', move: 'zoom' },
+        { area: [7, 9, 9, 12], kind: 'image', src: '/work/noxus/tape.jpg', move: 'pan-left' },
+      ],
+    },
+    gallery: ['/work/noxus/gym.jpg', '/work/noxus/palette.jpg', '/work/noxus/poster.jpg', '/work/noxus/banner.jpg', '/work/noxus/stationery.jpg', '/work/noxus/app.jpg', '/work/noxus/woman.jpg', '/work/noxus/jacket.jpg', '/work/noxus/lanyard.jpg', '/work/noxus/phone.jpg'],
     featured: true,
   },
   {
