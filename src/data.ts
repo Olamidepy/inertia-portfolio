@@ -206,6 +206,52 @@ export const projects: Project[] = [
     outcome:
       'An identity that helps ASA speak to technical and non technical audiences alike, and positions it as a credible, forward thinking technology partner.',
     cover: { bg: '#1d3cf5', fg: '#f2efe9', mark: 'ASA' },
+    image: '/work/asa/office.jpg',
+    grid: {
+      bg: '#0a0d33',
+      tiles: [
+        { area: [1, 1, 5, 6], kind: 'layers', src: '/work/asa/layers/office-bg.jpg', size: [2000, 1286], layers: [
+          { x: 719, y: 423, w: 82, h: 91, src: '/work/asa/layers/office-mark-l.png', anim: 'split-l' },
+          { x: 771, y: 423, w: 83, h: 91, src: '/work/asa/layers/office-mark-r.png', anim: 'split-r' },
+          { x: 852, y: 430, w: 326, h: 78, src: '/work/asa/layers/office-word.png', anim: 'breathe' },
+        ] },
+        { area: [6, 1, 12, 6], kind: 'construct', construct: {
+          viewBox: '90 60 1010 650',
+          pieces: [
+            { pts: [[155, 322], [155, 367], [352, 372], [480, 268], [480, 116], [423, 116]], color: '#151c5e' },
+            { pts: [[511, 116], [566, 116], [836, 318], [836, 372], [637, 367], [511, 268]], color: '#151c5e' },
+            { pts: [[352, 372], [548, 376], [678, 483], [678, 660], [622, 660], [352, 430]], color: '#2f86f0' },
+            { pts: [[708, 487], [836, 372], [1034, 376], [1034, 427], [764, 660], [708, 657]], color: '#2f86f0' },
+          ],
+          labels: [
+            { x: 262, y: 200, text: '99.28mm', rot: -38 },
+            { x: 735, y: 200, text: '99.28mm', rot: 38 },
+            { x: 440, y: 560, text: '99.28mm', rot: 40 },
+            { x: 950, y: 560, text: '99.28mm', rot: -40 },
+            { x: 450, y: 96, text: '16.66mm' },
+            { x: 540, y: 96, text: '16.66mm' },
+            { x: 255, y: 400, text: '57.32mm' },
+            { x: 940, y: 350, text: '57.32mm' },
+          ],
+        } },
+        { area: [1, 7, 4, 12], kind: 'image', src: '/work/asa/social.jpg', move: 'float' },
+        { area: [5, 7, 7, 9], kind: 'layers', src: '/work/asa/layers/stickers-bg.jpg', size: [2000, 1286], layers: [
+          { x: 1006, y: 335, w: 192, h: 80, src: '/work/asa/layers/sticker-top.png', anim: 'bob' },
+          { x: 710, y: 527, w: 718, h: 270, src: '/work/asa/layers/sticker-word.png', anim: 'drift', delay: 0.4 },
+          { x: 1070, y: 898, w: 248, h: 116, src: '/work/asa/layers/sticker-bottom.png', anim: 'bob2', delay: 0.8 },
+        ] },
+        { area: [5, 10, 7, 12], kind: 'layers', src: '/work/asa/layers/jacket-bg.jpg', size: [2000, 1286], layers: [
+          { x: 971, y: 824, w: 60, h: 44, src: '/work/asa/layers/jacket-tl.png', anim: 'split-tl' },
+          { x: 1030, y: 825, w: 56, h: 48, src: '/work/asa/layers/jacket-tr.png', anim: 'split-tr' },
+          { x: 1003, y: 866, w: 55, h: 53, src: '/work/asa/layers/jacket-bl.png', anim: 'split-bl' },
+          { x: 1058, y: 871, w: 59, h: 49, src: '/work/asa/layers/jacket-br.png', anim: 'split-br' },
+          { x: 1115, y: 841, w: 357, h: 98, src: '/work/asa/layers/jacket-word.png', anim: 'breathe' },
+        ] },
+        { area: [8, 7, 10, 9], kind: 'image', src: '/work/asa/stationery.jpg', move: 'pan-left' },
+        { area: [8, 10, 10, 12], kind: 'image', src: '/work/asa/notebook.jpg', move: 'zoom' },
+        { area: [11, 7, 12, 12], kind: 'image', src: '/work/asa/tape.jpg', move: 'pan-up' },
+      ],
+    },
     featured: true,
   },
   {

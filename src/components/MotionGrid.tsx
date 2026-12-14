@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 export type GridTile = {
   area: [number, number, number, number]
   /** image: drifts slowly; video: plays; carousel: steps through `items`; scroll: a tall screen scrolls up and down */
-  kind: 'image' | 'video' | 'carousel' | 'scroll' | 'layers' | 'sunburst'
+  kind: 'image' | 'video' | 'carousel' | 'scroll' | 'layers' | 'sunburst' | 'construct'
   src?: string
   items?: string[]
   /** image movement */
@@ -14,6 +14,14 @@ export type GridTile = {
   /** layers: native size of the base image, and the pieces that move on top of it (positions in native px) */
   size?: [number, number]
   layers?: Layer[]
+  /** construct: a logo construction that draws itself, then fills in. Points in the viewBox space. */
+  construct?: Construct
+}
+
+export type Construct = {
+  viewBox: string
+  pieces: { pts: [number, number][]; color: string }[]
+  labels?: { x: number; y: number; text: string; rot?: number }[]
 }
 
 export type Layer = {
@@ -25,7 +33,7 @@ export type Layer = {
   /** a tag pill drawn in code */
   pill?: { text: string; color: string }
   rot?: number
-  anim?: 'breathe' | 'spin' | 'bob' | 'bob2' | 'drift'
+  anim?: 'breathe' | 'spin' | 'bob' | 'bob2' | 'drift' | 'split-l' | 'split-r' | 'split-tl' | 'split-tr' | 'split-bl' | 'split-br'
   delay?: number
 }
 
@@ -85,6 +93,58 @@ function Sunburst({ playing }: { playing: boolean }) {
   )
 }
 
+function ConstructTile({ c, playing }: { c: Construct; playing: boolean }) {
+  const state = { animationPlayState: playing ? 'running' : 'paused' } as const
+  const nodes = Array.from(new Map(c.pieces.flatMap((p) => p.pts).map((q) => [q.join(','), q])).values())
+  return (
+    <svg viewBox={c.viewBox} preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full" style={{ background: '#f3f4f7' }}>
+      <g stroke="#d9dce3" strokeWidth="1.2">
+        {[-400, -200, 0, 200, 400, 600].map((o) => (
+          <line key={o} x1={o} y1={-200} x2={o + 1200} y2={1000} className="mg-c-grid" style={{ ...state }} />
+        ))}
+        {[-200, 0, 200, 400, 600, 800].map((o) => (
+          <line key={'b' + o} x1={o + 1200} y1={-200} x2={o} y2={1000} className="mg-c-grid" style={{ ...state }} />
+        ))}
+      </g>
+      {c.pieces.map((p, i) => (
+        <polygon key={'f' + i} points={p.pts.map((q) => q.join(',')).join(' ')} fill={p.color} className="mg-c-fill" style={{ ...state, animationDelay: `${i * 0.12}s` }} />
+      ))}
+      {c.pieces.map((p, i) => (
+        <polygon
+          key={'s' + i}
+          points={p.pts.map((q) => q.join(',')).join(' ')}
+          fill="none"
+          stroke="#151a33"
+          strokeWidth="3.5"
+          strokeLinejoin="round"
+          pathLength={1}
+          className="mg-c-draw"
+          style={{ ...state, animationDelay: `${i * 0.18}s` }}
+        />
+      ))}
+      {nodes.map(([x, y], i) => (
+        <rect key={'n' + i} x={x - 9} y={y - 9} width="18" height="18" fill="#151a33" className="mg-c-node" style={{ ...state, animationDelay: `${(i % 12) * 0.07}s`, transformOrigin: `${x}px ${y}px` }} />
+      ))}
+      {c.labels?.map((l, i) => (
+        <text
+          key={'t' + i}
+          x={l.x}
+          y={l.y}
+          transform={l.rot ? `rotate(${l.rot} ${l.x} ${l.y})` : undefined}
+          textAnchor="middle"
+          fontFamily="Poppins, sans-serif"
+          fontSize="15"
+          fill="#151a33"
+          className="mg-c-label"
+          style={{ ...state, animationDelay: `${0.4 + i * 0.1}s` }}
+        >
+          {l.text}
+        </text>
+      ))}
+    </svg>
+  )
+}
+
 export type MotionGridSpec = { bg: string; tiles: GridTile[] }
 
 function Carousel({ items, bg }: { items: string[]; bg?: string }) {
@@ -126,6 +186,7 @@ function Tile({ t, playing }: { t: GridTile; playing: boolean }) {
       {t.kind === 'carousel' && t.items && <Carousel items={t.items} bg={t.bg} />}
       {t.kind === 'layers' && <Layers t={t} playing={playing} />}
       {t.kind === 'sunburst' && <Sunburst playing={playing} />}
+      {t.kind === 'construct' && t.construct && <ConstructTile c={t.construct} playing={playing} />}
       {t.kind === 'scroll' && (
         <div className="absolute inset-0 bg-white" style={{ containerType: 'size' }}>
           <img src={t.src} alt="" className="mg-scroll absolute left-0 top-0 block w-full" style={{ animationPlayState: playing ? 'running' : 'paused' }} />

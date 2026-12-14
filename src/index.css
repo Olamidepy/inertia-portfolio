@@ -140,4 +140,26 @@ body {
 .mg-bob { animation: mg-bob 3.6s ease-in-out infinite }
 .mg-bob2 { animation: mg-bob2 4.2s ease-in-out infinite }
 .mg-drift { animation: mg-drift 5s ease-in-out infinite }
-@media (prefers-reduced-motion: reduce) { .mg-zoom, .mg-pan-up, .mg-pan-left, .mg-float, .mg-scroll, .mg-breathe, .mg-spin, .mg-spin-svg, .mg-bob, .mg-bob2, .mg-drift { animation: none } }
+@keyframes mg-split-l { 0%,100% { transform: translate(0,0) } 45%,55% { transform: translate(-14%,-5%) rotate(-5deg) } }
+@keyframes mg-split-r { 0%,100% { transform: translate(0,0) } 45%,55% { transform: translate(14%,5%) rotate(5deg) } }
+.mg-split-l { animation: mg-split-l 4.8s cubic-bezier(0.65,0,0.35,1) infinite }
+.mg-split-r { animation: mg-split-r 4.8s cubic-bezier(0.65,0,0.35,1) infinite }
+@keyframes mg-split-tl { 0%,100% { transform: translate(0,0) } 45%,55% { transform: translate(-22%,-22%) } }
+@keyframes mg-split-tr { 0%,100% { transform: translate(0,0) } 45%,55% { transform: translate(22%,-22%) } }
+@keyframes mg-split-bl { 0%,100% { transform: translate(0,0) } 45%,55% { transform: translate(-22%,22%) } }
+@keyframes mg-split-br { 0%,100% { transform: translate(0,0) } 45%,55% { transform: translate(22%,22%) } }
+.mg-split-tl { animation: mg-split-tl 4.8s cubic-bezier(0.65,0,0.35,1) infinite }
+.mg-split-tr { animation: mg-split-tr 4.8s cubic-bezier(0.65,0,0.35,1) infinite }
+.mg-split-bl { animation: mg-split-bl 4.8s cubic-bezier(0.65,0,0.35,1) infinite }
+.mg-split-br { animation: mg-split-br 4.8s cubic-bezier(0.65,0,0.35,1) infinite }
+@keyframes mg-c-draw { 0% { stroke-dashoffset: 1; opacity: 1 } 32% { stroke-dashoffset: 0 } 86% { stroke-dashoffset: 0; opacity: 1 } 94%,100% { stroke-dashoffset: 0; opacity: 0 } }
+@keyframes mg-c-fill { 0%,36% { opacity: 0 } 48%,86% { opacity: 1 } 94%,100% { opacity: 0 } }
+@keyframes mg-c-node { 0% { transform: scale(0) } 10%,86% { transform: scale(1) } 94%,100% { transform: scale(0) } }
+@keyframes mg-c-label { 0%,12% { opacity: 0 } 22%,40% { opacity: 1 } 50%,100% { opacity: 0 } }
+@keyframes mg-c-grid { 0%,100% { opacity: 0.35 } 50% { opacity: 1 } }
+.mg-c-draw { stroke-dasharray: 1; animation: mg-c-draw 8s ease-in-out infinite }
+.mg-c-fill { animation: mg-c-fill 8s ease-in-out infinite }
+.mg-c-node { animation: mg-c-node 8s cubic-bezier(0.34,1.56,0.64,1) infinite }
+.mg-c-label { animation: mg-c-label 8s ease-in-out infinite }
+.mg-c-grid { animation: mg-c-grid 8s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .mg-split-l, .mg-split-r, .mg-split-tl, .mg-split-tr, .mg-split-bl, .mg-split-br, .mg-c-draw, .mg-c-fill, .mg-c-node, .mg-c-label, .mg-c-grid, .mg-zoom, .mg-pan-up, .mg-pan-left, .mg-float, .mg-scroll, .mg-breathe, .mg-spin, .mg-spin-svg, .mg-bob, .mg-bob2, .mg-drift { animation: none } }
