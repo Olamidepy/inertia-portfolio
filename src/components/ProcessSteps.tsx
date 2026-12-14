@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { process } from '../data'
 import { useGsap, useReveals } from '../hooks'
 import { gsap } from '../motion'
-import { G, Lines } from './Split'
 import { Label } from './ui'
 
 /**
@@ -18,7 +17,7 @@ export default function ProcessSteps({ n = '02' }: { n?: string }) {
     mm.add('(min-width: 1024px)', () => {
       const track = root.current!.querySelector<HTMLElement>('.ps-track')!
       const distance = () => track.scrollWidth - window.innerWidth + 80
-      const tween = gsap.to(track, {
+      gsap.to(track, {
         x: () => -distance(),
         ease: 'none',
         scrollTrigger: {
@@ -31,10 +30,6 @@ export default function ProcessSteps({ n = '02' }: { n?: string }) {
         },
       })
       gsap.fromTo('.ps-progress', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.ps-pin', start: 'top top', end: () => `+=${distance()}`, scrub: 0.6 } })
-      // Big numbers drift against the scroll for depth
-      gsap.utils.toArray<HTMLElement>('.ps-num').forEach((el) => {
-        gsap.fromTo(el, { xPercent: 10 }, { xPercent: -10, ease: 'none', scrollTrigger: { trigger: el, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } })
-      })
     })
     gsap.from('.ps-card', { y: 50, opacity: 0, duration: 1.1, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: '.ps-pin', start: 'top 80%' } })
     return () => mm.revert()
@@ -49,7 +44,7 @@ export default function ProcessSteps({ n = '02' }: { n?: string }) {
             <div>
               <Label n={n}>Process</Label>
               <h2 className="title text-3xl md:text-[2.9rem]">
-                <Lines lines={['My design', <G>process.</G>]} />
+                My design <span className="tone">process.</span>
               </h2>
             </div>
             <p data-reveal className="max-w-sm text-paper/60">
@@ -71,14 +66,6 @@ export default function ProcessSteps({ n = '02' }: { n?: string }) {
               key={p.step}
               className="ps-card group relative flex w-[82vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl border border-line bg-panel p-7 transition-colors duration-500 hover:border-paper/30 sm:w-[60vw] md:w-[44vw] md:p-9 lg:h-[56svh] lg:min-h-[420px] lg:w-[min(30rem,34vw)]"
             >
-              <div className="pointer-events-none absolute right-6 top-3 select-none">
-                <span
-                  className="ps-num title block text-[7rem] leading-none text-transparent opacity-60 transition-opacity duration-500 [-webkit-text-stroke:1px_rgba(245,241,234,0.28)] group-hover:opacity-100 md:text-[8.5rem]"
-                >
-                  0{i + 1}
-                </span>
-              </div>
-
               <div className="relative">
                 <span className="text-xs uppercase tracking-[0.24em] text-paper/45">
                   Step {i + 1} / {process.length}
