@@ -129,4 +129,15 @@ body {
 .mg-float { animation: mg-float 5s ease-in-out infinite }
 @keyframes mg-scroll { 0%, 8% { transform: translateY(0) } 92%, 100% { transform: translateY(calc(-100% + 100cqh)) } }
 .mg-scroll { animation: mg-scroll 16s ease-in-out infinite alternate }
-@media (prefers-reduced-motion: reduce) { .mg-zoom, .mg-pan-up, .mg-pan-left, .mg-float, .mg-scroll { animation: none } }
+@keyframes mg-breathe { 0%,100% { transform: scale(1) } 50% { transform: scale(1.035) } }
+@keyframes mg-spin { to { transform: rotate(360deg) } }
+@keyframes mg-bob { 0%,100% { transform: translate(0,0) rotate(0) } 50% { transform: translate(1.5%,-14%) rotate(-3deg) } }
+@keyframes mg-bob2 { 0%,100% { transform: translate(0,0) rotate(0) } 50% { transform: translate(-2%,12%) rotate(3deg) } }
+@keyframes mg-drift { 0%,100% { transform: translateX(0) } 50% { transform: translateX(3%) } }
+.mg-breathe { animation: mg-breathe 4s ease-in-out infinite; transform-origin: center }
+.mg-spin { animation: mg-spin 14s linear infinite; transform-origin: center }
+.mg-spin-svg { animation: mg-spin 24s linear infinite; transform-origin: 0 0; transform-box: view-box }
+.mg-bob { animation: mg-bob 3.6s ease-in-out infinite }
+.mg-bob2 { animation: mg-bob2 4.2s ease-in-out infinite }
+.mg-drift { animation: mg-drift 5s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) { .mg-zoom, .mg-pan-up, .mg-pan-left, .mg-float, .mg-scroll, .mg-breathe, .mg-spin, .mg-spin-svg, .mg-bob, .mg-bob2, .mg-drift { animation: none } }

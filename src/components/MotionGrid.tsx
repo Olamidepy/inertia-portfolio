@@ -4,13 +4,85 @@ import { useEffect, useRef, useState } from 'react'
 export type GridTile = {
   area: [number, number, number, number]
   /** image: drifts slowly; video: plays; carousel: steps through `items`; scroll: a tall screen scrolls up and down */
-  kind: 'image' | 'video' | 'carousel' | 'scroll'
+  kind: 'image' | 'video' | 'carousel' | 'scroll' | 'layers' | 'sunburst'
   src?: string
   items?: string[]
   /** image movement */
   move?: 'zoom' | 'pan-up' | 'pan-left' | 'float'
   /** background behind carousel cards */
   bg?: string
+  /** layers: native size of the base image, and the pieces that move on top of it (positions in native px) */
+  size?: [number, number]
+  layers?: Layer[]
+}
+
+export type Layer = {
+  x: number
+  y: number
+  w: number
+  h?: number
+  src?: string
+  /** a tag pill drawn in code */
+  pill?: { text: string; color: string }
+  rot?: number
+  anim?: 'breathe' | 'spin' | 'bob' | 'bob2' | 'drift'
+  delay?: number
+}
+
+function Layers({ t, playing }: { t: GridTile; playing: boolean }) {
+  const [w, h] = t.size ?? [1000, 1000]
+  const state = { animationPlayState: playing ? 'running' : 'paused' } as const
+  const pct = (v: number, of: number) => `${(v / of) * 100}%`
+  return (
+    <div className="absolute inset-0 overflow-hidden" style={{ containerType: 'size' }}>
+      <div
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+        style={{ width: `max(100cqw, calc(100cqh * ${w / h}))`, aspectRatio: `${w} / ${h}`, containerType: 'inline-size' }}
+      >
+        <img src={t.src} alt="" className="mg-zoom absolute inset-0 h-full w-full" style={state} />
+        {t.layers?.map((l, i) => (
+          <div
+            key={i}
+            className="absolute"
+            style={{ left: pct(l.x, w), top: pct(l.y, h), width: pct(l.w, w), height: l.h ? pct(l.h, h) : undefined, rotate: `${l.rot ?? 0}deg` }}
+          >
+            <div className={l.anim ? `mg-${l.anim}` : ''} style={{ ...state, animationDelay: `${l.delay ?? 0}s`, width: '100%', height: '100%' }}>
+              {l.src && <img src={l.src} alt="" className="block h-full w-full" />}
+              {l.pill && (
+                <div
+                  className="flex h-full w-full items-center justify-center rounded-full font-medium text-white"
+                  style={{ background: l.pill.color, fontSize: `${(l.h ?? 60) * 0.42 * (100 / w)}cqw`, fontFamily: 'Poppins, sans-serif' }}
+                >
+                  {l.pill.text}
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Sunburst({ playing }: { playing: boolean }) {
+  const rays = Array.from({ length: 36 }, (_, i) => {
+    const a = (i / 36) * Math.PI * 2
+    const d = 0.034
+    const r1 = 110
+    const r2 = 1400
+    const p = (ang: number, r: number) => `${Math.cos(ang) * r},${Math.sin(ang) * r}`
+    return `M${p(a - d * 0.6, r1)} L${p(a - d, r2)} L${p(a + d, r2)} L${p(a + d * 0.6, r1)} Z`
+  }).join(' ')
+  return (
+    <svg viewBox="0 0 1300 604" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" style={{ background: '#ff8041' }}>
+      <g transform="translate(1053 383)">
+        <g className="mg-spin-svg" style={{ animationPlayState: playing ? 'running' : 'paused' }}>
+          <path d={rays} fill="#fff" />
+        </g>
+        <circle r="84" fill="#fff" />
+      </g>
+    </svg>
+  )
 }
 
 export type MotionGridSpec = { bg: string; tiles: GridTile[] }
@@ -52,6 +124,8 @@ function Tile({ t, playing }: { t: GridTile; playing: boolean }) {
         <img src={t.src} alt="" className={`mg-${t.move ?? 'zoom'} h-full w-full object-cover`} style={{ animationPlayState: playing ? 'running' : 'paused' }} />
       )}
       {t.kind === 'carousel' && t.items && <Carousel items={t.items} bg={t.bg} />}
+      {t.kind === 'layers' && <Layers t={t} playing={playing} />}
+      {t.kind === 'sunburst' && <Sunburst playing={playing} />}
       {t.kind === 'scroll' && (
         <div className="absolute inset-0 bg-white" style={{ containerType: 'size' }}>
           <img src={t.src} alt="" className="mg-scroll absolute left-0 top-0 block w-full" style={{ animationPlayState: playing ? 'running' : 'paused' }} />
