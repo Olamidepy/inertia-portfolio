@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useBooking } from '../components/BookCall'
 import Contact from '../components/Contact'
 import Cover from '../components/Cover'
-import HeroReel, { useReelList } from '../components/HeroReel'
+import { IntroCuts, useReelList } from '../components/HeroReel'
 import { G, Lines } from '../components/Split'
 import { TLink } from '../components/Transition'
 import { Label } from '../components/ui'
@@ -19,9 +19,9 @@ function Hero() {
   const booking = useBooking()
   const root = useRef<HTMLElement>(null)
   const reel = useReelList(showcase)
-  const [now, setNow] = useState(0)
   // First visit: a fast cut-through of projects, then the headline. Later visits skip it.
   const [intro, setIntro] = useState(() => !introPlayed && !reduced)
+  const [cuts] = useState(intro)
 
   useLayoutEffect(() => {
     const nav = document.querySelector('header')
@@ -45,27 +45,26 @@ function Hero() {
     [intro],
   )
 
-  const cur = reel[now]
   return (
-    <section ref={root} id="top" className="relative flex h-[100svh] min-h-[620px] flex-col overflow-hidden">
-      <div className="absolute inset-0">
-        <HeroReel
-          items={showcase}
-          onChange={setNow}
-          intro={intro}
-          onIntroDone={() => {
-            introPlayed = true
-            setIntro(false)
-          }}
-        />
-      </div>
+    <section ref={root} id="top" className="relative flex h-[100svh] min-h-[600px] flex-col overflow-hidden bg-ink">
+      {cuts && (
+        <div className={`absolute inset-0 z-20 transition-opacity duration-[800ms] ease-out ${intro ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
+          <IntroCuts
+            items={reel}
+            onDone={() => {
+              introPlayed = true
+              setIntro(false)
+            }}
+          />
+        </div>
+      )}
 
       <div style={{ visibility: intro ? 'hidden' : 'visible' }} className="relative z-30 flex flex-1 flex-col items-center justify-center px-6 pt-20 text-center md:px-10">
         <p className="h-fade text-xs uppercase tracking-[0.18em] text-paper/60 md:text-sm md:tracking-[0.28em]">
           {profile.role} · {profile.studio}
         </p>
 
-        <h1 className="title mt-6 text-[clamp(2.6rem,7vw,7.2rem)] leading-[0.94] tracking-[-0.045em]">
+        <h1 className="title mt-6 text-[clamp(2.3rem,4.8vw,4.6rem)] leading-[1.02] tracking-[-0.04em]">
           <span className="block overflow-hidden pb-[0.04em]"><span className="h-line block">I design brands</span></span>
           <span className="block overflow-hidden pb-[0.04em]"><span className="h-line block">and products people</span></span>
           <span className="block overflow-hidden pb-[0.08em]">
@@ -96,10 +95,7 @@ function Hero() {
       </div>
 
       <div style={{ visibility: intro ? 'hidden' : 'visible' }} className="h-fade relative z-30 flex items-end justify-between gap-6 px-6 pb-6 text-xs text-paper/60 md:px-10 md:pb-8 md:text-sm">
-        <p className="min-w-0 truncate">
-          <span className="text-paper/40">Now showing</span>{' '}
-          <span className="text-paper">{cur?.title}</span> <span className="hidden sm:inline">· {cur?.tag}</span>
-        </p>
+        <span className="text-paper/40">{profile.studio}, Lagos</span>
         <a href="#work" className="shrink-0 hover:text-paper">
           Scroll ↓
         </a>

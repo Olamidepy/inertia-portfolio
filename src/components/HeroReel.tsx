@@ -31,7 +31,7 @@ function Frame({ item, active }: { item: Showcase; active: boolean }) {
 const CUT = 150
 
 /** Fast, full-brightness cut-through of project stills, played once on load. */
-function IntroCuts({ items, onDone }: { items: Showcase[]; onDone: () => void }) {
+export function IntroCuts({ items, onDone }: { items: Showcase[]; onDone: () => void }) {
   const stills = items.filter((p) => !p.motion).slice(0, 10)
   const [k, setK] = useState(-1)
 
