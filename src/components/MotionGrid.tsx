@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 /** One tile of a project's motion grid. Area is [colStart, rowStart, colEnd, rowEnd] on a 12 x 12 grid (ends inclusive). */
 export type GridTile = {
   area: [number, number, number, number]
-  /** image: drifts slowly; video: plays; carousel: steps through `items` */
-  kind: 'image' | 'video' | 'carousel'
+  /** image: drifts slowly; video: plays; carousel: steps through `items`; scroll: a tall screen scrolls up and down */
+  kind: 'image' | 'video' | 'carousel' | 'scroll'
   src?: string
   items?: string[]
   /** image movement */
@@ -52,6 +52,11 @@ function Tile({ t, playing }: { t: GridTile; playing: boolean }) {
         <img src={t.src} alt="" className={`mg-${t.move ?? 'zoom'} h-full w-full object-cover`} style={{ animationPlayState: playing ? 'running' : 'paused' }} />
       )}
       {t.kind === 'carousel' && t.items && <Carousel items={t.items} bg={t.bg} />}
+      {t.kind === 'scroll' && (
+        <div className="absolute inset-0 bg-white" style={{ containerType: 'size' }}>
+          <img src={t.src} alt="" className="mg-scroll absolute left-0 top-0 block w-full" style={{ animationPlayState: playing ? 'running' : 'paused' }} />
+        </div>
+      )}
     </div>
   )
 }

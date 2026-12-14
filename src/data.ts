@@ -153,6 +153,17 @@ export const projects: Project[] = [
       'A clear, energetic brand and a product that turns a noisy campus calendar into a short list of things worth showing up for.',
     cover: { bg: '#ff5a1f', fg: '#0b0b0b', mark: 'Spotlight' },
     image: '/work/spotlight.jpg',
+    grid: {
+      bg: '#ffffff',
+      tiles: [
+        { area: [1, 1, 7, 5], kind: 'image', src: '/work/spotlight/logo.jpg', move: 'pan-left' },
+        { area: [8, 1, 12, 12], kind: 'scroll', src: '/work/spotlight/ui.jpg' },
+        { area: [1, 6, 7, 9], kind: 'image', src: '/work/spotlight/tablet.jpg', move: 'zoom' },
+        { area: [1, 10, 3, 12], kind: 'image', src: '/work/spotlight/hat.jpg', move: 'float' },
+        { area: [4, 10, 5, 12], kind: 'image', src: '/work/spotlight/phone.jpg', move: 'pan-up' },
+        { area: [6, 10, 7, 12], kind: 'image', src: '/work/spotlight/sunburst.jpg', move: 'pan-left' },
+      ],
+    },
     featured: true,
   },
   {
