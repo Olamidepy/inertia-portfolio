@@ -3,6 +3,29 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { gsap, reduced, scrollToTarget, ScrollTrigger } from '../motion'
 
 type Ctx = { go: (to: string) => void }
+
+/** After a route change, wait until the target exists, jump to it, then correct once late layout settles. */
+function scrollWhenReady(hash?: string) {
+  if (!hash) {
+    scrollToTarget(0, true)
+    return
+  }
+  const sel = `#${hash}`
+  let tries = 0
+  const tick = () => {
+    if (document.querySelector(sel)) {
+      ScrollTrigger.refresh()
+      scrollToTarget(sel, true)
+      // Images and pinned sections can shift the page after the first jump.
+      setTimeout(() => {
+        ScrollTrigger.refresh()
+        scrollToTarget(sel, true)
+      }, 450)
+      setTimeout(() => scrollToTarget(sel, true), 1100)
+    } else if (tries++ < 90) requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
+}
 const TransitionCtx = createContext<Ctx>({ go: () => {} })
 
 export function TransitionProvider({ children }: { children: ReactNode }) {
@@ -22,8 +45,8 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       }
       if (busy.current) return
       if (reduced || !overlay.current) {
-        navigate(targetPath)
-        requestAnimationFrame(() => scrollToTarget(hash ? `#${hash}` : 0, true))
+        navigate(hash ? `${targetPath}#${hash}` : targetPath)
+        scrollWhenReady(hash)
         return
       }
       busy.current = true
@@ -33,11 +56,13 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         .set(veil, { pointerEvents: 'auto' })
         .to(veil, { opacity: 1, duration: 0.35, ease: 'power2.inOut' })
         .add(() => {
-          navigate(targetPath)
-          requestAnimationFrame(() => {
-            scrollToTarget(hash ? `#${hash}` : 0, true)
-            ScrollTrigger.refresh()
-          })
+          navigate(hash ? `${targetPath}#${hash}` : targetPath)
+          if (hash) scrollWhenReady(hash)
+          else
+            requestAnimationFrame(() => {
+              scrollToTarget(0, true)
+              ScrollTrigger.refresh()
+            })
         })
         .to(veil, { opacity: 0, duration: 0.45, ease: 'power2.out' }, '+=0.1')
         .set(veil, { pointerEvents: 'none' })

@@ -26,7 +26,7 @@ function Hero() {
   const booking = useBooking()
   const root = useRef<HTMLElement>(null)
   // First visit: a fast cut-through of projects, then the headline. Later visits skip it.
-  const [intro, setIntro] = useState(() => !introPlayed && !reduced)
+  const [intro, setIntro] = useState(() => !introPlayed && !reduced && !window.location.hash)
   const [cuts] = useState(intro)
 
   useLayoutEffect(() => {
