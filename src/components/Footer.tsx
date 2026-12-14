@@ -89,12 +89,7 @@ export default function Footer() {
 
         <div className="grid gap-12 border-t border-line pb-10 pt-14 md:grid-cols-[1fr_1.35fr] md:items-end">
           <div className="max-w-xs">
-            <p className="text-sm font-medium">Philosophy</p>
-            <p className="mt-3 text-sm leading-relaxed text-paper/55">
-              Inertia is the idea that things keep moving once they start. I build brands the same way: one clear idea, carried through
-              every touchpoint until it runs on its own.
-            </p>
-            <p className="mt-8 text-xs text-mute">
+            <p className="text-xs text-mute">
               © {new Date().getFullYear()} {profile.fullName}
             </p>
           </div>
