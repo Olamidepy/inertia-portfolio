@@ -142,11 +142,11 @@ export const projects: Project[] = [
     title: 'Spotlight',
     tagline: 'Campus event discovery, from identity to app',
     client: 'Campus event platform',
-    year: '2025',
+    year: '2026',
     role: 'Brand & Product Designer',
     categories: ['Brand', 'Product'],
     summary:
-      'Identity and mobile product for a platform that helps students discover campus events and communities.',
+      'A student-centred event finder that makes discovering campus events simple, personal and fun. This covers the work end to end, from the visual identity to the app experience.',
     challenge:
       'Students miss most of what happens on campus because events are scattered across group chats, posters and word of mouth. Spotlight needed a brand students would recognise and an app that made finding the right event feel effortless.',
     approach: [
@@ -189,6 +189,7 @@ export const projects: Project[] = [
         { area: [6, 10, 7, 12], kind: 'sunburst' },
       ],
     },
+    link: { label: 'See the full project on Behance', href: 'https://www.behance.net/gallery/250661099/Spotlight-Visual-Identity-UIUx-Design' },
     featured: true,
   },
   {
@@ -232,17 +233,18 @@ export const projects: Project[] = [
     role: 'Brand Designer',
     categories: ['Brand'],
     summary:
-      'Logo, visual identity, brand voice and guidelines for a system architecture and IT infrastructure company.',
+      'Logo, visual identity, brand voice and guidelines for a technology company working in system architecture, automation, software and IT infrastructure.',
     challenge:
-      'ASA sells complex technical services to two very different audiences: engineers who want depth and decision makers who want confidence. The old presentation spoke to neither.',
+      'ASA sells complex technical services to two very different audiences: engineers who want depth and business leaders who want confidence. The brand had to feel precise and dependable, and still be easy to understand.',
     approach: [
-      'Distilled ASA’s services into a few plain ideas the brand could carry.',
-      'Built a mark and visual language that reads as precise without feeling cold.',
-      'Wrote a brand voice and guidelines so the team could stay consistent on their own.',
+      'Built the mark on symmetry: an upright A and an inverted A, with an S formed between them, a picture of systems connecting and holding each other in balance.',
+      'Paired Nasalization, a sleek geometric display face, with Poppins for clean, readable text across screen and print.',
+      'Set a palette of deep blues (Nox Blue and Caelum) lifted by Azure and Aether accents, with Cloud White and Obsidian Mist for contrast.',
+      'Wrote a voice that is confident, clear and human, so technical ideas land without losing their depth.',
     ],
-    deliverables: ['Logo', 'Visual identity', 'Brand voice', 'Brand guidelines'],
+    deliverables: ['Logo and rationale', 'Visual identity', 'Typography', 'Colour palette', 'Brand voice', 'Brand guidelines'],
     outcome:
-      'An identity that helps ASA speak to technical and non technical audiences alike, and positions it as a credible, forward thinking technology partner.',
+      'An identity that speaks to technical and non technical audiences alike, and presents ASA as a credible, forward thinking technology partner.',
     cover: { bg: '#1d3cf5', fg: '#f2efe9', mark: 'ASA' },
     image: '/work/asa/office.webp',
     grid: {
@@ -290,6 +292,7 @@ export const projects: Project[] = [
         { area: [11, 7, 12, 12], kind: 'image', src: '/work/asa/tape.webp', move: 'pan-up' },
       ],
     },
+    link: { label: 'See the full project on Behance', href: 'https://www.behance.net/gallery/229260985/ASA-Brand-Visual-Identity-Design' },
     featured: true,
   },
   {
