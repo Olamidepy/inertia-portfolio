@@ -66,7 +66,7 @@ function Layers({ t, playing }: { t: GridTile; playing: boolean }) {
               {l.pill && (
                 <div
                   className="flex h-full w-full items-center justify-center rounded-full font-medium text-white"
-                  style={{ background: l.pill.color, fontSize: `${(l.h ?? 60) * 0.42 * (100 / w)}cqw`, fontFamily: 'Poppins, sans-serif' }}
+                  style={{ background: l.pill.color, fontSize: `${(l.h ?? 60) * 0.42 * (100 / w)}cqw`, fontFamily: 'Archivo, sans-serif' }}
                 >
                   {l.pill.text}
                 </div>
@@ -157,7 +157,7 @@ function ConstructTile({ c, playing }: { c: Construct; playing: boolean }) {
           y={l.y}
           transform={l.rot ? `rotate(${l.rot} ${l.x} ${l.y})` : undefined}
           textAnchor="middle"
-          fontFamily="Poppins, sans-serif"
+          fontFamily="Archivo, sans-serif"
           fontSize="15"
           fill="#151a33"
           className="mg-c-label"
