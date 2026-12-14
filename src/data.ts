@@ -107,7 +107,7 @@ export const projects: Project[] = [
   {
     slug: 'stackwise',
     title: 'Stackwise',
-    tagline: "Saving that runs itself, with friends watching",
+    tagline: "Savings app for personal and shared goals",
     client: 'Stackwise',
     year: '2026',
     role: 'Brand & Product Designer',
@@ -139,7 +139,7 @@ export const projects: Project[] = [
   {
     slug: 'spotlight',
     title: 'Spotlight',
-    tagline: "Every campus event, in one place",
+    tagline: "Campus event finder app for students",
     client: 'Campus event platform',
     year: '2026',
     role: 'Brand & Product Designer',
@@ -192,7 +192,7 @@ export const projects: Project[] = [
   {
     slug: 'owl',
     title: 'Owl',
-    tagline: "Paste a wallet, read its story",
+    tagline: "Web app that explains any crypto wallet",
     client: 'AI wallet explainer',
     year: '2026',
     role: 'Brand, UI/UX & Frontend',
@@ -222,7 +222,7 @@ export const projects: Project[] = [
   {
     slug: 'asa-tech',
     title: 'ASA Tech System',
-    tagline: "Two As and the S that holds them together",
+    tagline: "Identity for an IT infrastructure company",
     client: 'System architecture & IT infrastructure',
     year: '2025',
     role: 'Brand Designer',
@@ -291,7 +291,7 @@ export const projects: Project[] = [
   {
     slug: 'noxus',
     title: 'Noxus',
-    tagline: "An N you can lift",
+    tagline: "Identity for a gym and fitness brand",
     client: 'Gym and fitness brand',
     year: '2024',
     role: 'Brand Designer',
@@ -337,7 +337,7 @@ export const projects: Project[] = [
   {
     slug: 'lumin',
     title: 'Lumin',
-    tagline: "Furniture, drawn like architecture",
+    tagline: "Identity for a modern furniture brand",
     client: 'Furniture brand',
     year: '2026',
     role: 'Brand Designer',
@@ -385,7 +385,7 @@ export const projects: Project[] = [
   {
     slug: 'zymdata',
     title: 'ZymData',
-    tagline: "A Z that compares, filters and sorts",
+    tagline: "Identity for a data management platform",
     client: 'Data management platform',
     year: '2024',
     role: 'Brand Designer',
@@ -411,7 +411,7 @@ export const projects: Project[] = [
   {
     slug: 'yohaku',
     title: 'Yohaku',
-    tagline: "Black, white and a waitlist that pays you back",
+    tagline: "Minimal brand, website and waitlist",
     client: 'Early stage product',
     year: '2026',
     role: 'Brand, Website & Waitlist',
@@ -437,7 +437,7 @@ export const projects: Project[] = [
   {
     slug: 'hastro',
     title: 'Hastro',
-    tagline: "An H written in HTML",
+    tagline: "Identity for a web development studio",
     client: 'Web development studio',
     year: '2023',
     role: 'Brand Designer',
@@ -463,7 +463,7 @@ export const projects: Project[] = [
   {
     slug: 'adesoba',
     title: 'Engr. O. C. Adesoba',
-    tagline: "Research, teaching and a patent, finally in one place",
+    tagline: "Portfolio website for a university lecturer",
     client: 'University lecturer',
     year: '2026',
     role: 'Web Design & Build',
@@ -495,7 +495,7 @@ export const projects: Project[] = [
   {
     slug: 'bevelbrium',
     title: 'Bevelbrium',
-    tagline: "A B cut from steel plates",
+    tagline: "Identity for a custom ironwork company",
     client: 'Custom ironwork company',
     year: '2024',
     role: 'Brand Designer',
