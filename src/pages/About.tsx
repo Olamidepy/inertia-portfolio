@@ -4,6 +4,7 @@ import Socials from '../components/Socials'
 import { G, Lines } from '../components/Split'
 import { Label } from '../components/ui'
 import { img } from '../cloudinary'
+import ToolIcon from '../components/ToolIcon'
 import { education, experience, profile, tools } from '../data'
 import { useGsap, useReveals } from '../hooks'
 import { gsap } from '../motion'
@@ -87,8 +88,8 @@ export default function About() {
                 className="tool group relative flex aspect-square flex-col justify-between overflow-hidden rounded-3xl border border-line bg-panel p-5 transition-colors duration-500 hover:border-transparent"
               >
                 <span className="bg-gradient absolute inset-0 scale-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-150" />
-                <span className="title relative text-3xl transition-colors group-hover:text-ink">
-                  {t.name.slice(0, 2)}
+                <span className="relative text-paper transition-colors group-hover:text-ink">
+                  <ToolIcon name={t.name} className="h-9 w-9 md:h-10 md:w-10" />
                 </span>
                 <span className="relative transition-colors group-hover:text-ink">
                   <span className="block font-semibold">{t.name}</span>

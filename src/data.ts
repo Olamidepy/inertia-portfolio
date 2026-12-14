@@ -548,21 +548,6 @@ export const projects: Project[] = [
       ],
     },
   },
-  {
-    slug: 'resonax',
-    title: 'Resonax',
-    tagline: 'Early fault warning for industrial equipment',
-    client: 'Research product',
-    year: '2026',
-    role: 'Web Design & Build',
-    categories: ['Web', 'Product'],
-    summary: 'Website and live dashboard presenting an early fault warning system for industrial equipment.',
-    challenge: 'Present research and live sensor data in a way that non specialists can follow.',
-    approach: ['Designed the site and dashboard.', 'Built both, including the live data views.'],
-    deliverables: ['Website', 'Live dashboard', 'Frontend build'],
-    outcome: 'A clear window into a working research system.',
-    cover: { bg: '#ffb020', fg: '#0b0b0b', mark: 'Resonax' },
-  },
 ]
 
 export const services = [
