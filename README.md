@@ -25,7 +25,8 @@ To show a Download CV button, add the PDF to `public/` and set `cv` in `profile`
 
 ## Structure
 
-- `src/pages/Home.tsx`: hero, work, services, process, about and FAQ
+- `src/pages/Home.tsx`: hero intro, selected work, services, about and FAQ
+- `src/pages/Work.tsx` and `src/pages/About.tsx`: project list, bio, tools and process
 - `src/pages/CaseStudy.tsx`: case study template at `/work/:slug`
 - `src/components/Contact.tsx`: project brief that sends by email or WhatsApp
 - `vercel.json`: rewrites so case study URLs load directly
