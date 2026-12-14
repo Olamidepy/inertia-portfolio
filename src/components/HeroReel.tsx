@@ -52,19 +52,35 @@ export function IntroCuts({ frames, onDone }: { frames: Cut[]; onDone: () => voi
   }
 
   useEffect(() => {
-    const t = setTimeout(() => {
+    // Never hold a blank screen: start with whatever is ready after 2.2s (phones often delay video buffering),
+    // and skip the intro entirely if even the first board has not arrived by 4s.
+    const a = setTimeout(() => {
+      if (!started.current && counted.current.has(0)) {
+        started.current = true
+        setK(0)
+      }
+    }, 2200)
+    const b = setTimeout(() => {
       if (!started.current) {
         started.current = true
         onDone()
       }
-    }, 4500)
-    return () => clearTimeout(t)
+    }, 4000)
+    return () => {
+      clearTimeout(a)
+      clearTimeout(b)
+    }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (k < 0) return
     if (k >= frames.length) {
       onDone()
+      return
+    }
+    // a frame that never finished loading is skipped rather than shown as a blank
+    if (!counted.current.has(k)) {
+      setK(k + 1)
       return
     }
     const v = vids.current[k]
@@ -91,14 +107,19 @@ export function IntroCuts({ frames, onDone }: { frames: Cut[]; onDone: () => voi
               <video
                 ref={(el) => {
                   vids.current[n] = el
-                  if (el && el.readyState >= 4) mark(n)
+                  if (el && el.readyState >= 3) mark(n)
                 }}
                 src={video(f.src)}
                 muted
                 playsInline
+                autoPlay
                 preload="auto"
-                onCanPlayThrough={() => mark(n)}
-                onError={() => mark(n)}
+                // iOS only buffers a video once it plays, so it starts muted in the background and waits for its turn
+                onPlaying={(e) => {
+                  if (k !== n) e.currentTarget.pause()
+                }}
+                onCanPlay={() => mark(n)}
+                onLoadedData={() => mark(n)}
                 className="h-full w-full object-cover"
               />
             ) : f.kind === 'scroll' ? (
