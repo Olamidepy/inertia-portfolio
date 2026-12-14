@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import MotionGrid, { type MotionGridSpec } from './MotionGrid'
 
 export type LaptopSpec = {
   /** still mockup image and its native size */
@@ -6,9 +7,14 @@ export type LaptopSpec = {
   size: [number, number]
   /** screen corners in the mockup's native pixels: top left, top right, bottom right, bottom left */
   quad: [[number, number], [number, number], [number, number], [number, number]]
-  /** long page screenshot and its native size */
-  page: string
-  pageSize: [number, number]
+  /** long page screenshot and its native size (or a motion grid on the screen instead) */
+  page?: string
+  pageSize?: [number, number]
+  grid?: MotionGridSpec
+  /** region of the mockup to frame in the card [x, y, w, h]; defaults to the whole mockup */
+  view?: [number, number, number, number]
+  /** cut out of the mockup drawn over the screen, e.g. the camera notch */
+  overlay?: { src: string; x: number; y: number; w: number; h: number }
   /** screen aspect (width / height) */
   screen?: number
   /** seconds for one full pass of the page */
@@ -35,14 +41,15 @@ export default function LaptopScroll({ spec }: { spec: LaptopSpec }) {
   const [scale, setScale] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [W, H] = spec.size
-  const sw = spec.pageSize[0]
+  const [vx, vy, vw, vh] = spec.view ?? [0, 0, W, H]
+  const sw = spec.pageSize?.[0] ?? 1500
   const sh = Math.round(sw / (spec.screen ?? 1.6))
-  const ph = spec.pageSize[1]
+  const ph = spec.pageSize?.[1] ?? sh
 
   useEffect(() => {
     const el = root.current
     if (!el) return
-    const ro = new ResizeObserver(() => setScale(Math.max(el.clientWidth / W, el.clientHeight / H)))
+    const ro = new ResizeObserver(() => setScale(Math.max(el.clientWidth / vw, el.clientHeight / vh)))
     ro.observe(el)
     const io = new IntersectionObserver(([e]) => setPlaying(e.isIntersecting), { threshold: 0.15 })
     io.observe(el)
@@ -50,31 +57,44 @@ export default function LaptopScroll({ spec }: { spec: LaptopSpec }) {
       ro.disconnect()
       io.disconnect()
     }
-  }, [W, H])
+  }, [vw, vh])
 
   return (
     <div ref={root} className="relative h-full w-full overflow-hidden bg-black">
       <div
         className="absolute left-1/2 top-1/2"
-        style={{ width: W, height: H, transform: `translate(-50%, -50%) scale(${scale})`, opacity: scale ? 1 : 0 }}
+        style={{ width: W, height: H, transform: `scale(${scale}) translate(${-(vx + vw / 2)}px, ${-(vy + vh / 2)}px)`, transformOrigin: '0 0', opacity: scale ? 1 : 0 }}
       >
         <img src={spec.mock} alt="" className="absolute inset-0 h-full w-full" draggable={false} />
         <div
-          className="absolute left-0 top-0 overflow-hidden bg-white"
+          className="absolute left-0 top-0 overflow-hidden bg-black"
           style={{ width: sw, height: sh, transformOrigin: '0 0', transform: quadMatrix(sw, sh, spec.quad) }}
         >
-          <div
-            className="lp-scroll"
-            style={{
-              animationDuration: `${spec.duration ?? 40}s`,
-              animationPlayState: playing ? 'running' : 'paused',
-              ['--lp-h' as string]: `${ph}px`,
-            }}
-          >
-            <img src={spec.page} alt="" className="block" style={{ width: sw, height: ph }} draggable={false} />
-            <img src={spec.page} alt="" className="block" style={{ width: sw, height: ph }} draggable={false} />
-          </div>
+          {spec.grid ? (
+            <MotionGrid spec={spec.grid} />
+          ) : (
+            <div
+              className="lp-scroll"
+              style={{
+                animationDuration: `${spec.duration ?? 40}s`,
+                animationPlayState: playing ? 'running' : 'paused',
+                ['--lp-h' as string]: `${ph}px`,
+              }}
+            >
+              <img src={spec.page} alt="" className="block" style={{ width: sw, height: ph }} draggable={false} />
+              <img src={spec.page} alt="" className="block" style={{ width: sw, height: ph }} draggable={false} />
+            </div>
+          )}
         </div>
+        {spec.overlay && (
+          <img
+            src={spec.overlay.src}
+            alt=""
+            className="absolute"
+            style={{ left: spec.overlay.x, top: spec.overlay.y, width: spec.overlay.w, height: spec.overlay.h }}
+            draggable={false}
+          />
+        )}
       </div>
     </div>
   )
