@@ -17,6 +17,15 @@ export default function Work() {
   useGsap(root, () => {
     gsap.from('.wk-title > span > span', { yPercent: 115, duration: 1.4, stagger: 0.08, ease: 'expo.out', delay: 0.4 })
     gsap.from('.wk-sub', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.8 })
+    // Ribbon eases in from the right, then twists and lifts away as you scroll.
+    gsap.from('.wk-ribbon', { xPercent: 12, opacity: 0, duration: 2, ease: 'expo.out', delay: 0.2 })
+    gsap.to('.wk-ribbon-inner', {
+      yPercent: -18,
+      rotate: -6,
+      scale: 1.08,
+      ease: 'none',
+      scrollTrigger: { trigger: '.wk-head', start: 'top top', end: 'bottom top', scrub: true },
+    })
   })
 
   useGsap(
@@ -35,8 +44,17 @@ export default function Work() {
 
   return (
     <main ref={root}>
-      <section className="px-6 pb-16 pt-40 md:px-10">
-        <div className="mx-auto max-w-7xl">
+      <section className="wk-head relative overflow-hidden px-6 pb-16 pt-40 md:px-10">
+        <div aria-hidden className="wk-ribbon pointer-events-none absolute -right-[8%] top-[4%] w-[115%] md:-right-[6%] md:top-0 md:w-[72%]">
+          <div className="wk-ribbon-inner">
+            <img
+              src="/work-ribbon.jpg"
+              alt=""
+              className="hr-ribbon block w-full opacity-80 [mask-image:radial-gradient(ellipse_62%_58%_at_55%_50%,#000_35%,transparent_100%)]"
+            />
+          </div>
+        </div>
+        <div className="relative mx-auto max-w-7xl">
           <h1 className="wk-title title text-[clamp(2.6rem,6vw,5.2rem)]">
             <span className="block overflow-hidden pb-[0.06em]">
               <span className="inline-block">Selected</span>

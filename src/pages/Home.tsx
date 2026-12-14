@@ -249,7 +249,7 @@ function HowItStarts() {
 function Statement() {
   const root = useRef<HTMLElement>(null)
   const text =
-    'I turn complex ideas into simple, memorable brands and products. Strategy first, then a visual system, then a product or website built to carry it. One designer, from the first sketch to the live site.'
+    'I turn complex ideas into simple, memorable brands and products. Strategy first, then a visual system, then a product or website built to carry it.'
   useGsap(root, () => {
     gsap.fromTo('.st-w', { opacity: 0.15 }, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top 75%', end: 'bottom 55%', scrub: true } })
   })

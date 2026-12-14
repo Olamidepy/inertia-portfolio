@@ -29,7 +29,7 @@ export default function About() {
   return (
     <main ref={root}>
       <section className="px-6 pb-20 pt-40 md:px-10">
-        <div className="mx-auto grid max-w-7xl items-end gap-12 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.4fr_1fr]">
           <h1 className="ab-h title text-[clamp(2rem,3.6vw,3.4rem)]">
             {[
               <>I’m {profile.name},</>,
@@ -54,17 +54,19 @@ export default function About() {
 
       <section className="px-6 py-24 md:px-10">
         <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[1fr_1.6fr]">
-          <Label n="01">A bit about me</Label>
+          <div className="md:pt-2">
+            <Label n="01">A bit about me</Label>
+          </div>
           <div className="space-y-6 text-lg leading-relaxed text-paper/70 md:text-xl">
             <p data-reveal>
-              I’m {profile.fullName}, founder of {profile.studio} in Lagos. For over four years I’ve helped startups,
-              businesses and entrepreneurs build brands and digital products, first inside a branding agency and now
-              independently.
+              I’m a brand and product designer with four years of work behind me, helping startups and businesses build
+              brands that stand apart and digital products that make sense. My work covers brand identity, UI/UX, web and
+              mobile. Strategy comes first, then the visuals, shaped until the result looks sharp, works properly and is
+              easy to use.
             </p>
             <p data-reveal>
-              I trained as a computer engineer, so I design with the build in mind. I can take a brand from strategy to
-              guidelines, carry it into a product or website, and ship the frontend myself. Clients have included
-              companies in fashion, finance, technology, cosmetics and web3.
+              The part I care about most is where brand meets product: one visual system that holds from the logo to the
+              last screen, so an idea becomes something people actually enjoy using.
             </p>
             <Socials className="pt-4" />
           </div>
