@@ -136,7 +136,7 @@ function Work() {
             See all work <span className="transition-transform group-hover:translate-x-1">→</span>
           </TLink>
         </div>
-        <div className="grid gap-x-6 gap-y-14 md:grid-cols-2">
+        <div className="grid gap-x-10 gap-y-24 md:grid-cols-2 md:gap-y-32">
           {featured.map((p) => (
             <TLink key={p.slug} to={`/work/${p.slug}`} className="fw-card group block" data-cursor="View">
               <div className="fw-media aspect-[4/3] overflow-hidden rounded-2xl">
@@ -146,11 +146,12 @@ function Work() {
                   </div>
                 </div>
               </div>
-              <div className="fw-meta mt-5 flex items-baseline justify-between gap-6">
-                <h3 className="title text-xl font-bold tracking-tight md:text-2xl">{p.title}</h3>
-                <span className="text-sm text-mute">{p.categories.join(', ')}</span>
+              <div className="fw-meta mt-7 flex items-center justify-between gap-6 border-t border-line pt-5 text-[11px] uppercase tracking-[0.22em] text-mute">
+                <span>{p.categories.join(' · ')}</span>
+                <span>{p.year}</span>
               </div>
-              <p className="fw-meta mt-1 text-paper/60">{p.tagline}</p>
+              <h3 className="fw-meta title mt-4 text-[1.75rem] leading-[1.1] md:text-[2.1rem]">{p.title}</h3>
+              <p className="fw-meta mt-2.5 max-w-md text-[15px] leading-relaxed text-paper/55">{p.tagline}</p>
             </TLink>
           ))}
         </div>

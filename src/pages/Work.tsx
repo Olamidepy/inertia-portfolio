@@ -94,7 +94,7 @@ export default function Work() {
       </section>
 
       <section className="px-6 pb-20 md:px-10">
-        <div className="mx-auto grid max-w-7xl gap-x-8 gap-y-16 md:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl gap-x-10 gap-y-24 md:grid-cols-2 md:gap-y-32">
           {list.map((p, i) => (
             <TLink key={p.slug} to={`/work/${p.slug}`} className={`wk-card group block ${i % 2 === 1 ? 'md:mt-28' : ''}`} data-cursor="View">
               <TiltCard className="overflow-hidden rounded-3xl">
@@ -104,15 +104,16 @@ export default function Work() {
                   </div>
                 </div>
               </TiltCard>
-              <div className="mt-5 flex items-start justify-between gap-6">
+              <div className="mt-7 flex items-center justify-between gap-6 border-t border-line pt-5 text-[11px] uppercase tracking-[0.22em] text-mute">
+                <span>{p.categories.join(' · ')}</span>
+                <span>{p.year}</span>
+              </div>
+              <div className="mt-4 flex items-start justify-between gap-6">
                 <div>
-                  <p className="text-sm text-mute">
-                    {p.year} · {p.categories.join(', ')}
-                  </p>
-                  <h2 className="title mt-1 text-2xl font-bold tracking-tight md:text-3xl">{p.title}</h2>
-                  <p className="mt-1 text-paper/60">{p.tagline}</p>
+                  <h2 className="title text-[1.75rem] leading-[1.1] md:text-[2.1rem]">{p.title}</h2>
+                  <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-paper/55">{p.tagline}</p>
                 </div>
-                <span className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line text-lg transition-all duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-rose group-hover:text-ink">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line text-lg transition-all duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-rose group-hover:text-ink">
                   ↗
                 </span>
               </div>
