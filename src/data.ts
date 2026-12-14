@@ -66,9 +66,25 @@ export const socials = [
 export const stats = [
   { value: '4+', label: 'Years designing brands and products' },
   { value: '10+', label: 'Products and websites shipped' },
-  { value: '2,600+', label: 'Views on Behance case studies' },
-  { value: '240+', label: 'Appreciations on Behance' },
+  { value: '110+', label: 'Pull requests merged in open source' },
+  { value: '50+', label: 'Open source repositories contributed to' },
 ]
+
+/** Open source work on GitHub (merged pull requests, counted from GitHub in Dec 2026). */
+export const openSource = {
+  profile: 'https://github.com/Olamidepy',
+  merged: 117,
+  repos: 51,
+  since: 'April 2026',
+  top: [
+    { repo: 'ceejaylaboratory/AnchorPoint', prs: 10 },
+    { repo: 'SoroLabs/soroscope', prs: 9 },
+    { repo: 'Sorokit/ui', prs: 7 },
+    { repo: 'benelabs/pulsar', prs: 4 },
+    { repo: 'soroventures/SoroMint', prs: 4 },
+    { repo: 'Obiajulu-gif/vaultquest-archive', prs: 4 },
+  ],
+}
 
 /** Brand grids shown in the hero card stack. `motion` plays instead of the image when set. */
 export type Showcase = {

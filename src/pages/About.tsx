@@ -5,7 +5,7 @@ import { G, Lines } from '../components/Split'
 import { Label } from '../components/ui'
 import { img } from '../cloudinary'
 import ToolIcon from '../components/ToolIcon'
-import { education, experience, profile, tools } from '../data'
+import { education, experience, openSource, profile, tools } from '../data'
 import { useGsap, useReveals } from '../hooks'
 import { gsap } from '../motion'
 import { rs } from '../responsive'
@@ -159,12 +159,58 @@ export default function About() {
         </div>
       </section>
 
-      <ProcessSteps n="05" />
+      <section className="px-6 py-24 md:px-10">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <Label n="05">Open source</Label>
+              <h2 className="title text-3xl md:text-[2.9rem]">
+                <Lines lines={[<>I also <G>write code.</G></>]} />
+              </h2>
+              <p className="mt-5 max-w-xl text-paper/60">
+                Since {openSource.since} I have had {openSource.merged} pull requests merged across {openSource.repos} open source repositories,
+                mostly frontend, testing and smart contract work in the Stellar ecosystem.
+              </p>
+            </div>
+            <a
+              href={openSource.profile}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-paper/25 px-6 py-3 font-medium transition-colors hover:bg-paper hover:text-ink md:self-auto"
+            >
+              <ToolIcon name="GitHub" className="h-4 w-4" /> View my GitHub ↗
+            </a>
+          </div>
+          <ul className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {openSource.top.map((r) => (
+              <li key={r.repo} className="bg-ink">
+                <a
+                  href={`https://github.com/${r.repo}/pulls?q=is%3Apr+author%3AOlamidepy+is%3Amerged`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex h-full items-center justify-between gap-4 p-6 transition-colors hover:bg-panel"
+                >
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm text-mute">{r.repo.split('/')[0]}</span>
+                    <span className="title mt-1 block truncate text-xl">{r.repo.split('/')[1]}</span>
+                  </span>
+                  <span className="shrink-0 text-right">
+                    <span className="title block text-2xl">{r.prs}</span>
+                    <span className="text-xs uppercase tracking-[0.18em] text-mute">merged</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <ProcessSteps n="06" />
 
       {reels.length > 0 && (
         <section className="overflow-hidden py-24">
           <div className="mx-auto mb-12 max-w-7xl px-6 md:px-10">
-            <Label n="06">Random reels</Label>
+            <Label n="07">Random reels</Label>
           </div>
           <div className="reel-track flex w-max gap-4">
             {[...reels, ...reels].map((r, i) => (
