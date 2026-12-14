@@ -130,6 +130,8 @@ body {
 .hr-cut { animation: hr-cut 0.35s cubic-bezier(0.2,0.7,0.2,1) both }
 @keyframes hr-ribbon { 0%,100% { transform: scale(1.04) translate3d(0,0,0) } 50% { transform: scale(1.09) translate3d(-1.5%,-1%,0) } }
 .hr-ribbon { animation: hr-ribbon 22s ease-in-out infinite }
+@keyframes hr-scroll { from { transform: translateY(0) } to { transform: translateY(calc(-100% + 100svh)) } }
+.hr-scroll { animation: hr-scroll 1.9s cubic-bezier(0.45,0,0.25,1) both }
 @keyframes hr-bar { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 .hr-bar { animation: hr-bar linear both; transform-origin: left center }
 

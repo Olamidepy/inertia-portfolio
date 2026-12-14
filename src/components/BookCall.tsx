@@ -35,6 +35,12 @@ export const useBooking = () => useContext(BookCtx)
 
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [isOpen, setOpen] = useState(false)
+  // Load the calendar in the background shortly after the page settles, so the panel opens ready.
+  const [warm, setWarm] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setWarm(true), 5000)
+    return () => clearTimeout(t)
+  }, [])
   const open = useCallback(() => setOpen(true), [])
 
   useEffect(() => {
@@ -74,7 +80,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
           </button>
         </header>
         <div className="flex-1 overflow-y-auto" data-lenis-prevent>
-          {isOpen && <BookingBody onDone={() => setOpen(false)} />}
+          {(isOpen || warm) && <BookingBody onDone={() => setOpen(false)} />}
         </div>
       </aside>
     </BookCtx.Provider>

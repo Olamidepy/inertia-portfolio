@@ -29,7 +29,37 @@ function Frame({ item, active }: { item: Showcase; active: boolean }) {
  * push-in, and a black veil keeps the headline readable.
  */
 /** Fast, full-brightness cut-through of project stills, played once on load. */
-export type Cut = { src: string; hold: number }
+export type Cut = { src: string; hold: number; kind?: 'image' | 'video' | 'scroll'; rate?: number }
+
+function CutFrame({ f }: { f: Cut }) {
+  if (f.kind === 'video') {
+    return (
+      <video
+        src={video(f.src)}
+        autoPlay
+        muted
+        playsInline
+        ref={(v) => {
+          if (v) v.playbackRate = f.rate ?? 1
+        }}
+        className="h-full w-full object-cover"
+      />
+    )
+  }
+  if (f.kind === 'scroll') {
+    return (
+      <div className="flex h-full w-full justify-center overflow-hidden bg-white">
+        <img
+          src={img(f.src, 1400)}
+          alt=""
+          className="hr-scroll block h-auto w-full max-w-[980px] self-start"
+          style={{ animationDuration: `${f.hold}ms` }}
+        />
+      </div>
+    )
+  }
+  return <img src={img(f.src, 2000)} alt="" className="hr-cut h-full w-full object-cover" />
+}
 
 /** Fast, full-brightness cut-through of project frames, played once on load. */
 export function IntroCuts({ frames, onDone }: { frames: Cut[]; onDone: () => void }) {
@@ -39,11 +69,21 @@ export function IntroCuts({ frames, onDone }: { frames: Cut[]; onDone: () => voi
     let alive = true
     const load = (f: Cut) =>
       new Promise<void>((res) => {
+        if (f.kind === 'video') {
+          const v = document.createElement('video')
+          v.muted = true
+          v.preload = 'auto'
+          v.oncanplaythrough = () => res()
+          v.onerror = () => res()
+          v.src = video(f.src) ?? ''
+          v.load()
+          return
+        }
         const im = new Image()
-        im.src = img(f.src, 2000) ?? ''
+        im.src = img(f.src, f.kind === 'scroll' ? 1400 : 2000) ?? ''
         im.decode().then(() => res(), () => res())
       })
-    const timeout = new Promise<void>((res) => setTimeout(res, 2500))
+    const timeout = new Promise<void>((res) => setTimeout(res, 3000))
     Promise.race([Promise.all(frames.map(load)), timeout]).then(() => alive && setK(0))
     return () => {
       alive = false
@@ -60,10 +100,15 @@ export function IntroCuts({ frames, onDone }: { frames: Cut[]; onDone: () => voi
     return () => clearTimeout(id)
   }, [k]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const f = frames[Math.min(Math.max(k, 0), frames.length - 1)]
+  const i = Math.min(Math.max(k, 0), frames.length - 1)
+  const f = frames[i]
   return (
     <div className="absolute inset-0 z-[5] bg-ink">
-      {k >= 0 && f && <img key={f.src} src={img(f.src, 2000)} alt="" className="hr-cut h-full w-full object-cover" />}
+      {k >= 0 && f && (
+        <div key={i} className="h-full w-full">
+          <CutFrame f={f} />
+        </div>
+      )}
     </div>
   )
 }

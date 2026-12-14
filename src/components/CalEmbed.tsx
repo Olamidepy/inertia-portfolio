@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { profile } from '../data'
 
 /* Cal.com inline embed, loaded without an extra npm package. */
 
@@ -50,6 +51,34 @@ export default function CalEmbed({ link, theme = 'light', className = '' }: { li
   const raw = useId()
   const ns = 'cal' + raw.replace(/[^a-zA-Z0-9]/g, '')
   const box = useRef<HTMLDivElement>(null)
+  const [loaded, setLoaded] = useState(false)
+
+  // Hide the placeholder once Cal.com's iframe has loaded (with a safety timeout).
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    let done = false
+    const finish = () => {
+      if (done) return
+      done = true
+      setTimeout(() => setLoaded(true), 350)
+    }
+    const watch = () => {
+      const f = el.querySelector('iframe')
+      if (f) {
+        f.addEventListener('load', finish, { once: true })
+        return true
+      }
+      return false
+    }
+    const mo = new MutationObserver(() => watch() && mo.disconnect())
+    if (!watch()) mo.observe(el, { childList: true, subtree: true })
+    const t = setTimeout(finish, 9000)
+    return () => {
+      mo.disconnect()
+      clearTimeout(t)
+    }
+  }, [])
 
   useEffect(() => {
     if (!box.current) return
@@ -66,5 +95,36 @@ export default function CalEmbed({ link, theme = 'light', className = '' }: { li
     })
   }, [link, ns, theme])
 
-  return <div ref={box} className={`w-full overflow-auto ${className}`} />
+  return (
+    <div className={`relative w-full ${className}`}>
+      <div ref={box} className={`w-full overflow-auto transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`} />
+      {!loaded && <CalSkeleton dark={theme === 'dark'} />}
+    </div>
+  )
+}
+
+/** Instant stand-in while the calendar loads: meeting details and a pulsing month grid. */
+function CalSkeleton({ dark }: { dark: boolean }) {
+  const ink = dark ? 'text-paper' : 'text-ink'
+  const block = dark ? 'bg-paper/10' : 'bg-ink/[0.07]'
+  return (
+    <div aria-hidden className={`absolute inset-0 px-6 pb-10 pt-6 ${ink}`}>
+      {profile.portrait && <img src={profile.portrait} alt="" className="h-12 w-12 rounded-full object-cover" />}
+      <p className="mt-3 text-sm opacity-55">{profile.fullName}</p>
+      <p className="title mt-1 text-2xl">30 Min Meeting</p>
+      <ul className="mt-4 space-y-2 text-[15px] opacity-80">
+        <li>◷ 30 min</li>
+        <li>▶ Google Meet</li>
+      </ul>
+      <div className="mt-8 animate-pulse">
+        <div className={`h-5 w-36 rounded ${block}`} />
+        <div className="mt-5 grid grid-cols-7 gap-2">
+          {Array.from({ length: 35 }, (_, i) => (
+            <div key={i} className={`aspect-square rounded-lg ${block}`} />
+          ))}
+        </div>
+      </div>
+      <p className="mt-6 text-sm opacity-50">Loading the calendar…</p>
+    </div>
+  )
 }

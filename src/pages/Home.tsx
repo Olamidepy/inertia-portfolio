@@ -15,13 +15,11 @@ import { gsap, reduced, ScrollTrigger } from '../motion'
 /* ---------------- Hero ---------------- */
 let introPlayed = false
 
-// Opening sequence: brand boards cut fast, then the mobile UI holds a beat longer.
+// Opening sequence: brand boards cut fast, then the mobile UI moves: app screens slide, then a long UI scrolls.
 const introFrames: Cut[] = [
   ...showcase.filter((p) => !p.motion && !p.scroll).slice(0, 8).map((p) => ({ src: p.image, hold: 160 })),
-  { src: '/work/stackwise-screens.jpg', hold: 480 },
-  { src: '/work/intro/spotlight-ui-1.jpg', hold: 480 },
-  { src: '/work/intro/spotlight-ui-2.jpg', hold: 480 },
-  { src: '/work/intro/spotlight-ui-3.jpg', hold: 560 },
+  { src: '/work/stackwise-screens.mp4', hold: 1500, kind: 'video', rate: 2.2 },
+  { src: '/work/spotlight-ui.jpg', hold: 1900, kind: 'scroll' },
 ]
 
 function Hero() {
