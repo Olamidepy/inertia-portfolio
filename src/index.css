@@ -119,10 +119,10 @@ body {
 }
 
 /* Motion grid tiles: slow, continuous movement */
-@keyframes mg-zoom { from { transform: scale(1.02) } to { transform: scale(1.14) } }
-@keyframes mg-pan-up { from { transform: scale(1.18) translateY(6%) } to { transform: scale(1.18) translateY(-6%) } }
-@keyframes mg-pan-left { from { transform: scale(1.18) translateX(6%) } to { transform: scale(1.18) translateX(-6%) } }
-@keyframes mg-float { 0%,100% { transform: scale(1.1) translateY(2.5%) } 50% { transform: scale(1.1) translateY(-2.5%) } }
+@keyframes mg-zoom { from { transform: scale(1.0) } to { transform: scale(1.08) } }
+@keyframes mg-pan-up { from { transform: scale(1.1) translateY(4%) } to { transform: scale(1.1) translateY(-4%) } }
+@keyframes mg-pan-left { from { transform: scale(1.1) translateX(4%) } to { transform: scale(1.1) translateX(-4%) } }
+@keyframes mg-float { 0%,100% { transform: scale(1.06) translateY(2.5%) } 50% { transform: scale(1.06) translateY(-2.5%) } }
 .mg-zoom { animation: mg-zoom 7s ease-in-out infinite alternate }
 .mg-pan-up { animation: mg-pan-up 9s ease-in-out infinite alternate }
 .mg-pan-left { animation: mg-pan-left 9s ease-in-out infinite alternate }
