@@ -31,65 +31,34 @@ function Frame({ item, active }: { item: Showcase; active: boolean }) {
 /** Fast, full-brightness cut-through of project stills, played once on load. */
 export type Cut = { src: string; hold: number; kind?: 'image' | 'video' | 'scroll'; rate?: number }
 
-function CutFrame({ f }: { f: Cut }) {
-  if (f.kind === 'video') {
-    return (
-      <video
-        src={video(f.src)}
-        autoPlay
-        muted
-        playsInline
-        ref={(v) => {
-          if (v) v.playbackRate = f.rate ?? 1
-        }}
-        className="h-full w-full object-cover"
-      />
-    )
-  }
-  if (f.kind === 'scroll') {
-    return (
-      <div className="flex h-full w-full justify-center overflow-hidden bg-white">
-        <img
-          src={img(f.src, 1400)}
-          alt=""
-          className="hr-scroll block h-auto w-full max-w-[980px] self-start"
-          style={{ animationDuration: `${f.hold}ms` }}
-        />
-      </div>
-    )
-  }
-  return <img src={img(f.src, 2000)} alt="" className="hr-cut h-full w-full object-cover" />
-}
-
-/** Fast, full-brightness cut-through of project frames, played once on load. */
+/** Fast, full-brightness cut-through of project frames, played once on load.
+ * Every frame is mounted and decoded up front, so each cut only flips visibility (no loading or decoding mid-sequence).
+ * If the frames are not all ready within a few seconds, the intro is skipped instead of playing with stalls. */
 export function IntroCuts({ frames, onDone }: { frames: Cut[]; onDone: () => void }) {
   const [k, setK] = useState(-1)
+  const ready = useRef(0)
+  const started = useRef(false)
+  const vids = useRef<(HTMLVideoElement | null)[]>([])
+  const counted = useRef(new Set<number>())
+
+  const mark = (n: number) => {
+    if (counted.current.has(n)) return
+    counted.current.add(n)
+    ready.current += 1
+    if (ready.current >= frames.length && !started.current) {
+      started.current = true
+      setK(0)
+    }
+  }
 
   useEffect(() => {
-    let alive = true
-    const load = (f: Cut) =>
-      new Promise<void>((res) => {
-        if (f.kind === 'video') {
-          const v = document.createElement('video')
-          v.muted = true
-          v.preload = 'auto'
-          v.oncanplaythrough = () => res()
-          v.onerror = () => res()
-          v.src = video(f.src) ?? ''
-          v.load()
-          return
-        }
-        const im = new Image()
-        im.src = img(f.src, f.kind === 'scroll' ? 1400 : 2000) ?? ''
-        im.decode().then(() => res(), () => res())
-      })
-    // Start as soon as the opening frames are ready; the rest keep loading while the first ones play.
-    const all = frames.map(load)
-    const timeout = new Promise<void>((res) => setTimeout(res, 1200))
-    Promise.race([Promise.all(all.slice(0, 3)), timeout]).then(() => alive && setK(0))
-    return () => {
-      alive = false
-    }
+    const t = setTimeout(() => {
+      if (!started.current) {
+        started.current = true
+        onDone()
+      }
+    }, 4500)
+    return () => clearTimeout(t)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -98,19 +67,57 @@ export function IntroCuts({ frames, onDone }: { frames: Cut[]; onDone: () => voi
       onDone()
       return
     }
+    const v = vids.current[k]
+    if (v) {
+      v.currentTime = 0
+      v.playbackRate = frames[k].rate ?? 1
+      v.play().catch(() => {})
+    }
     const id = setTimeout(() => setK(k + 1), frames[k].hold)
     return () => clearTimeout(id)
   }, [k]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const i = Math.min(Math.max(k, 0), frames.length - 1)
-  const f = frames[i]
   return (
     <div className="absolute inset-0 z-[5] bg-ink">
-      {k >= 0 && f && (
-        <div key={i} className="h-full w-full">
-          <CutFrame f={f} />
-        </div>
-      )}
+      {frames.map((f, n) => {
+        const on = n === Math.min(k, frames.length - 1) && k >= 0
+        const decode = (e: React.SyntheticEvent<HTMLImageElement>) => {
+          const el = e.currentTarget
+          el.decode().then(() => mark(n), () => mark(n))
+        }
+        return (
+          <div key={n} className="absolute inset-0" style={{ visibility: on ? 'visible' : 'hidden' }}>
+            {f.kind === 'video' ? (
+              <video
+                ref={(el) => {
+                  vids.current[n] = el
+                  if (el && el.readyState >= 4) mark(n)
+                }}
+                src={video(f.src)}
+                muted
+                playsInline
+                preload="auto"
+                onCanPlayThrough={() => mark(n)}
+                onError={() => mark(n)}
+                className="h-full w-full object-cover"
+              />
+            ) : f.kind === 'scroll' ? (
+              <div className="flex h-full w-full justify-center overflow-hidden bg-white">
+                <img
+                  src={img(f.src, 1400)}
+                  alt=""
+                  onLoad={decode}
+                  onError={() => mark(n)}
+                  className={`${on ? 'hr-scroll' : ''} block h-auto w-full max-w-[980px] self-start`}
+                  style={{ animationDuration: `${f.hold}ms` }}
+                />
+              </div>
+            ) : (
+              <img src={img(f.src, 2000)} alt="" onLoad={decode} onError={() => mark(n)} className={`${on ? 'hr-cut' : ''} h-full w-full object-cover`} />
+            )}
+          </div>
+        )
+      })}
     </div>
   )
 }

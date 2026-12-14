@@ -104,10 +104,7 @@ export default function Work() {
                   </div>
                 </div>
               </TiltCard>
-              <div className="mt-7 flex items-center justify-between gap-6 border-t border-line pt-5 text-[11px] uppercase tracking-[0.22em] text-mute">
-                <span>{p.categories.join(' · ')}</span>
-                <span>{p.year}</span>
-              </div>
+              <div className="mt-7 border-t border-line pt-5 text-[11px] uppercase tracking-[0.22em] text-mute">{p.categories.join(' · ')}</div>
               <div className="mt-4 flex items-start justify-between gap-6">
                 <div>
                   <h2 className="title text-[1.75rem] leading-[1.1] md:text-[2.1rem]">{p.title}</h2>

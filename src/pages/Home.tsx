@@ -18,7 +18,7 @@ let introPlayed = false
 // Opening sequence: brand boards cut fast, then the mobile UI moves: app screens slide, then a long UI scrolls.
 const introFrames: Cut[] = [
   ...showcase.filter((p) => !p.motion && !p.scroll).slice(0, 8).map((p) => ({ src: p.image, hold: 160 })),
-  { src: '/work/stackwise-screens.mp4', hold: 1500, kind: 'video', rate: 2.2 },
+  { src: '/work/stackwise-screens.mp4', hold: 1900, kind: 'video', rate: 1.8 },
   { src: '/work/spotlight-ui.webp', hold: 1900, kind: 'scroll' },
 ]
 
@@ -146,10 +146,7 @@ function Work() {
                   </div>
                 </div>
               </div>
-              <div className="fw-meta mt-7 flex items-center justify-between gap-6 border-t border-line pt-5 text-[11px] uppercase tracking-[0.22em] text-mute">
-                <span>{p.categories.join(' · ')}</span>
-                <span>{p.year}</span>
-              </div>
+              <div className="fw-meta mt-7 border-t border-line pt-5 text-[11px] uppercase tracking-[0.22em] text-mute">{p.categories.join(' · ')}</div>
               <h3 className="fw-meta title mt-4 text-[1.75rem] leading-[1.1] md:text-[2.1rem]">{p.title}</h3>
               <p className="fw-meta mt-2.5 max-w-md text-[15px] leading-relaxed text-paper/55">{p.tagline}</p>
             </TLink>
