@@ -62,7 +62,8 @@ export default function HeroReel({ items, onChange }: { items: Showcase[]; onCha
         )
       })}
       {/* Veil: an even black wash, deeper at the edges and bottom */}
-      <div className="absolute inset-0 z-10 bg-black/65" />
+      <div className="absolute inset-0 z-10 bg-black/78" />
+      <div className="absolute inset-0 z-10 bg-[radial-gradient(ellipse_60%_55%_at_center,rgba(0,0,0,0.55)_0%,transparent_100%)]" />
       <div className="absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.55)_100%)]" />
       <div className="absolute inset-x-0 bottom-0 z-10 h-1/3 bg-gradient-to-t from-ink to-transparent" />
       {/* Progress line */}
