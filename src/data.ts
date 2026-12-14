@@ -107,21 +107,20 @@ export const projects: Project[] = [
   {
     slug: 'stackwise',
     title: 'Stackwise',
-    tagline: 'Savings goals, stacked on autopilot',
+    tagline: "Saving that runs itself, with friends watching",
     client: 'Stackwise',
     year: '2026',
     role: 'Brand & Product Designer',
     categories: ['Brand', 'Product'],
-    summary: 'Brand identity and mobile app for a savings product that stacks money toward personal and shared goals.',
-    challenge:
-      'Saving feels like a chore, and most money apps look the same. Stackwise needed a brand with real energy and an app that makes putting money aside feel automatic, social and worth checking.',
+    summary: "Identity and mobile app for Stackwise, a savings app where every goal is a stack that grows on its own, alone or with friends.",
+    challenge: "Most savings apps feel like a bank statement, so people open them once and forget them. Stackwise had to make putting money away feel like progress you want to check, and want to show off.",
     approach: [
-      'Built the identity around the stack: a simple layered mark, a sharp lime accent and a deep green base.',
-      'Designed the app around goals, with automatic weekly saving, shared goals for friends and clear progress at a glance.',
-      'Extended the system to social, with story templates that show real goals being reached.',
+      "Turned the name into the mark: three stacked bars that read as layers of savings, set in lime on a deep green.",
+      "Put the goal at the centre of every screen, with weekly auto save, a clear progress number and shared goals friends can join.",
+      "Designed story templates so users post the moment a goal is reached, which turns each win into a referral.",
     ],
     deliverables: ['Visual identity', 'Mobile app UI', 'Design system', 'Social templates'],
-    outcome: 'A confident, youthful brand and an app that turns saving into something people talk about.',
+    outcome: "A brand loud enough for a crowded app store and an app built around one habit: watching the stack grow.",
     cover: { bg: '#0f2b27', fg: '#d9f99d', mark: 'Stackwise' },
     image: '/work/stackwise-cover.webp',
     grid: {
@@ -140,23 +139,21 @@ export const projects: Project[] = [
   {
     slug: 'spotlight',
     title: 'Spotlight',
-    tagline: 'Campus event discovery, from identity to app',
+    tagline: "Every campus event, in one place",
     client: 'Campus event platform',
     year: '2026',
     role: 'Brand & Product Designer',
     categories: ['Brand', 'Product'],
-    summary:
-      'A student-centred event finder that makes discovering campus events simple, personal and fun. This covers the work end to end, from the visual identity to the app experience.',
-    challenge:
-      'Students miss most of what happens on campus because events are scattered across group chats, posters and word of mouth. Spotlight needed a brand students would recognise and an app that made finding the right event feel effortless.',
+    summary: "Identity and mobile app for Spotlight, an event finder that shows students what is happening around campus, matched to what they care about.",
+    challenge: "On campus, events live in group chats, flyers and word of mouth, so most students hear about them the day after. Spotlight needed a name students would remember and an app that answers one question fast: what is on tonight?",
     approach: [
-      'Ran user research with students and built personas around how they actually hear about events.',
-      'Mapped user flows for discovery, saving and RSVP, then moved from low to high fidelity wireframes.',
-      'Designed a scalable design system and personalised recommendations to keep students coming back.',
+      "Interviewed students about how they actually hear about events, then built personas from what they said.",
+      "Mapped discovery, saving and RSVP flows, and tested them in wireframes before any colour went on.",
+      "Drew a spotlight beam into the logo and gave each event type its own colour tag, so the feed scans at a glance.",
+      "Wrapped it in a design system that scales from the app to merch, posters and the hat.",
     ],
     deliverables: ['Visual identity', 'User research', 'Personas and flows', 'Wireframes', 'High fidelity UI', 'Design system'],
-    outcome:
-      'A clear, energetic brand and a product that turns a noisy campus calendar into a short list of things worth showing up for.',
+    outcome: "A campus calendar that fits in a pocket, and a brand bright enough to be seen on a noticeboard.",
     cover: { bg: '#ff5a1f', fg: '#0b0b0b', mark: 'Spotlight' },
     image: '/work/spotlight.webp',
     grid: {
@@ -195,22 +192,20 @@ export const projects: Project[] = [
   {
     slug: 'owl',
     title: 'Owl',
-    tagline: 'Any crypto wallet, explained in plain English',
+    tagline: "Paste a wallet, read its story",
     client: 'AI wallet explainer',
     year: '2026',
     role: 'Brand, UI/UX & Frontend',
     categories: ['Brand', 'Product', 'Web'],
-    summary:
-      'A web app that explains any crypto wallet in plain English, with risk flags, charts, an activity heatmap and decoded transactions.',
-    challenge:
-      'Wallet data is public but almost unreadable. Owl had to turn raw transactions into something a curious newcomer could understand in seconds, without talking down to experienced users.',
+    summary: "Brand, interface and build for Owl, a web app that reads any crypto wallet and explains it in plain English, with risk flags, charts, an activity heatmap and decoded transactions.",
+    challenge: "Wallet data is public, but it is a wall of hashes and numbers. Owl had to make a stranger’s wallet readable in seconds for a newcomer, without boring the people who trade every day.",
     approach: [
-      'Designed a calm, friendly brand to counter the noise of crypto tooling.',
-      'Structured the interface around a plain English summary first, detail second.',
-      'Built the frontend, including charts, risk flags and the activity heatmap.',
+      "Gave it a calm, warm look on purpose, because crypto tools usually shout.",
+      "Led every result with a short plain English summary, and kept the raw detail one tap below it.",
+      "Built the frontend myself, including the charts, the risk flags and the activity heatmap.",
     ],
     deliverables: ['Brand identity', 'UI/UX', 'Data visualisation', 'Frontend build'],
-    outcome: 'A product that makes wallet activity legible at a glance.',
+    outcome: "Paste an address and you know who you are dealing with before you finish your coffee.",
     cover: { bg: '#f2efe9', fg: '#0b0b0b', mark: 'Owl' },
     image: '/work/owl/laptop.webp',
     laptop: {
@@ -227,15 +222,13 @@ export const projects: Project[] = [
   {
     slug: 'asa-tech',
     title: 'ASA Tech System',
-    tagline: 'Making infrastructure feel approachable',
+    tagline: "Two As and the S that holds them together",
     client: 'System architecture & IT infrastructure',
     year: '2025',
     role: 'Brand Designer',
     categories: ['Brand'],
-    summary:
-      'Logo, visual identity, brand voice and guidelines for a technology company working in system architecture, automation, software and IT infrastructure.',
-    challenge:
-      'ASA sells complex technical services to two very different audiences: engineers who want depth and business leaders who want confidence. The brand had to feel precise and dependable, and still be easy to understand.',
+    summary: "Logo, identity, voice and guidelines for ASA Tech System, a company that designs system architecture, automation, software and IT infrastructure.",
+    challenge: "ASA sells to engineers who want depth and to business leaders who want confidence. The brand had to look exact enough for the first group and plain enough for the second.",
     approach: [
       'Built the mark on symmetry: an upright A and an inverted A, with an S formed between them, a picture of systems connecting and holding each other in balance.',
       'Paired Nasalization, a sleek geometric display face, with Poppins for clean, readable text across screen and print.',
@@ -298,15 +291,13 @@ export const projects: Project[] = [
   {
     slug: 'noxus',
     title: 'Noxus',
-    tagline: 'A gym brand built on strength, resilience and transformation',
+    tagline: "An N you can lift",
     client: 'Gym and fitness brand',
     year: '2024',
     role: 'Brand Designer',
     categories: ['Brand'],
-    summary:
-      'Brand and visual identity for Noxus, a dynamic gym brand built to inspire strength, resilience and transformation.',
-    challenge:
-      'Fitness brands tend to shout. Noxus needed an identity with real power and intensity that still felt disciplined and premium, and that could carry from the gym floor to an app.',
+    summary: "Identity for Noxus, a gym brand named after the Latin \"nox\", built for people who come to push past their limits.",
+    challenge: "Gym brands all shout in the same red and black. Noxus needed the same intensity with more discipline, and a mark that works on a dumbbell, a billboard and an app icon.",
     approach: [
       'Took the name from the Latin root "nox", a nod to power and intensity.',
       'Fused the letter N with two dumbbells, so the mark reads as both the name and what the brand is for.',
@@ -315,7 +306,7 @@ export const projects: Project[] = [
       'Carried the system across signage, billboards, apparel, merchandise, stationery and the app.',
     ],
     deliverables: ['Logo', 'Visual identity', 'Colour system', 'Signage', 'Apparel', 'Merchandise', 'App icon'],
-    outcome: 'A bold, consistent identity that reflects the drive to reach peak fitness and personal excellence.',
+    outcome: "One mark that does both jobs: you read the name and see the gym in the same glance.",
     cover: { bg: '#070707', fg: '#ffb600', mark: 'Noxus' },
     image: '/work/noxus/billboard.webp',
     grid: {
@@ -346,14 +337,13 @@ export const projects: Project[] = [
   {
     slug: 'lumin',
     title: 'Lumin',
-    tagline: 'Furniture, structured for living',
+    tagline: "Furniture, drawn like architecture",
     client: 'Furniture brand',
     year: '2026',
     role: 'Brand Designer',
     categories: ['Brand'],
     summary: 'Brand and visual identity for Lumin, a modern furniture brand where form is intentional, structure is deliberate and every object feels calm in its space.',
-    challenge:
-      'Furniture brands often look either cold and technical or soft and generic. Lumin needed an identity that felt as considered and well built as the pieces it sells, while staying warm enough for the home.',
+    challenge: "Furniture brands usually land on one side: cold and technical, or soft and forgettable. Lumin had to feel as carefully built as its pieces, and still feel at home in a living room.",
     approach: [
       'Borrowed from architecture: proportion, balance, material honesty and the quiet confidence of well considered design.',
       'Drew a logotype with controlled curves on a solid geometry, built to sit comfortably on physical products and in digital spaces.',
@@ -361,7 +351,7 @@ export const projects: Project[] = [
       'Paired warm wood tones and a deep brown with olive and off white for a calm, natural palette.',
     ],
     deliverables: ['Logotype', 'Visual direction', 'Colour system', 'Brand applications'],
-    outcome: 'A calm, structured identity that makes Lumin feel as solid and carefully made as its furniture. The full system, with product applications and expanded visuals, is the next chapter.',
+    outcome: "A first chapter that sets the direction. The full system, with product applications and wider visuals, comes next.",
     cover: { bg: '#3a3b38', fg: '#f2efe9', mark: 'Lumin' },
     image: '/work/lumin/board.webp',
     laptop: {
@@ -395,13 +385,12 @@ export const projects: Project[] = [
   {
     slug: 'zymdata',
     title: 'ZymData',
-    tagline: 'A clear, confident identity for a data management platform',
+    tagline: "A Z that compares, filters and sorts",
     client: 'Data management platform',
     year: '2024',
     role: 'Brand Designer',
     categories: ['Brand'],
-    summary:
-      'Brand and visual identity for ZymData, a data management platform that helps businesses turn their data into clear decisions.',
+    summary: "Identity for ZymData, a data management platform that helps companies turn messy data into decisions.",
     challenge:
       'ZymData speaks to startups and large enterprises, to data analysts and scientists, to IT teams and to data heavy industries such as healthcare, finance and retail. The brand had to feel innovative and efficient while earning the trust that comes with handling sensitive data.',
     approach: [
@@ -411,7 +400,7 @@ export const projects: Project[] = [
       'Carried the system across business cards, stationery, merchandise, posters, signage and the website.',
     ],
     deliverables: ['Logo', 'Visual identity', 'Colour system', 'Typography', 'Stationery', 'Merchandise', 'Advertising'],
-    outcome: 'A clean, modern and professional identity that shows ZymData as a platform built on efficiency and accuracy.',
+    outcome: "A mark that explains the product before anyone reads the tagline, and a system that holds up from a business card to a billboard.",
     cover: { bg: '#d9f99d', fg: '#0b0b0b', mark: 'ZymData' },
     image: '/work/zymdata/01.webp',
     slides: Array.from({ length: 13 }, (_, n) => `/work/zymdata/${String(n + 1).padStart(2, '0')}.webp`),
@@ -422,16 +411,16 @@ export const projects: Project[] = [
   {
     slug: 'yohaku',
     title: 'Yohaku',
-    tagline: 'Minimal brand with a points based waitlist',
+    tagline: "Black, white and a waitlist that pays you back",
     client: 'Early stage product',
     year: '2026',
     role: 'Brand, Website & Waitlist',
     categories: ['Brand', 'Web'],
-    summary: 'A black and white, minimal brand and website with a points based waitlist for early users.',
-    challenge: 'Build anticipation before launch with almost nothing but type and space.',
+    summary: "Brand, website and waitlist for Yohaku, an early stage product. The name is Japanese for blank space, and the brand takes it literally.",
+    challenge: "Build anticipation before there is a product to show, using little more than type and space.",
     approach: ['Designed a strict black and white identity.', 'Built the site and a points based waitlist.'],
     deliverables: ['Brand', 'Website', 'Waitlist system'],
-    outcome: 'A quiet brand that rewards early users for spreading the word.',
+    outcome: "Early users climb the list by sharing it, so the brand grows before launch day.",
     cover: { bg: '#f2efe9', fg: '#0b0b0b', mark: 'Yohaku' },
     image: '/work/yohaku/laptop.webp',
     laptop: {
@@ -448,13 +437,12 @@ export const projects: Project[] = [
   {
     slug: 'hastro',
     title: 'Hastro',
-    tagline: 'An identity for a web development studio, built from the code it writes',
+    tagline: "An H written in HTML",
     client: 'Web development studio',
     year: '2023',
     role: 'Brand Designer',
     categories: ['Brand'],
-    summary:
-      'Brand and visual identity for Hastro, a web development studio that builds websites, e-commerce platforms and web apps for businesses and individuals.',
+    summary: "Identity for Hastro, a studio that builds websites, online stores and web apps.",
     challenge:
       'Hastro competes on quality, user experience and technical depth. The brand needed to say "web development" at a glance while still feeling trustworthy, modern and premium.',
     approach: [
@@ -464,7 +452,7 @@ export const projects: Project[] = [
       'Carried the system across signage, billboards, stationery, merchandise and digital.',
     ],
     deliverables: ['Logo', 'Visual identity', 'Colour system', 'Typography', 'Stationery', 'Merchandise', 'Advertising'],
-    outcome: 'A clean, confident identity that ties Hastro directly to the web and positions it as a dependable, forward thinking development partner.',
+    outcome: "Developers recognise the tags straight away, and clients remember the H.",
     cover: { bg: '#161616', fg: '#f2efe9', mark: 'Hastro' },
     image: '/work/hastro/01.webp',
     slides: Array.from({ length: 11 }, (_, n) => `/work/hastro/${String(n + 1).padStart(2, '0')}.webp`),
@@ -475,22 +463,20 @@ export const projects: Project[] = [
   {
     slug: 'adesoba',
     title: 'Engr. O. C. Adesoba',
-    tagline: 'A portfolio site for an engineer, lecturer and researcher',
+    tagline: "Research, teaching and a patent, finally in one place",
     client: 'University lecturer',
     year: '2026',
     role: 'Web Design & Build',
     categories: ['Web'],
-    summary:
-      'Design and build of a multi page portfolio for a computer engineering lecturer, covering research, publications, innovation, events and a gallery, with a simple admin panel for updates.',
-    challenge:
-      'Years of research, teaching and outreach were scattered across profiles and documents. The site had to bring it together in a calm, scholarly way that is easy to keep current without a developer.',
+    summary: "Design and build of a multi page site for Engr. O. C. Adesoba, a computer engineering lecturer and co-inventor of a patented smart solar system. It covers research, publications, innovation, events and a gallery, plus an admin panel.",
+    challenge: "Papers, patents, conferences and photos were spread across ResearchGate, Scholar and old documents. The site had to gather them in a calm, scholarly way, and it had to stay easy to update without a developer.",
     approach: [
       'Designed a dark, understated layout with a single blue accent and clear typography.',
       'Organised the work into research, publications, innovation, events and gallery pages.',
       'Built it in React and TypeScript, with an admin panel for editing text and uploading photos.',
     ],
     deliverables: ['Web design', 'Frontend build', 'Admin panel', 'Deployment'],
-    outcome: 'A clear, credible home for an academic career that stays easy to update without a developer.',
+    outcome: "One link for students, colleagues and funders, kept current from a simple admin panel.",
     cover: { bg: '#0b0b0b', fg: '#f2efe9', mark: 'Adesoba' },
     image: '/work/adesoba/laptop.webp',
     laptop: {
@@ -509,21 +495,20 @@ export const projects: Project[] = [
   {
     slug: 'bevelbrium',
     title: 'Bevelbrium',
-    tagline: 'Premium identity for custom ironwork',
+    tagline: "A B cut from steel plates",
     client: 'Custom ironwork company',
     year: '2024',
     role: 'Brand Designer',
     categories: ['Brand'],
-    summary: 'Identity, brochures, catalogues and signage for a custom ironwork business.',
-    challenge:
-      'A craft business with premium work but an inconsistent presence across print and physical touchpoints.',
+    summary: "Identity, brochures, catalogues and signage for Bevelbrium, a custom ironwork company.",
+    challenge: "The ironwork was precise and premium. The brand had to carry the same precision onto every brochure, catalogue and sign.",
     approach: [
       'Built the logo from a stylised B formed by symmetrical rectangles, a nod to the precision and balance of good metalwork.',
       'Chose bold, contrasting colours so the geometric mark holds up on screens, print and physical products.',
       'Carried the identity across brochures, catalogues and signage.',
     ],
     deliverables: ['Identity', 'Brochures', 'Catalogues', 'Signage'],
-    outcome: 'A premium, consistent look across print and physical touchpoints.',
+    outcome: "Print and signage that look as exact as the welds.",
     cover: { bg: '#8a8578', fg: '#0b0b0b', mark: 'Bevelbrium' },
     image: '/work/bevelbrium/board.webp',
     grid: {
