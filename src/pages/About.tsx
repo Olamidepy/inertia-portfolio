@@ -34,7 +34,14 @@ export default function About() {
       <section className="ab-head relative overflow-hidden px-6 pb-20 pt-40 md:px-10">
         <div aria-hidden className="ab-ribbon pointer-events-none absolute inset-0 overflow-hidden">
           <div className="ab-ribbon-inner absolute inset-0 scale-110">
-            <img src="/about-ribbon.jpg" alt="" className="hr-ribbon h-full w-full object-cover object-[40%_50%] opacity-75" />
+            <img src="/about-ribbon.webp" alt="" decoding="async" className="hr-ribbon absolute inset-0 h-full w-full object-cover object-[40%_50%] opacity-75" />
+            {/* Pre-blurred copy, revealed only around the portrait (cheaper than a live backdrop blur) */}
+            <img
+              src="/about-ribbon-blur.webp"
+              alt=""
+              decoding="async"
+              className="hr-ribbon absolute inset-0 h-full w-full object-cover object-[40%_50%] opacity-75 [mask-image:radial-gradient(ellipse_70%_38%_at_50%_72%,#000_55%,transparent_100%)] lg:[mask-image:radial-gradient(ellipse_34%_50%_at_77%_53%,#000_60%,transparent_100%)]"
+            />
           </div>
           {/* Shade behind the headline, and soft fades into black on every side */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_45%_55%_at_22%_55%,rgba(0,0,0,0.72)_0%,transparent_100%)]" />
@@ -60,7 +67,7 @@ export default function About() {
             {/* Soft blurred, darkened halo so the photo sits in the scene instead of floating on the ribbon */}
             <div
               aria-hidden
-              className="pointer-events-none absolute -inset-[38%] bg-black/70 backdrop-blur-3xl [mask-image:radial-gradient(closest-side,#000_55%,transparent_100%)]"
+              className="pointer-events-none absolute -inset-[38%] bg-black/60 [mask-image:radial-gradient(closest-side,#000_55%,transparent_100%)]"
             />
             <div className="ab-img relative aspect-[4/5] overflow-hidden rounded-[28px]">
               <div className="ab-img-inner -mt-[6%] h-[112%]">

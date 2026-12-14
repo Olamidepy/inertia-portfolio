@@ -48,7 +48,7 @@ export default function Work() {
       <section className="wk-head relative overflow-hidden px-6 pb-16 pt-40 md:px-10">
         <div aria-hidden className="wk-ribbon pointer-events-none absolute inset-0 overflow-hidden">
           <div className="wk-ribbon-inner absolute inset-0 scale-110">
-            <img src="/work-ribbon.jpg" alt="" className="hr-ribbon h-full w-full object-cover object-[60%_45%] opacity-75" />
+            <img src="/work-ribbon.webp" alt="" className="hr-ribbon h-full w-full object-cover object-[60%_45%] opacity-75" />
           </div>
           {/* Keep the headline side readable, and melt every edge into black */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_45%_60%_at_20%_45%,rgba(0,0,0,0.6)_0%,transparent_100%)]" />

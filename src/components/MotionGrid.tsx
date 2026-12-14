@@ -54,7 +54,7 @@ function Layers({ t, playing }: { t: GridTile; playing: boolean }) {
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
         style={{ width: `max(100cqw, calc(100cqh * ${w / h}))`, aspectRatio: `${w} / ${h}`, containerType: 'inline-size' }}
       >
-        <img src={t.src} alt="" className="mg-zoom absolute inset-0 h-full w-full" style={state} />
+        <img loading="lazy" decoding="async" src={t.src} alt="" className="mg-zoom absolute inset-0 h-full w-full" style={state} />
         {t.layers?.map((l, i) => (
           <div
             key={i}
@@ -62,7 +62,7 @@ function Layers({ t, playing }: { t: GridTile; playing: boolean }) {
             style={{ left: pct(l.x, w), top: pct(l.y, h), width: pct(l.w, w), height: l.h ? pct(l.h, h) : undefined, rotate: `${l.rot ?? 0}deg` }}
           >
             <div className={l.anim ? `mg-${l.anim}` : ''} style={{ ...state, animationDelay: `${l.delay ?? 0}s`, width: '100%', height: '100%' }}>
-              {l.src && <img src={l.src} alt="" className="block h-full w-full" />}
+              {l.src && <img loading="lazy" decoding="async" src={l.src} alt="" className="block h-full w-full" />}
               {l.pill && (
                 <div
                   className="flex h-full w-full items-center justify-center rounded-full font-medium text-white"
@@ -186,7 +186,7 @@ function Carousel({ items, bg }: { items: string[]; bg?: string }) {
           style={{ transform: `translateX(${-i * 110}%)` }}
         >
           {items.map((src) => (
-            <img key={src} src={src} alt="" className="h-full w-full shrink-0 rounded-[8%/4.5%] object-cover shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)]" />
+            <img loading="lazy" decoding="async" key={src} src={src} alt="" className="h-full w-full shrink-0 rounded-[8%/4.5%] object-cover shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)]" />
           ))}
         </div>
       </div>
@@ -206,7 +206,7 @@ function Tile({ t, playing }: { t: GridTile; playing: boolean }) {
     <div className="relative overflow-hidden rounded-[10px]" style={{ gridColumn: `${c1} / ${c2 + 1}`, gridRow: `${r1} / ${r2 + 1}` }}>
       {t.kind === 'video' && <video ref={v} src={t.src} muted loop playsInline preload="metadata" className="h-full w-full object-cover" />}
       {t.kind === 'image' && (
-        <img src={t.src} alt="" className={`mg-${t.move ?? 'zoom'} h-full w-full object-cover`} style={{ animationPlayState: playing ? 'running' : 'paused' }} />
+        <img loading="lazy" decoding="async" src={t.src} alt="" className={`mg-${t.move ?? 'zoom'} h-full w-full object-cover`} style={{ animationPlayState: playing ? 'running' : 'paused' }} />
       )}
       {t.kind === 'carousel' && t.items && <Carousel items={t.items} bg={t.bg} />}
       {t.kind === 'layers' && <Layers t={t} playing={playing} />}
@@ -214,7 +214,7 @@ function Tile({ t, playing }: { t: GridTile; playing: boolean }) {
       {t.kind === 'construct' && t.construct && <ConstructTile c={t.construct} playing={playing} />}
       {t.kind === 'scroll' && (
         <div className="absolute inset-0 bg-white" style={{ containerType: 'size' }}>
-          <img src={t.src} alt="" className="mg-scroll absolute left-0 top-0 block w-full" style={{ animationPlayState: playing ? 'running' : 'paused' }} />
+          <img loading="lazy" decoding="async" src={t.src} alt="" className="mg-scroll absolute left-0 top-0 block w-full" style={{ animationPlayState: playing ? 'running' : 'paused' }} />
         </div>
       )}
     </div>

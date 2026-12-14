@@ -83,8 +83,10 @@ export function IntroCuts({ frames, onDone }: { frames: Cut[]; onDone: () => voi
         im.src = img(f.src, f.kind === 'scroll' ? 1400 : 2000) ?? ''
         im.decode().then(() => res(), () => res())
       })
-    const timeout = new Promise<void>((res) => setTimeout(res, 3000))
-    Promise.race([Promise.all(frames.map(load)), timeout]).then(() => alive && setK(0))
+    // Start as soon as the opening frames are ready; the rest keep loading while the first ones play.
+    const all = frames.map(load)
+    const timeout = new Promise<void>((res) => setTimeout(res, 1200))
+    Promise.race([Promise.all(all.slice(0, 3)), timeout]).then(() => alive && setK(0))
     return () => {
       alive = false
     }

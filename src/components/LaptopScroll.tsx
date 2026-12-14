@@ -65,7 +65,7 @@ export default function LaptopScroll({ spec }: { spec: LaptopSpec }) {
         className="absolute left-1/2 top-1/2"
         style={{ width: W, height: H, transform: `scale(${scale}) translate(${-(vx + vw / 2)}px, ${-(vy + vh / 2)}px)`, transformOrigin: '0 0', opacity: scale ? 1 : 0 }}
       >
-        <img src={spec.mock} alt="" className="absolute inset-0 h-full w-full" draggable={false} />
+        <img loading="lazy" decoding="async" src={spec.mock} alt="" className="absolute inset-0 h-full w-full" draggable={false} />
         <div
           className="absolute left-0 top-0 overflow-hidden bg-black"
           style={{ width: sw, height: sh, transformOrigin: '0 0', transform: quadMatrix(sw, sh, spec.quad) }}
@@ -81,8 +81,8 @@ export default function LaptopScroll({ spec }: { spec: LaptopSpec }) {
                 ['--lp-h' as string]: `${ph}px`,
               }}
             >
-              <img src={spec.page} alt="" className="block" style={{ width: sw, height: ph }} draggable={false} />
-              <img src={spec.page} alt="" className="block" style={{ width: sw, height: ph }} draggable={false} />
+              <img loading="lazy" decoding="async" src={spec.page} alt="" className="block" style={{ width: sw, height: ph }} draggable={false} />
+              <img loading="lazy" decoding="async" src={spec.page} alt="" className="block" style={{ width: sw, height: ph }} draggable={false} />
             </div>
           )}
         </div>

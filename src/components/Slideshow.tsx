@@ -27,8 +27,8 @@ export default function Slideshow({ slides, title, hold = 1500 }: { slides: stri
   const prev = (i - 1 + slides.length) % slides.length
   return (
     <div ref={root} className="relative h-full w-full overflow-hidden bg-black">
-      <img key={`p${prev}-${i}`} src={slides[prev]} alt="" className="absolute inset-0 h-full w-full object-cover" />
-      <img key={`c${i}`} src={slides[i]} alt={`${title} ${i + 1}`} className="ss-in absolute inset-0 h-full w-full object-cover" />
+      <img loading="lazy" decoding="async" key={`p${prev}-${i}`} src={slides[prev]} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <img loading="lazy" decoding="async" key={`c${i}`} src={slides[i]} alt={`${title} ${i + 1}`} className="ss-in absolute inset-0 h-full w-full object-cover" />
     </div>
   )
 }

@@ -25,11 +25,12 @@ export default function ProcessSteps({ n = '02' }: { n?: string }) {
           start: 'top top',
           end: () => `+=${distance()}`,
           pin: true,
-          scrub: 0.6,
+          anticipatePin: 1,
+          scrub: true,
           invalidateOnRefresh: true,
         },
       })
-      gsap.fromTo('.ps-progress', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.ps-pin', start: 'top top', end: () => `+=${distance()}`, scrub: 0.6 } })
+      gsap.fromTo('.ps-progress', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.ps-pin', start: 'top top', end: () => `+=${distance()}`, scrub: true } })
     })
     gsap.from('.ps-card', { y: 50, opacity: 0, duration: 1.1, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: '.ps-pin', start: 'top 80%' } })
     return () => mm.revert()
@@ -59,7 +60,7 @@ export default function ProcessSteps({ n = '02' }: { n?: string }) {
         </div>
 
         <ol
-          className="ps-track mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:px-10 lg:mt-12 lg:snap-none lg:overflow-visible lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pr-10 [&::-webkit-scrollbar]:hidden"
+          className="ps-track mt-10 flex will-change-transform snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:px-10 lg:mt-12 lg:snap-none lg:overflow-visible lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pr-10 [&::-webkit-scrollbar]:hidden"
         >
           {process.map((p, i) => (
             <li

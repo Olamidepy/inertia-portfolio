@@ -19,7 +19,7 @@ let introPlayed = false
 const introFrames: Cut[] = [
   ...showcase.filter((p) => !p.motion && !p.scroll).slice(0, 8).map((p) => ({ src: p.image, hold: 160 })),
   { src: '/work/stackwise-screens.mp4', hold: 1500, kind: 'video', rate: 2.2 },
-  { src: '/work/spotlight-ui.jpg', hold: 1900, kind: 'scroll' },
+  { src: '/work/spotlight-ui.webp', hold: 1900, kind: 'scroll' },
 ]
 
 function Hero() {
@@ -56,7 +56,7 @@ function Hero() {
     <section ref={root} id="top" className="relative flex h-[100svh] min-h-[600px] flex-col overflow-hidden bg-ink">
       {/* Ribbon backdrop, kept low so the text stays clean */}
       <div aria-hidden className="h-ribbon absolute inset-0 overflow-hidden">
-        <img src="/hero-ribbon.jpg" alt="" className="hr-ribbon h-full w-full object-cover opacity-70" />
+        <img src="/hero-ribbon.webp" alt="" className="hr-ribbon h-full w-full object-cover opacity-70" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_center,rgba(0,0,0,0.75)_0%,rgba(0,0,0,0.35)_60%,transparent_100%)]" />
         <div className="absolute inset-0 bg-black/25" />
         <div className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-ink to-transparent" />
