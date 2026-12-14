@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { BookingProvider } from './components/BookCall'
-import Cursor from './components/Cursor'
 import Footer from './components/Footer'
 import Nav from './components/Nav'
 import Preloader from './components/Preloader'
@@ -28,7 +27,6 @@ export default function App() {
       <BookingProvider>
       <div className="grain">
         {loading && <Preloader onReveal={() => setReady(true)} onDone={() => setLoading(false)} />}
-        <Cursor />
         <Nav />
         <Routes>
           <Route path="/" element={<Home ready={ready} />} />
