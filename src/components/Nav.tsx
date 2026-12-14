@@ -58,7 +58,7 @@ export default function Nav() {
       >
         <nav
           className={`mx-auto flex max-w-7xl items-center justify-between rounded-full border px-5 py-3 transition-all duration-500 ${
-            scrolled ? 'border-line bg-ink/60 backdrop-blur-xl' : 'border-transparent'
+            scrolled ? 'border-line bg-ink/90 md:bg-ink/60 md:backdrop-blur-xl' : 'border-transparent'
           }`}
         >
           <TLink to="/" className="block" aria-label="Inertia Studio, home">

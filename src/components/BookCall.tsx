@@ -152,7 +152,7 @@ function Scheduler({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="px-6 pb-10 pt-6">
-      <img src={profile.portrait || '/inertia-mark-black.png'} alt={profile.name} className="h-12 w-12 rounded-full object-cover" />
+      <img src={profile.portrait ? '/olamide-sm.webp' : '/inertia-mark-black.png'} alt={profile.name} className="h-12 w-12 rounded-full object-cover" />
       <p className="mt-3 text-sm text-ink/55">{profile.fullName}</p>
       <h2 className="title mt-1 text-2xl">30 Min Meeting</h2>
       <p className="mt-2 text-[15px] leading-relaxed text-ink/70">

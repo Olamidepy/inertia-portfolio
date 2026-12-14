@@ -3,6 +3,7 @@ import MotionGrid from './MotionGrid'
 import Slideshow from './Slideshow'
 import LaptopScroll from './LaptopScroll'
 import { type Project, projects } from '../data'
+import { rs } from '../responsive'
 
 export default function Cover({ project, size = 'md', bare = false }: { project: Project; size?: 'sm' | 'md' | 'lg'; bare?: boolean }) {
   const { mark } = project.cover
@@ -18,7 +19,7 @@ export default function Cover({ project, size = 'md', bare = false }: { project:
   if (project.slides) return <Slideshow slides={project.slides} title={project.title} />
   const src = img(project.image, size === 'lg' ? 2400 : 1400)
   if (src) {
-    return <img src={src} alt={`${project.title} cover`} className="h-full w-full object-cover" loading="lazy" />
+    return <img {...rs(src)} alt={`${project.title} cover`} className="h-full w-full object-cover" loading="lazy" />
   }
   const text = size === 'lg' ? 'text-[clamp(3rem,10vw,9rem)]' : size === 'sm' ? 'text-3xl' : 'text-[clamp(2.25rem,5vw,4.5rem)]'
   return (

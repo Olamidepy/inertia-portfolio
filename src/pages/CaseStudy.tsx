@@ -8,6 +8,7 @@ import { projects } from '../data'
 import { useGsap, useReveals } from '../hooks'
 import { gsap } from '../motion'
 import NotFound from './NotFound'
+import { rs } from '../responsive'
 
 export default function CaseStudy() {
   const { slug } = useParams()
@@ -140,7 +141,7 @@ export default function CaseStudy() {
             <img
               key={g}
               data-reveal
-              src={img(g, 1800)}
+              {...rs(img(g, 1800))}
               alt={`${p.title} image ${n + 1}`}
               loading="lazy"
               className={`w-full rounded-3xl object-cover ${n % 3 === 0 ? 'md:col-span-2' : ''}`}

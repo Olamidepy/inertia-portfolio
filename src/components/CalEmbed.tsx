@@ -109,7 +109,7 @@ function CalSkeleton({ dark }: { dark: boolean }) {
   const block = dark ? 'bg-paper/10' : 'bg-ink/[0.07]'
   return (
     <div aria-hidden className={`absolute inset-0 px-6 pb-10 pt-6 ${ink}`}>
-      {profile.portrait && <img src={profile.portrait} alt="" className="h-12 w-12 rounded-full object-cover" />}
+      {profile.portrait && <img src="/olamide-sm.webp" alt="" className="h-12 w-12 rounded-full object-cover" />}
       <p className="mt-3 text-sm opacity-55">{profile.fullName}</p>
       <p className="title mt-1 text-2xl">30 Min Meeting</p>
       <ul className="mt-4 space-y-2 text-[15px] opacity-80">
