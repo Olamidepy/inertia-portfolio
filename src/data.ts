@@ -22,6 +22,8 @@ export type Project = {
   gallery?: string[]
   /** Cover built as a moving grid of the project's visuals */
   grid?: MotionGridSpec
+  /** Cover that cuts quickly through these images (used instead of a grid) */
+  slides?: string[]
   /** Short looping motion clip for the hero card stack (Cloudinary video ID or .mp4 link) */
   motion?: string
   link?: { label: string; href: string }
@@ -257,23 +259,28 @@ export const projects: Project[] = [
   {
     slug: 'zymdata',
     title: 'ZymData',
-    tagline: 'A trustworthy face for data analytics',
-    client: 'Data analytics company',
+    tagline: 'A clear, confident identity for a data management platform',
+    client: 'Data management platform',
     year: '2024',
-    role: 'Creative Director',
+    role: 'Brand Designer',
     categories: ['Brand'],
     summary:
-      'Creative direction for a data driven logotype, colour system, stationery, pitch decks and a full brand style guide.',
+      'Brand and visual identity for ZymData, a data management platform that helps businesses turn their data into clear decisions.',
     challenge:
-      'The analytics market is crowded with brands that look alike. ZymData needed to look modern and precise while still feeling trustworthy to the businesses handing over their data.',
+      'ZymData speaks to startups and large enterprises, to data analysts and scientists, to IT teams and to data heavy industries such as healthcare, finance and retail. The brand had to feel innovative and efficient while earning the trust that comes with handling sensitive data.',
     approach: [
-      'Led creative direction from positioning through to the final system.',
-      'Designed a logotype built on data patterns and a restrained colour system.',
-      'Extended the identity across business cards, stationery and pitch decks.',
+      'Built the logo around the letter Z as a sign of structure, organisation and growth.',
+      'Worked the > and < comparison operators into the mark, a nod to how the platform compares, filters, sorts and transforms data.',
+      'Set a palette of Cyberpulse Green, Quantum Blue, Obsidian Black, Circuit Silver and Binary Frost, with Helvetica Neue for type.',
+      'Carried the system across business cards, stationery, merchandise, posters, signage and the website.',
     ],
-    deliverables: ['Logotype', 'Colour system', 'Business cards', 'Stationery', 'Pitch decks', 'Brand style guide'],
-    outcome: 'A modern, trustworthy presence that stands apart in a competitive analytics market.',
+    deliverables: ['Logo', 'Visual identity', 'Colour system', 'Typography', 'Stationery', 'Merchandise', 'Advertising'],
+    outcome: 'A clean, modern and professional identity that shows ZymData as a platform built on efficiency and accuracy.',
     cover: { bg: '#d9f99d', fg: '#0b0b0b', mark: 'ZymData' },
+    image: '/work/zymdata/01.jpg',
+    slides: Array.from({ length: 13 }, (_, n) => `/work/zymdata/${String(n + 1).padStart(2, '0')}.jpg`),
+    gallery: Array.from({ length: 12 }, (_, n) => `/work/zymdata/${String(n + 2).padStart(2, '0')}.jpg`),
+    link: { label: 'See the full project on Behance', href: 'https://www.behance.net/gallery/210927711/Zymdata-Brand-Visual-Identity' },
     featured: true,
   },
   {
