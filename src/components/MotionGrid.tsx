@@ -20,7 +20,7 @@ export type GridTile = {
 
 export type Construct = {
   viewBox: string
-  pieces: { pts: [number, number][]; color: string }[]
+  pieces: { pts: [number, number][]; color?: string }[]
   labels?: { x: number; y: number; text: string; rot?: number }[]
 }
 
@@ -106,7 +106,7 @@ function ConstructTile({ c, playing }: { c: Construct; playing: boolean }) {
           <line key={'b' + o} x1={o + 1200} y1={-200} x2={o} y2={1000} className="mg-c-grid" style={{ ...state }} />
         ))}
       </g>
-      {c.pieces.map((p, i) => (
+      {c.pieces.filter((p) => p.color).map((p, i) => (
         <polygon key={'f' + i} points={p.pts.map((q) => q.join(',')).join(' ')} fill={p.color} className="mg-c-fill" style={{ ...state, animationDelay: `${i * 0.12}s` }} />
       ))}
       {c.pieces.map((p, i) => (
