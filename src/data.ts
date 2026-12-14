@@ -1,4 +1,5 @@
 import type { MotionGridSpec } from './components/MotionGrid'
+import type { LaptopSpec } from './components/LaptopScroll'
 
 export type Category = 'Brand' | 'Product' | 'Web'
 
@@ -24,6 +25,8 @@ export type Project = {
   grid?: MotionGridSpec
   /** Cover that cuts quickly through these images (used instead of a grid) */
   slides?: string[]
+  /** Cover: a still laptop mockup with the site scrolling on its screen */
+  laptop?: LaptopSpec
   /** Short looping motion clip for the hero card stack (Cloudinary video ID or .mp4 link) */
   motion?: string
   link?: { label: string; href: string }
@@ -303,6 +306,16 @@ export const projects: Project[] = [
     deliverables: ['Brand identity', 'UI/UX', 'Data visualisation', 'Frontend build'],
     outcome: 'A product that makes wallet activity legible at a glance.',
     cover: { bg: '#f2efe9', fg: '#0b0b0b', mark: 'Owl' },
+    image: '/work/owl/laptop.jpg',
+    laptop: {
+      mock: '/work/owl/laptop.jpg',
+      size: [1200, 800],
+      quad: [[174, 155], [684, 17], [790, 431], [278, 590]],
+      page: '/work/owl/page.jpg',
+      pageSize: [1366, 5040],
+      duration: 40,
+    },
+    link: { label: 'Visit the live site', href: 'https://www.owlxyz.site/' },
     featured: true,
   },
   {
