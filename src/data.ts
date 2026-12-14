@@ -300,7 +300,7 @@ export const projects: Project[] = [
     title: 'Noxus',
     tagline: 'A gym brand built on strength, resilience and transformation',
     client: 'Gym and fitness brand',
-    year: '2025',
+    year: '2024',
     role: 'Brand Designer',
     categories: ['Brand'],
     summary:
@@ -309,8 +309,9 @@ export const projects: Project[] = [
       'Fitness brands tend to shout. Noxus needed an identity with real power and intensity that still felt disciplined and premium, and that could carry from the gym floor to an app.',
     approach: [
       'Took the name from the Latin root "nox", a nod to power and intensity.',
-      'Built the mark from two interlocking forms set on a 30 degree grid, so it reads as motion and as an N.',
-      'Set a sharp palette of Solaris yellow, Umbra black and Nimbus white.',
+      'Fused the letter N with two dumbbells, so the mark reads as both the name and what the brand is for.',
+      'Paired it with Neuropol XG, a geometric face with a sharp, forward feel.',
+      'Kept the palette to yellow for energy, black for power and white for clarity.',
       'Carried the system across signage, billboards, apparel, merchandise, stationery and the app.',
     ],
     deliverables: ['Logo', 'Visual identity', 'Colour system', 'Signage', 'Apparel', 'Merchandise', 'App icon'],
@@ -340,6 +341,7 @@ export const projects: Project[] = [
     },
     gallery: ['/work/noxus/gym.webp', '/work/noxus/palette.webp', '/work/noxus/poster.webp', '/work/noxus/banner.webp', '/work/noxus/stationery.webp', '/work/noxus/app.webp', '/work/noxus/woman.webp', '/work/noxus/jacket.webp', '/work/noxus/lanyard.webp', '/work/noxus/phone.webp'],
     featured: true,
+    link: { label: 'See the full project on Behance', href: 'https://www.behance.net/gallery/214308993/Noxus-Visual-Identity' },
   },
   {
     slug: 'lumin',
@@ -515,8 +517,9 @@ export const projects: Project[] = [
     challenge:
       'A craft business with premium work but an inconsistent presence across print and physical touchpoints.',
     approach: [
-      'Designed an identity rooted in the precision of metalwork.',
-      'Carried it across brochures, catalogues and signage.',
+      'Built the logo from a stylised B formed by symmetrical rectangles, a nod to the precision and balance of good metalwork.',
+      'Chose bold, contrasting colours so the geometric mark holds up on screens, print and physical products.',
+      'Carried the identity across brochures, catalogues and signage.',
     ],
     deliverables: ['Identity', 'Brochures', 'Catalogues', 'Signage'],
     outcome: 'A premium, consistent look across print and physical touchpoints.',
@@ -550,6 +553,7 @@ export const projects: Project[] = [
         ] },
       ],
     },
+    link: { label: 'See the full project on Behance', href: 'https://www.behance.net/gallery/201261495/Bevelbrium-Brand-Identity' },
   },
 ]
 
