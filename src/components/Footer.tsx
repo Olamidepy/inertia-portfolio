@@ -98,7 +98,7 @@ export default function Footer() {
               © {new Date().getFullYear()} {profile.fullName}
             </p>
           </div>
-          <img src="/inertia-wordmark-mono.png" alt={profile.studio} className="w-full md:justify-self-end" />
+          <img src="/inertia-wordmark-mono.png" alt={profile.studio} className="w-full opacity-[0.16] md:justify-self-end" />
         </div>
       </div>
     </footer>
