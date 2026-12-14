@@ -102,7 +102,7 @@ function Hero() {
       </div>
 
       <div style={{ visibility: intro ? 'hidden' : 'visible' }} className="h-fade relative z-30 flex items-end justify-between gap-6 px-6 pb-6 text-xs text-paper/60 md:px-10 md:pb-8 md:text-sm">
-        <span className="text-paper/40">{profile.studio}, Lagos</span>
+        <span />
         <a href="#work" className="shrink-0 hover:text-paper">
           Scroll ↓
         </a>
