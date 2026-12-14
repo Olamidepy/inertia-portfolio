@@ -5,7 +5,7 @@ import { type Showcase } from '../data'
 import { TLink } from './Transition'
 
 const VISIBLE = 4
-const INTERVAL = 2400
+const INTERVAL = 1800
 
 /** Card face: plays the motion clip, scrolls a tall UI screen, or shows the image. */
 function Face({ item, active }: { item: Showcase; active: boolean }) {
@@ -61,7 +61,7 @@ export default function HeroStack({ items }: { items: Showcase[] }) {
   useEffect(() => {
     if (paused || n < 2) return
     const it = items[active]
-    const wait = it?.hold ? it.hold * 1000 : it?.motion ? 5000 : INTERVAL
+    const wait = it?.hold ? it.hold * 1000 : it?.motion ? 4000 : INTERVAL
     const id = setTimeout(() => setActive((a) => (a + 1) % n), wait)
     return () => clearTimeout(id)
   }, [paused, n, active, items])
@@ -80,7 +80,7 @@ export default function HeroStack({ items }: { items: Showcase[] }) {
                 opacity: shown ? 1 - depth * 0.22 : 0,
                 zIndex: 40 - depth,
               }
-          const cls = `absolute inset-x-0 bottom-0 top-[11%] origin-top overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] transition-[transform,opacity] duration-[550ms] ease-[cubic-bezier(0.25,0.9,0.25,1)] ${
+          const cls = `absolute inset-x-0 bottom-0 top-[11%] origin-top overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] transition-[transform,opacity] duration-[420ms] ease-[cubic-bezier(0.25,0.9,0.25,1)] ${
             depth === 0 ? '' : 'pointer-events-none'
           }`
           const body = (
